@@ -45,6 +45,7 @@ import { makePopup, popupRefProblems } from './page-popup.mjs';
 import { makeW6cTools } from './workflow-w6c-tools.mjs';
 import { makeFunnelRenderTools } from './funnel-render-tools.mjs';
 import { makeCourseTools } from './course-tools.mjs';
+import { makeCalendarTools } from './calendar-tools.mjs';
 import { normalizeStyles } from './style-values.mjs';
 import { fontRegistry, typographyValue, typographyFamily, setRootVars, typographyRule, TYPOGRAPHY_SLOTS, typographySlot, isCustomFont, upsertCustomFont, resolveCustomFont, setPageColors } from './page-fonts.mjs';
 import { checkRecord, metaPost, recordDrift } from './page-seo.mjs';
@@ -1723,6 +1724,26 @@ function verifyEditRoundTrip(expectedTemplates, beforeTemplates, gotTemplates) {
 }
 
 const withFailureData = (failure, data) => ({ ...failure, data: ok(data).data });
+
+// Brand voices (list_brand_voices / create_brand_voice). The list and detail envelopes are not
+// pinned in the corpus beyond their row shape, so both accept a bare array/record or a wrapper.
+const BRAND_VOICE_SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const brandVoiceRows = (json) => {
+  if (Array.isArray(json)) return json;
+  for (const k of ['brandVoices', 'voices', 'data', 'items']) if (Array.isArray(json?.[k])) return json[k];
+  return null;
+};
+const brandVoiceRecord = (json) => {
+  const r = json?.brandVoice ?? json?.voice ?? json?.data ?? json;
+  return r && typeof r === 'object' && !Array.isArray(r) && (r._id || r.id) ? r : null;
+};
+const brandVoiceRow = (v) => ({
+  id: v?._id ?? v?.id ?? null,
+  name: v?.name ?? null,
+  createdAt: v?.createdAt ?? null,
+  updatedAt: v?.updatedAt ?? null,
+  ...(v && 'isDefault' in v ? { isDefault: v.isDefault } : {}),
+});
 
 // The outward-write gate (bl-946, 2026-11-09). Since 2026-11-18 (repo owner) no outward write waits for a separate yes: the approved
 // plan or the request that asked for the write is the confirmation, so confirm:true proceeds in ONE call, with no token and no wait. A
@@ -6560,6 +6581,7 @@ export const TOOLS = [
       { method: 'POST', path: '/assets-drm/assets/signed-url/upload' },
       { method: 'POST', path: '/assets-drm/assets' },
       { method: 'POST', path: '/membership/locations/{loc}/videos' },
+      { method: 'POST', path: '/membership/locations/{loc}/audios' },
       { method: 'POST', path: '/membership/locations/{loc}/media/signed-url' },
       { method: 'POST', path: '/membership/locations/{loc}/posts/material' },
       { method: 'POST', path: '/membership/locations/{loc}/offers' },
@@ -11817,6 +11839,53 @@ export const TOOLS = [
       });
     }, args),
   },
+  // forms.analytics.tab E (W9, 2026-11-28): the builder's Analytics tab reads, typed. Both routes answered 200 on a TEST form
+  // (per the live analytics read, 2026-11-27): medium=form and mediumId=<form id> name the form, eventType
+  // picks the series; formId, type and unique are refused 422 ("should not exist"), so this tool never sends them.
+  {
+    name: 'get_form_analytics',
+    description: `${describe('get_form_analytics', "Read a form's Analytics tab: event count and the per-day graph — risk: read")}. `
+      + 'Calls GET /forms/stats/count and GET /forms/graph/data on the services host with locationId, medium=form, mediumId=<formId>, '
+      + 'fromDate, toDate and eventType (page_view or view; the tab\'s two series). formId, type and unique are refused 422 by the API '
+      + 'and are never sent. graph/data answers {xAxis, yAxis}. Dates are passed through as given (the tab sends YYYY-MM-DD).',
+    inputSchema: schema({
+      locationId: z.string(),
+      formId: z.string(),
+      fromDate: z.string().describe('window start as the tab sends it (YYYY-MM-DD)'),
+      toDate: z.string().describe('window end (YYYY-MM-DD)'),
+      eventType: z.enum(['page_view', 'view']).default('page_view'),
+      include: z.enum(['both', 'count', 'graph']).default('both'),
+    }),
+    capabilities: [
+      { method: 'GET', path: '/forms/stats/count', origin: 'https://services.leadconnectorhq.com' },
+      { method: 'GET', path: '/forms/graph/data', origin: 'https://services.leadconnectorhq.com' },
+    ],
+    handler: async (args, deps) => guard(async () => {
+      // bl-1413: these two routes live on the services host, which takes the rail that sends bearer + token-id.
+      const gw = deps.makeGw({ loc: args.locationId, rail: 'ai', state: deps.state });
+      const q = new URLSearchParams({
+        locationId: args.locationId,
+        medium: 'form',
+        mediumId: args.formId,
+        fromDate: args.fromDate,
+        toDate: args.toDate,
+        eventType: args.eventType ?? 'page_view',
+      });
+      const want = args.include ?? 'both';
+      const outv = { formId: args.formId, eventType: args.eventType ?? 'page_view', fromDate: args.fromDate, toDate: args.toDate };
+      if (want !== 'graph') {
+        const r = await gw.call('GET', `/forms/stats/count?${q}`, undefined, { base: AI_BASE });
+        if (!r.ok) return fromHttp(r.status, r.json);
+        outv.count = r.json;
+      }
+      if (want !== 'count') {
+        const r = await gw.call('GET', `/forms/graph/data?${q}`, undefined, { base: AI_BASE });
+        if (!r.ok) return fromHttp(r.status, r.json);
+        outv.graph = { xAxis: r.json?.xAxis ?? null, yAxis: r.json?.yAxis ?? null };
+      }
+      return ok(outv);
+    }, args),
+  },
   // ── smart lists ──────────────────────────────────────────────────────────────────────────────
   //
   // READ ONLY, deliberately. A smart list create is effectively PERMANENT — `DELETE
@@ -12860,6 +12929,131 @@ export const TOOLS = [
           + 'contacts you meant: compare the matched count below against what you expected, and if it matters, open the list '
           + 'and confirm the Filters control shows a count with no "unsaved changes" banner.',
         removal: 'No delete exists on this rail. Remove it from the interface if it is not wanted.',
+      });
+    }, args),
+  },
+  {
+    name: 'list_brand_voices',
+    description: `${describe('list_brand_voices', 'List a sub-account\'s brand voices, or read one by id — risk: read')}. `
+      + 'The list is THIN: id, name, isDefault, createdAt, updatedAt and no `answers`, so it cannot tell a '
+      + 'filled-in voice from an empty one. Pass `id` to read one record in full (the only call that '
+      + 'carries `answers`). Read-only; never touches a generation, AI-credit or billing route.',
+    inputSchema: schema({
+      locationId: z.string(),
+      id: z.string().optional(),
+    }),
+    capabilities: [
+      { method: 'GET', path: '/brand-boards/voices/{locationId}', origin: AI_BASE },
+      { method: 'GET', path: '/brand-boards/voices/{locationId}/{brandVoiceId}', origin: AI_BASE },
+    ],
+    handler: async (args, deps) => guard(async () => {
+      if (!BRAND_VOICE_SAFE_ID.test(String(args.locationId ?? ''))) {
+        return fail(CODES.VALIDATION_FAILED, 'locationId must be a plain id', 'Pass the sub-account id, letters and digits only.');
+      }
+      if (args.id !== undefined && !BRAND_VOICE_SAFE_ID.test(String(args.id))) {
+        return fail(CODES.VALIDATION_FAILED, 'id must be a plain id', 'Pass a brand voice id from list_brand_voices.');
+      }
+      const gw = deps.makeGw({ loc: args.locationId, rail: 'ai', state: deps.state });
+      const loc = encodeURIComponent(args.locationId);
+      if (args.id) {
+        const r = await gw.call('GET', `/brand-boards/voices/${loc}/${encodeURIComponent(args.id)}`);
+        if (!r.ok) return fromHttp(r.status, r.json);
+        const rec = brandVoiceRecord(r.json);
+        if (!rec) return fail(CODES.ENGINE_ABORT, 'the brand voice read returned no record.', 'Confirm the id with list_brand_voices.');
+        return ok({ voice: brandVoiceRow(rec), answers: rec.answers ?? null, record: rec });
+      }
+      const r = await gw.call('GET', `/brand-boards/voices/${loc}`);
+      if (!r.ok) return fromHttp(r.status, r.json);
+      const rows = brandVoiceRows(r.json);
+      if (!rows) {
+        return fail(CODES.ENGINE_ABORT, 'the brand voice list answered with no recognisable array.',
+          'Nothing was concluded about how many voices exist. Retry, or read one by id.');
+      }
+      return ok({ count: rows.length, voices: rows.map(brandVoiceRow) });
+    }, args),
+  },
+  {
+    name: 'create_brand_voice',
+    description: `${describe('create_brand_voice', 'Create an empty brand voice with a chosen name — risk: write')}. `
+      + 'Preview by default; confirm:true writes. POSTs {locationId, name} and the server mints the defaults '
+      + '(answers {toneOfVoice:"professional"}). Refuses a name already used on the location (it reads the list '
+      + 'first). Whether the server keeps a `name` sent on create is not proven on every build — a UI create mints '
+      + '"New Brand Voice" — so the tool reads the record back by id on a separate request and reports the stored '
+      + 'name and nameKept. It does not fill `answers`: an update has to carry brandName, targetAudience and '
+      + 'customerPainPoints inside `answers` and is not part of this tool. Never calls a generation, AI-credit, '
+      + 'wallet or billing route.',
+    inputSchema: schema({
+      locationId: z.string(),
+      name: z.string(),
+      confirm: z.boolean().default(false),
+    }),
+    capabilities: [
+      { method: 'GET', path: '/brand-boards/voices/{locationId}', origin: AI_BASE },
+      { method: 'POST', path: '/brand-boards/voices/', origin: AI_BASE },
+      { method: 'GET', path: '/brand-boards/voices/{locationId}/{brandVoiceId}', origin: AI_BASE },
+    ],
+    handler: async (args, deps) => guard(async () => {
+      if (!BRAND_VOICE_SAFE_ID.test(String(args.locationId ?? ''))) {
+        return fail(CODES.VALIDATION_FAILED, 'locationId must be a plain id', 'Pass the sub-account id, letters and digits only.');
+      }
+      const name = typeof args.name === 'string' ? args.name.trim() : '';
+      if (!name) {
+        return fail(CODES.VALIDATION_FAILED, 'name must be a non-empty string',
+          'Without a name the server mints a default one, and two of those cannot be told apart in the list.');
+      }
+      const gw = deps.makeGw({ loc: args.locationId, rail: 'ai', state: deps.state });
+      const loc = encodeURIComponent(args.locationId);
+      const listed = await gw.call('GET', `/brand-boards/voices/${loc}`);
+      if (!listed.ok) return fromHttp(listed.status, listed.json);
+      const rows = brandVoiceRows(listed.json);
+      if (!rows) {
+        return fail(CODES.ENGINE_ABORT, 'the brand voice list answered with no recognisable array, so the duplicate-name check could not run.',
+          'Nothing was written. Retry later.');
+      }
+      const clash = rows.map(brandVoiceRow).filter((v) => String(v.name ?? '').trim().toLowerCase() === name.toLowerCase());
+      if (clash.length) {
+        return withFailureData(
+          fail(CODES.VALIDATION_FAILED, `a brand voice named "${name}" already exists on this location`,
+            'Pick a different name, or use the existing voice. Nothing was written.'),
+          { existing: clash },
+        );
+      }
+      const body = { locationId: args.locationId, name };
+      if (args.confirm !== true) {
+        return withFailureData(
+          fail(CODES.CONFIRM_REQUIRED, 'Brand voice create preview is ready; no write was sent.',
+            'Repeat with confirm:true to create it.'),
+          { preview: { creates: body, existingCount: rows.length, note: 'The server fills answers with its default; this tool does not set them.' } },
+        );
+      }
+      const created = await gw.call('POST', '/brand-boards/voices/', body);
+      if (!created.ok) return fromHttp(created.status, created.json);
+      const createdRec = brandVoiceRecord(created.json);
+      const id = createdRec?._id ?? createdRec?.id ?? null;
+      if (!id) {
+        return withFailureData(
+          fail(CODES.ENGINE_ABORT, 'the create returned 2xx but no brand voice id.',
+            'Run list_brand_voices before retrying — a retry may create a second voice.'),
+          { response: created.json ?? null },
+        );
+      }
+      // Read back on a SEPARATE request by id: a 201 is not proof of what was stored.
+      const back = await gw.readBackUntil(async () => {
+        const g = await gw.call('GET', `/brand-boards/voices/${loc}/${encodeURIComponent(id)}`);
+        return g.ok ? brandVoiceRecord(g.json) : null;
+      }, { pollMs: 1500, maxPolls: 3 });
+      const stored = back.hit ?? null;
+      const storedName = stored?.name ?? null;
+      const nameKept = storedName === name;
+      return ok({
+        id,
+        storedName,
+        nameKept,
+        readBack: Boolean(stored),
+        readBackAttempts: back.attempts,
+        ...(stored && !nameKept ? { note: `the server stored the name "${storedName}", not "${name}". Rename it in the interface, or with an update that carries the three required answers.` } : {}),
+        ...(!stored ? { note: 'the create answered 2xx but the record could not be read back by id. Check list_brand_voices before retrying.' } : {}),
+        record: stored,
       });
     }, args),
   },
@@ -15063,6 +15257,7 @@ export const TOOLS = [
   ...makeW6cTools({ describe, schema, guard }),
   ...makeFunnelRenderTools({ describe, schema, guard }),
   ...makeCourseTools({ describe, schema, guard }),
+  ...makeCalendarTools({ describe, schema, guard }),
 ];
 
 export function registerTools(server, deps, tools = TOOLS) {

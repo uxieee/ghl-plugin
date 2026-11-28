@@ -1,0 +1,39 @@
+{
+  "tool": "get_calendar",
+  "surfaces": [
+    "calendars"
+  ],
+  "runs": [
+    {
+      "at": "2026-11-27",
+      "result": "pass",
+      "how": "manual",
+      "evidence": [
+        "commit:bf6b7208de4dcb3421e8abd03b65ca844b5e0b31"
+      ],
+      "location": "…zn6B"
+    }
+  ],
+  "depends": {
+    "hashedAt": "2026-11-27",
+    "endpoints": {
+      "GET https://backend.leadconnectorhq.com /calendars/{}": "be082f68843af88e195d80cc91d710717f36f402d6c8ff95aec92842261ea684"
+    },
+    "builds": {
+      "appointmentModalApp": 657,
+      "calendarComponentsApp": 664,
+      "calendarMeetingsApp": 661,
+      "calendarRentalsApp": 661,
+      "calendarServicesApp": 661,
+      "calendarSettingsApp": 636
+    },
+    "code": {
+      "plugins/uxie-ghl-factory/mcp-internal/core/calendar-tools.mjs#get_calendar": "4f0b7599a5181c13b8d52e70ef7ddb7cb2c489f606fe675b903e55b93eeb7452",
+      "plugins/uxie-ghl-factory/mcp-internal/core/course-tools.mjs": "3de7486d3d1924f056bf5bbe5c5098a353f40e4d87ff177c129e7ace88fc1f3f",
+      "plugins/uxie-ghl-factory/mcp-internal/core/errors.mjs": "751356032911edfdb376a27444255659d644b0440000d27ad8041b525de52e36",
+      "plugins/uxie-ghl-factory/skills/ghl-memberships/engine/api.mjs": "f731016d229bd390f7ee6cb033a806cee8399e106bf2a14432635251a59740db",
+      "plugins/uxie-ghl-factory/skills/ghl-memberships/engine/assessments.mjs": "b2690fd25b8733e0d7bc791d791744a7eb54b1291f6a34145e891340aaccfdc2",
+      "plugins/uxie-ghl-factory/skills/ghl-memberships/engine/members.mjs": "ad99703bf5f583c674430c0ab26174c415647cd44f17ec78a61b085f70236ab7"
+    }
+  }
+}

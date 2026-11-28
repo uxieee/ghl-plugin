@@ -13,6 +13,31 @@ commit bodies carry the detail.
 
 ## [Unreleased]
 
+## [1.44.2] — 2026-11-28
+
+**Twelve more typed tools, two course fixes and more proven recipes.**
+
+### Added
+- Calendar and event tools: `get_calendar`, `update_calendar` and `update_event` (each has a live proof run,
+  2026-11-27), plus `set_calendar_feature_flags`, `update_schedule` (name, timezone and availability rules),
+  `set_calendar_view_preferences`, `set_location_calendar_language`, `update_service_price` and
+  `set_coupon_price_scope`. The last six are labelled `external-receipt-required`: their request bodies were proven
+  by hand-sent calls, but the tools themselves are not labelled as proven.
+- `get_form_analytics`, `list_brand_voices` and `create_brand_voice`, all labelled `external-receipt-required`.
+- Skill recipes, each saying what was and was not proven: draft event create, the events list and its status filter,
+  rental listing form, fees, per-listing fee price, stock and price, add-on assignment, offer service agreement,
+  course settings, analytics, submissions and community reads, and form quiz settings.
+
+### Fixed
+- `build_course` uploads audio lessons through the audio routes and verifies them on the lesson's audio field.
+- `build_course` verification no longer fails a lesson whose video is bound but still transcoding, and checks lesson
+  text only when the spec wrote text.
+- Refusals from the internal API now carry the HTTP status.
+
+### Known issues
+- `compare_page_renders` is still labelled `failing`: it has no canvas-versus-live proof run yet.
+- The rest of the 1.44.0 and 1.44.1 known issues are unchanged.
+
 ## [1.44.1] — 2026-11-27
 
 **Two more tools proven live, and a fix to the page-render comparison.**

@@ -172,6 +172,30 @@ export class GhlMembershipsApi {
     });
     return { video, licenseId };
   }
+  /** Audio lessons use their OWN rail (proven live 2026-11-09 on a TEST lesson, knowledge build-api correction 2026-11-27):
+   *  signed-url `type: "audios"` ("audio" is rejected 400) -> PUT bytes -> POST /assets-drm/assets (sourceEntityType audios,
+   *  assetType audio, `path` exactly as signed-url returned it) -> POST /membership/locations/{loc}/audios (bind by postId).
+   *  Read back: the lesson GET shows lesson.audio.id; GET /audios/{id}. */
+  async uploadAudio({ filePath, postId, title, mimeType = 'audio/mpeg' }) {
+    this.assertLocalMediaGateway();
+    const bytes = await readFile(filePath);
+    const name = basename(filePath);
+    const durationInSeconds = await probeDuration(filePath);
+    const signed = await this.req('POST', `${this.D}/assets/signed-url/upload`,
+      { source: 'courses', entityId: this.loc, type: 'audios', mimeType });
+    await this.putBytes(signed.signedUrl, bytes, mimeType);
+    const sourceEntityId = randomUUID();
+    const { licenseId } = await this.req('POST', `${this.D}/assets`, {
+      asset: { sourceEntityId, sourceEntityType: 'audios', entityId: this.loc, entityType: 'Location' },
+      path: signed.path, source: 'courses', bucket: signed.bucket,
+      assetType: 'audio', name, durationInSeconds, contentType: mimeType,
+    });
+    const audio = await this.req('POST', `${this.M}/audios`, {
+      url: `https://storage.googleapis.com/${signed.bucket}/${signed.path}`,
+      title, postId, assetsLicenseId: licenseId, id: sourceEntityId,
+    });
+    return { audio, licenseId };
+  }
   transcodeStatus(licenseId) {
     return this.req('GET', `${this.D}/assets-license/${licenseId}/processing-status`);
   }

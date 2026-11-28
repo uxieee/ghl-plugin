@@ -80,6 +80,37 @@ creates a staff record for every user, and turns on staff e-mails for every book
 - Creating a calendar in the UI also rewrites the assignee's default availability schedule with `calendarIds:
   [<new id>]` only. Whether that unbinds an earlier calendar is untested — read the schedule after.
 
+## Typed calendar and event tools (internal MCP)
+
+Use these before a raw_request PUT. Each write previews with `confirm: false` (one read, no write), then with
+`confirm: true` sends, reads back on a separate GET and reports per key.
+
+| Tool | What it does | Body it sends | Proof |
+|---|---|---|---|
+| `get_calendar` | `GET /calendars/{calendarId}` (services host), normalised: settings, slot fields, `openHours`, `availabilities`, team members. Returns `writableKeys` and `replaceRisk` | none (read) | read route; the tool itself not yet run live |
+| `update_calendar` | Changes named settings (`patch`, 17 typed keys): calendarType (`round_robin` or `collective` only), slug, eventColor, enableRecurring, autoConfirm, allowCancellation, allowReschedule, enableConsentCheck, enableGuests, stickyContact, formSubmitType, preBuffer, slotBuffer, slotDuration, slotInterval, allowBookingAfter, allowBookingAfterUnit | `{<changed keys>, teamMembers: <stored>}`; the team is left out when none is stored (an empty team is refused 422) | the 15 keys other than slug were each set and restored on a TEST calendar with this body shape, read back on a separate GET, on 2026-11-09; slug and calendarType (collective to round_robin and back) were proven on 2026-11-27; the tool itself not yet run live |
+| `update_event` | Changes a **draft** event's `type` (`rsvp`/`ticketed`) or `locationType` (`online`/`in-person`) | `PUT /events-management/event/{eventId}` with `{locationId, status: <stored>, type}` or `{locationId, status, location: {<stored location>, type}}` | both set and restored on a TEST draft event, read back on a separate GET (2026-11-27); the tool itself not yet run live |
+| `set_calendar_feature_flags` | Turns the location's calendar modules on or off: `isServiceMenuEnabled`, `isRoomEnabled`, `isEquipmentEnabled` | `POST /calendars/location-settings/{locationId}/feature-flags` (services) with all three switches | set and restored, read back on a separate GET (2026-11-09); the tool itself not yet run live |
+| `update_schedule` | Renames a schedule, changes its `timezone`, or replaces its availability `rules` (one `{type:"wday", day, intervals:[{from,to}]}` entry per day) | `PUT /calendars/schedules/{id}` with the GET object minus id, userId, locationId, createdBy, deleted and stamps (userId or locationId in the body answer 422) | name and timezone each set and restored, read back on a separate GET (2026-11-10, 2026-11-13); the tool ran live on name 2026-11-27; rules typed on the proven body, not yet run live |
+| `set_calendar_view_preferences` | One user's appointments view (`activeView` calendar/list) or display `timezonePreference` | `POST /calendars/user-settings/features` (backend) with the whole prior body, one key changed; a PUT there is 404 | both set and restored with the exact prior body, read back (2026-11-09); the tool itself not yet run live |
+| `set_location_calendar_language` | The location calendar-settings `language`, which calendar notifications follow (no calendar-level key) | `PUT /locations/{locationId}` (services) with exactly appStartDayOfWeek, startDayOfWeek, language, use24hFormat | set and restored, notification resolvedLocale followed it (2026-11-27); the tool itself not yet run live |
+| `update_service_price` | One variant's price, `variants[i].payment.amount` (the top-level `payment.amount` is accepted and not applied) | `PUT /calendars/services/{id}` (backend), the whole service minus stamps | set and restored, read back (2026-11-13); a PUT has rewritten variant ids once, so the tool reports `variantIdsChanged`; the tool itself not yet run live |
+| `set_coupon_price_scope` | Limits a **scheduled** coupon to price ids, or clears the limit | `PUT /payments/coupon` (backend) with the coupon form; clearing sends `priceIds: null` (an empty array is 422) | set and restored on a scheduled TEST coupon, read back from the coupon list (2026-11-10); the tool itself not yet run live |
+
+- 🔴 `update_calendar` never echoes the GET: stored-only keys (createdBy, isSystemGenerated, version, notificationStatus,
+  order, productId, priceId, providerId, lastUpdatedBy, formSubmitRedirectUrl, id, locationId) are refused 422 "should not
+  exist", and `openHours` in its read shape fails validation.
+- 🔴 The replace rule still applies. `openHours` and `availabilities` are never re-sent (no write shape is proven), so a
+  confirmed write on a calendar that stores them needs `acceptReplaceRisk: true`. The result lists `guardedFieldsChanged`
+  (openHours, availabilities and the slot fields compared before and after) with the prior values; whether a
+  partial body of this shape leaves `openHours` intact is **unproven** — check that list and `free-slots` after.
+- **Not yet typed (unproven, no set+restore record):** name, description, eventTitle, consentLabel, formSubmitThanksMessage,
+  enableSameUserAssignment, enableSameUserAssignmentForReschedule, enableClientPortalBooking, googleInvitationEmails,
+  reserveService, countAvailableDaysOnly, showSeatsPerSlot, allowBookingFor, allowBookingForUnit. `update_calendar` refuses them.
+- A key reads `applied: false` when the PUT answered 2xx and the read-back differs: that is the finding, not a retry cue.
+- `update_event` reports `otherKeysChanged`; switching to `ticketed` moved `productId` in the proof run (restored by
+  switching back). A non-draft event is refused: the write is proven on a draft only.
+
 ## Appointment statuses (2026-10)
 
 Every appointment now carries **`statusId`** (an id from its module's status set) and **`state`** (`pending`,
@@ -176,6 +207,11 @@ Each row names a catalogued route, the body shape the proof sent, and what to re
 - **Slot duration and interval:** `PUT /calendars/{calendarId}` with the whole document and slotDuration and slotInterval changed in one PUT (30 to 45 and 30 to 15), read back on a separate GET, then both restored. Proven live 2026-11-11 on a TEST class calendar.
 - **Event share link (slug):** `PUT /calendars/{calendarId}` with the whole document and slug set to a probe value, read back on a separate GET, then the original slug restored and read back equal. Proven live 2026-11-09 on a TEST calendar.
 - **Rooms and equipment:** `POST /calendars/resources/{type}`, with type `rooms` (name, capacity, locationId) or `equipments` (name, quantity, locationId). A create returns 201 and the new item reads back on a separate GET. Proven live 2026-11-09 on the sandbox with a TEST-CONF name. The TEST item is left in place; no delete route is in the catalogue for it.
+- **Rental listing, attached form:** `PUT /calendars/services/{serviceId}` (the proof used the backend host) with the whole listing minus stamps, `formId` set to the form and `useCustomForm` true. Read back on a separate GET, then the prior values restored. Proven live 2026-11-27 on a TEST listing; the public booking page was not checked.
+- **Rental listing, additional fees:** the same whole-document listing PUT with `serviceEntities` holding one `{id, entityType: "additionalFee", meta}` entry per fee. A second TEST fee was added, read back on a separate GET and removed by sending the prior array. Proven live 2026-11-27. The effect on a booking total is not checked.
+- **Rental listing, per-listing fee price:** to override a fee's price on one listing, set `meta.price` (a number) on that fee's `serviceEntities` entry and send the same whole-document listing PUT through `raw_request` (`confirm:true`). Read it back on a separate GET. To undo, send the prior `serviceEntities` array. Proven live 2026-11-28 on a TEST listing; the effect on a booking total is not checked.
+- **Rental listing, stock and price:** stock is `quantity`; write the price at `variants[i].payment.amount`. Read the listing, change the one number and send the whole listing (minus stamps) with `PUT /calendars/services/{serviceId}` through `raw_request` (`confirm:true`). Read it back on a separate GET. To undo, send the stored listing again, then compare every key, `variants[].variantId` included (a listing PUT can rewrite it). Proven live 2026-11-28 on the first variant of a TEST listing. Listing create, reorder, categories and status are not proven by this.
+- **Rental add-ons, assign to listings:** `PUT /calendars/service-addons/{addonId}/listing-assignments` (services host) with `{listingIds: [...]}` as the whole list for that add-on. Read it back on the `services` key of `GET /calendars/service-addons` (query locationId). To undo, send the prior list with the same route; no DELETE is needed. Proven live 2026-11-27 on a TEST add-on and listing.
 
 ### UI-only units (no raw route to name)
 

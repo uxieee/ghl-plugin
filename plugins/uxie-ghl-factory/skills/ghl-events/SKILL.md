@@ -43,8 +43,18 @@ Every `/events-management/*` route is in the endpoint catalogue — `search_endp
 `describe_endpoint` for the exact call. The corpus page
 `events/20-api/events-management-api.md` carries the field tables and every 422 observed.
 
-Two worth naming here because they are where the surface hides things:
+Three worth naming here because they are where the surface hides things:
 
+- **The events list table** is `POST /events-management/event/list` (backend host, `raw_request`) with
+  `{locationId, limit, skip}`. It answers **201** with the event rows (name, status, eventState, type, dates, location,
+  registrations, revenue among the keys) and pagination. It is a read sent as a POST. Proven live 2026-11-28.
+  **Status filter:** add `status` as an **array** (`["draft"]`); a plain string answers 422. Proven live 2026-11-28
+  for the draft status only. Search and the other list filters are not proven.
+- **Create** is `POST /events-management/event` (backend host, `raw_request`, `confirm:true`). It answers **201**.
+  Proven live 2026-11-28 for one free online RSVP **draft**: id, name and `status: draft` read back on a separate
+  `GET /events-management/event/{id}?locationId=`, and the draft list grew by that one event. `pricingModel` and
+  `registrationStyle` are accepted but not echoed; the `registrations` object as sent did not read back equal, so do
+  not treat it as set. Ticketed, in-person and publish-at-create are not proven by this.
 - **`settings/{eventId}`** is the event PAGE — it carries `customCss` and `pageSections`
   alongside branding and check-in, so "edit the event page" is a settings write, not a
   separate resource.

@@ -11,18 +11,20 @@ import { TOOLS } from '../core/tools.mjs';
 import { makeW6cTools } from '../core/workflow-w6c-tools.mjs';
 import { makeFunnelRenderTools } from '../core/funnel-render-tools.mjs';
 import { makeCourseTools } from '../core/course-tools.mjs';
+import { makeCalendarTools } from '../core/calendar-tools.mjs';
 
 const CORE = join(dirname(fileURLToPath(import.meta.url)), '..', 'core');
 // Tools defined in tools.mjs itself, outside the three seams. Adding or removing one of these changes this number.
-const BASE_TOOL_COUNT = 107;
+const BASE_TOOL_COUNT = 110;
 const deps = { describe: () => ({}), schema: () => ({}), guard: () => {} };
 const SEAMS = [
   ['makeW6cTools', 'workflow-w6c-tools.mjs', makeW6cTools],
   ['makeFunnelRenderTools', 'funnel-render-tools.mjs', makeFunnelRenderTools],
   ['makeCourseTools', 'course-tools.mjs', makeCourseTools],
+  ['makeCalendarTools', 'calendar-tools.mjs', makeCalendarTools],
 ];
 
-test('TOOLS is the 107 base tools plus whatever the three seams return', () => {
+test('TOOLS is the 110 base tools plus whatever the seams return', () => {
   const seamTotal = SEAMS.reduce((n, [, , make]) => n + make(deps).length, 0);
   assert.equal(TOOLS.length, BASE_TOOL_COUNT + seamTotal);
 });

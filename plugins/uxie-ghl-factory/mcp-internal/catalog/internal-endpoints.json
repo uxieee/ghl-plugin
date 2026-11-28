@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-26",
+  "generated": "2026-11-28",
   "note": "Compiled from internal-endpoints.source.json (mined by [private corpus]) plus this repo's endpoint-overlay.json. `path` is the FULL wire path raw_request takes; `origin` is scheme and host only. A row proves the GHL builder calls that path — not that your token reaches it, and not that calling it is safe. rawCallable:false means raw_request cannot make this call at all (multipart, SSE, blob, or an endpoint-specific header).",
-  "count": 1793,
+  "count": 1800,
   "endpoints": [
     {
       "id": "forms--get-widget-form",
@@ -2319,7 +2319,10 @@
       "summary": "One calendar's full configuration. 🔴 Its `openHours` does NOT control availability — see the note.",
       "note": "🔴 `openHours` ON THIS RECORD IS ACCEPTED, STORED, READ BACK AND IGNORED by the free-slots engine. Availability lives in the SCHEDULES store, not here: a location's default schedule auto-binds to every new calendar and overrides the openHours you sent. Proven twice, independently — 2026-09-03 and 2026-09-17 on two different accounts, and reproduced on a third, so it is platform-wide. A calendar set to Saturday-only served Mon–Fri; set to 11:00–15:00 Mon–Sat it served 08:00–16:15, which is the DEFAULT schedule. To change availability use PUT /calendars/schedules/{id} with the calendar id in `calendarIds`. —— Read `autoConfirm` before building an appointment rail. autoConfirm:true means an appointment is BORN `confirmed`, so a workflow trigger filtered status==new never fires for anything an agent books. An API-created appointment can force the status, which is how a test rig hides this from itself.",
       "reach": "proven",
-      "coveredBy": [],
+      "coveredBy": [
+        "get_calendar",
+        "update_calendar"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -2364,7 +2367,9 @@
       "kind": "write",
       "note": "Executed on the sandbox 2026-09-10 by round trip — description changed, read back on a separate request, restored. 🔴 THE READ SHAPE IS NOT THE WRITE SHAPE. Sending back what GET returns answers 422 twice over. First it names ten server-added properties that \"should not exist\" and must be stripped: id, deleted, dateAdded, dateUpdated, isSystemGenerated, locationId, createdBy, lastUpdatedBy, version, notificationStatus. Then it rejects `openHours` — the sub-object the GET itself returned — with \"openHours.must be a valid day of week / daysOfTheWeek must be an array / hours must be an array\". Dropping openHours entirely lands a 200 and leaves the stored hours alone. So a naive read-modify-write is refused, and the refusal arrives one layer at a time.",
       "reach": "proven",
-      "coveredBy": [],
+      "coveredBy": [
+        "update_calendar"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -2843,6 +2848,47 @@
       ]
     },
     {
+      "id": "typed--update_schedule--calendars-schedules",
+      "method": "GET",
+      "url": "https://backend.leadconnectorhq.com/calendars/schedules/{scheduleId}",
+      "path": "/calendars/schedules/{scheduleId}",
+      "origin": "https://backend.leadconnectorhq.com",
+      "rail": "workflow",
+      "kind": "read",
+      "reach": "proven",
+      "coveredBy": [
+        "update_schedule"
+      ],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": null,
+      "service": "update_schedule",
+      "tree": "typed-tool",
+      "pathParams": [
+        {
+          "name": "scheduleId"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "proven",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "sources": [
+        "capability-manifest.json (update_schedule)"
+      ],
+      "publicEquivalent": [
+        "calendars-v3__getScheduleById",
+        "calendars__getScheduleById"
+      ]
+    },
+    {
       "id": "funnels--schedules-event-calendar",
       "method": "PUT",
       "url": "https://backend.leadconnectorhq.com/calendars/schedules/event-calendar/{calendarId}",
@@ -3009,6 +3055,43 @@
       }
     },
     {
+      "id": "typed--update_service_price--calendars-services",
+      "method": "GET",
+      "url": "https://backend.leadconnectorhq.com/calendars/services/{serviceId}",
+      "path": "/calendars/services/{serviceId}",
+      "origin": "https://backend.leadconnectorhq.com",
+      "rail": "workflow",
+      "kind": "read",
+      "reach": "proven",
+      "coveredBy": [
+        "update_service_price"
+      ],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": null,
+      "service": "update_service_price",
+      "tree": "typed-tool",
+      "pathParams": [
+        {
+          "name": "serviceId"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "proven",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "sources": [
+        "capability-manifest.json (update_service_price)"
+      ]
+    },
+    {
       "id": "workflows--services-catalog",
       "method": "POST",
       "url": "https://backend.leadconnectorhq.com/calendars/services/catalog",
@@ -3091,6 +3174,46 @@
       }
     },
     {
+      "id": "typed--set_calendar_view_preferences--user-settings-features",
+      "method": "GET",
+      "url": "https://backend.leadconnectorhq.com/calendars/user-settings/{locationId}/{userId}/features",
+      "path": "/calendars/user-settings/{locationId}/{userId}/features",
+      "origin": "https://backend.leadconnectorhq.com",
+      "rail": "workflow",
+      "kind": "read",
+      "reach": "proven",
+      "coveredBy": [
+        "set_calendar_view_preferences"
+      ],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": null,
+      "service": "set_calendar_view_preferences",
+      "tree": "typed-tool",
+      "pathParams": [
+        {
+          "name": "locationId"
+        },
+        {
+          "name": "userId"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "proven",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "sources": [
+        "capability-manifest.json (set_calendar_view_preferences)"
+      ]
+    },
+    {
       "id": "calendars--post-calendars-user-settings-features",
       "method": "POST",
       "url": "https://backend.leadconnectorhq.com/calendars/user-settings/features",
@@ -3100,7 +3223,9 @@
       "kind": "write",
       "proof": "executed",
       "reach": "proven",
-      "coveredBy": [],
+      "coveredBy": [
+        "set_calendar_view_preferences"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -8242,7 +8367,9 @@
       "rail": "workflow",
       "kind": "read",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "update_event"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -8274,7 +8401,9 @@
       "rail": "workflow",
       "kind": "write",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "update_event"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -16189,7 +16318,8 @@
         "get_snapshot_manifest",
         "list_snapshots",
         "push_snapshot",
-        "refresh_snapshot"
+        "refresh_snapshot",
+        "set_location_calendar_language"
       ],
       "rawCallable": true,
       "transport": "json",
@@ -16230,7 +16360,9 @@
       "rail": "workflow",
       "kind": "write",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "set_location_calendar_language"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -18713,6 +18845,43 @@
         "body": "unresolved",
         "returns": "unresolved"
       }
+    },
+    {
+      "id": "typed--build_course--locations-audios",
+      "method": "POST",
+      "url": "https://backend.leadconnectorhq.com/membership/locations/{locationId}/audios",
+      "path": "/membership/locations/{locationId}/audios",
+      "origin": "https://backend.leadconnectorhq.com",
+      "rail": "workflow",
+      "kind": "write",
+      "reach": "proven",
+      "coveredBy": [
+        "build_course"
+      ],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": null,
+      "service": "build_course",
+      "tree": "typed-tool",
+      "pathParams": [
+        {
+          "name": "locationId"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "proven",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "sources": [
+        "capability-manifest.json (build_course)"
+      ]
     },
     {
       "id": "memberships-courses--locations-categories-get",
@@ -21252,6 +21421,43 @@
       ]
     },
     {
+      "id": "typed--set_coupon_price_scope--payments-coupon",
+      "method": "PUT",
+      "url": "https://backend.leadconnectorhq.com/payments/coupon",
+      "path": "/payments/coupon",
+      "origin": "https://backend.leadconnectorhq.com",
+      "rail": "workflow",
+      "kind": "write",
+      "reach": "proven",
+      "coveredBy": [
+        "set_coupon_price_scope"
+      ],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": null,
+      "service": "set_coupon_price_scope",
+      "tree": "typed-tool",
+      "pathParams": [],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "proven",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "sources": [
+        "capability-manifest.json (set_coupon_price_scope)"
+      ],
+      "publicEquivalent": [
+        "payments-v3__update-coupon",
+        "payments__update-coupon"
+      ]
+    },
+    {
       "id": "events--coupon-list",
       "method": "GET",
       "url": "https://backend.leadconnectorhq.com/payments/coupon/list",
@@ -21265,7 +21471,8 @@
         "agency-admin-bearer"
       ],
       "coveredBy": [
-        "list_account_entities"
+        "list_account_entities",
+        "set_coupon_price_scope"
       ],
       "rawCallable": true,
       "transport": "json",
@@ -49503,7 +49710,9 @@
       "rail": "ai",
       "kind": "write",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "create_brand_voice"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -49534,7 +49743,10 @@
       "provenFor": [
         "agency-admin-bearer"
       ],
-      "coveredBy": [],
+      "coveredBy": [
+        "create_brand_voice",
+        "list_brand_voices"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -49607,7 +49819,10 @@
       "rail": "ai",
       "kind": "read",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "create_brand_voice",
+        "list_brand_voices"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -49959,7 +50174,9 @@
       "kind": "write",
       "note": "Executed on the sandbox 2026-09-10 by round trip — description changed, read back on a separate request, restored. 🔴 THE READ SHAPE IS NOT THE WRITE SHAPE. Sending back what GET returns answers 422 twice over. First it names ten server-added properties that \"should not exist\" and must be stripped: id, deleted, dateAdded, dateUpdated, isSystemGenerated, locationId, createdBy, lastUpdatedBy, version, notificationStatus. Then it rejects `openHours` — the sub-object the GET itself returned — with \"openHours.must be a valid day of week / daysOfTheWeek must be an array / hours must be an array\". Dropping openHours entirely lands a 200 and leaves the stored hours alone. So a naive read-modify-write is refused, and the refusal arrives one layer at a time.",
       "reach": "proven",
-      "coveredBy": [],
+      "coveredBy": [
+        "update_calendar"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -50367,7 +50584,9 @@
       "rail": "ai",
       "kind": "read",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "set_calendar_feature_flags"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -50400,7 +50619,9 @@
       "kind": "write",
       "proof": "executed",
       "reach": "proven",
-      "coveredBy": [],
+      "coveredBy": [
+        "set_calendar_feature_flags"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -50586,7 +50807,9 @@
       "summary": "THE way to set a calendar's days and hours. Availability lives here, not in the calendar's openHours.",
       "note": "Body: {rules:[{day:\"monday\",type:\"wday\",intervals:[{from:\"09:00\",to:\"18:00\"}]}, …], name, timezone, isDefault, calendarIds:[…]}. 🔴 `calendarIds` IS THE BINDING — a PUT that rewrites `rules` on a schedule whose calendarIds does not contain the target calendar is accepted, stored, and changes no slots. Adding the calendar id makes the same PUT take effect immediately. No userId/locationId in the body. Proven live 2026-09-03 and again 2026-09-17.",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "update_schedule"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -51163,7 +51386,9 @@
       "rail": "ai",
       "kind": "write",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "update_service_price"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -51762,6 +51987,41 @@
       }
     },
     {
+      "id": "clientportal-middleware--group-channels",
+      "method": "GET",
+      "url": "https://services.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{groupId}/channels",
+      "path": "/clientportal-middleware/communities/{locationId}/groups/{groupId}/channels",
+      "origin": "https://services.leadconnectorhq.com",
+      "rail": "ai",
+      "kind": "read",
+      "reach": "source-only",
+      "coveredBy": [],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": "list",
+      "service": "memberships-courses",
+      "tree": "memberships",
+      "pathParams": [
+        {
+          "name": "locationId"
+        },
+        {
+          "name": "groupId"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "none-observed",
+        "returns": "none-observed"
+      }
+    },
+    {
       "id": "memberships-courses--groups-content-reports",
       "method": "GET",
       "url": "https://services.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{groupId}/content-reports",
@@ -51934,6 +52194,41 @@
         "query": "none-observed",
         "body": "unresolved",
         "returns": "unresolved"
+      }
+    },
+    {
+      "id": "clientportal-middleware--group-users-list",
+      "method": "GET",
+      "url": "https://services.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{groupId}/users/list",
+      "path": "/clientportal-middleware/communities/{locationId}/groups/{groupId}/users/list",
+      "origin": "https://services.leadconnectorhq.com",
+      "rail": "ai",
+      "kind": "read",
+      "reach": "source-only",
+      "coveredBy": [],
+      "rawCallable": true,
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "operation": "list",
+      "service": "memberships-courses",
+      "tree": "memberships",
+      "pathParams": [
+        {
+          "name": "locationId"
+        },
+        {
+          "name": "groupId"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "none-observed",
+        "returns": "none-observed"
       }
     },
     {
@@ -54442,7 +54737,9 @@
       "rail": "ai",
       "kind": "read",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "get_form_analytics"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -54626,7 +54923,9 @@
       "rail": "ai",
       "kind": "read",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "get_form_analytics"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",
@@ -58011,7 +58310,9 @@
       "rail": "ai",
       "kind": "write",
       "reach": "source-only",
-      "coveredBy": [],
+      "coveredBy": [
+        "set_location_calendar_language"
+      ],
       "rawCallable": true,
       "transport": "json",
       "responseMode": "json",

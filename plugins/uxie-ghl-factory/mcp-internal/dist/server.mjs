@@ -176,9 +176,9 @@ var define_ENDPOINT_CATALOG_default;
 var init_define_ENDPOINT_CATALOG = __esm({
   "<define:__ENDPOINT_CATALOG__>"() {
     define_ENDPOINT_CATALOG_default = {
-      generated: "2026-11-26",
+      generated: "2026-11-28",
       note: "Compiled from internal-endpoints.source.json (mined by [private corpus]) plus this repo's endpoint-overlay.json. `path` is the FULL wire path raw_request takes; `origin` is scheme and host only. A row proves the GHL builder calls that path \u2014 not that your token reaches it, and not that calling it is safe. rawCallable:false means raw_request cannot make this call at all (multipart, SSE, blob, or an endpoint-specific header).",
-      count: 1793,
+      count: 1800,
       endpoints: [
         {
           id: "forms--get-widget-form",
@@ -2496,7 +2496,10 @@ var init_define_ENDPOINT_CATALOG = __esm({
           summary: "One calendar's full configuration. \u{1F534} Its `openHours` does NOT control availability \u2014 see the note.",
           note: "\u{1F534} `openHours` ON THIS RECORD IS ACCEPTED, STORED, READ BACK AND IGNORED by the free-slots engine. Availability lives in the SCHEDULES store, not here: a location's default schedule auto-binds to every new calendar and overrides the openHours you sent. Proven twice, independently \u2014 2026-09-03 and 2026-09-17 on two different accounts, and reproduced on a third, so it is platform-wide. A calendar set to Saturday-only served Mon\u2013Fri; set to 11:00\u201315:00 Mon\u2013Sat it served 08:00\u201316:15, which is the DEFAULT schedule. To change availability use PUT /calendars/schedules/{id} with the calendar id in `calendarIds`. \u2014\u2014 Read `autoConfirm` before building an appointment rail. autoConfirm:true means an appointment is BORN `confirmed`, so a workflow trigger filtered status==new never fires for anything an agent books. An API-created appointment can force the status, which is how a test rig hides this from itself.",
           reach: "proven",
-          coveredBy: [],
+          coveredBy: [
+            "get_calendar",
+            "update_calendar"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -2541,7 +2544,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           kind: "write",
           note: 'Executed on the sandbox 2026-09-10 by round trip \u2014 description changed, read back on a separate request, restored. \u{1F534} THE READ SHAPE IS NOT THE WRITE SHAPE. Sending back what GET returns answers 422 twice over. First it names ten server-added properties that "should not exist" and must be stripped: id, deleted, dateAdded, dateUpdated, isSystemGenerated, locationId, createdBy, lastUpdatedBy, version, notificationStatus. Then it rejects `openHours` \u2014 the sub-object the GET itself returned \u2014 with "openHours.must be a valid day of week / daysOfTheWeek must be an array / hours must be an array". Dropping openHours entirely lands a 200 and leaves the stored hours alone. So a naive read-modify-write is refused, and the refusal arrives one layer at a time.',
           reach: "proven",
-          coveredBy: [],
+          coveredBy: [
+            "update_calendar"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -3020,6 +3025,47 @@ var init_define_ENDPOINT_CATALOG = __esm({
           ]
         },
         {
+          id: "typed--update_schedule--calendars-schedules",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/schedules/{scheduleId}",
+          path: "/calendars/schedules/{scheduleId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "update_schedule"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "update_schedule",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "scheduleId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (update_schedule)"
+          ],
+          publicEquivalent: [
+            "calendars-v3__getScheduleById",
+            "calendars__getScheduleById"
+          ]
+        },
+        {
           id: "funnels--schedules-event-calendar",
           method: "PUT",
           url: "https://backend.leadconnectorhq.com/calendars/schedules/event-calendar/{calendarId}",
@@ -3186,6 +3232,43 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "typed--update_service_price--calendars-services",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/services/{serviceId}",
+          path: "/calendars/services/{serviceId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "update_service_price"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "update_service_price",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "serviceId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (update_service_price)"
+          ]
+        },
+        {
           id: "workflows--services-catalog",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/calendars/services/catalog",
@@ -3268,6 +3351,46 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "typed--set_calendar_view_preferences--user-settings-features",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/user-settings/{locationId}/{userId}/features",
+          path: "/calendars/user-settings/{locationId}/{userId}/features",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "set_calendar_view_preferences"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "set_calendar_view_preferences",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "userId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (set_calendar_view_preferences)"
+          ]
+        },
+        {
           id: "calendars--post-calendars-user-settings-features",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/calendars/user-settings/features",
@@ -3277,7 +3400,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           kind: "write",
           proof: "executed",
           reach: "proven",
-          coveredBy: [],
+          coveredBy: [
+            "set_calendar_view_preferences"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -8419,7 +8544,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "update_event"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -8451,7 +8578,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "update_event"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -16366,7 +16495,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
             "get_snapshot_manifest",
             "list_snapshots",
             "push_snapshot",
-            "refresh_snapshot"
+            "refresh_snapshot",
+            "set_location_calendar_language"
           ],
           rawCallable: true,
           transport: "json",
@@ -16407,7 +16537,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "set_location_calendar_language"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -18890,6 +19022,43 @@ var init_define_ENDPOINT_CATALOG = __esm({
             body: "unresolved",
             returns: "unresolved"
           }
+        },
+        {
+          id: "typed--build_course--locations-audios",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/audios",
+          path: "/membership/locations/{locationId}/audios",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "build_course"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "build_course",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (build_course)"
+          ]
         },
         {
           id: "memberships-courses--locations-categories-get",
@@ -21429,6 +21598,43 @@ var init_define_ENDPOINT_CATALOG = __esm({
           ]
         },
         {
+          id: "typed--set_coupon_price_scope--payments-coupon",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/payments/coupon",
+          path: "/payments/coupon",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "set_coupon_price_scope"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "set_coupon_price_scope",
+          tree: "typed-tool",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (set_coupon_price_scope)"
+          ],
+          publicEquivalent: [
+            "payments-v3__update-coupon",
+            "payments__update-coupon"
+          ]
+        },
+        {
           id: "events--coupon-list",
           method: "GET",
           url: "https://backend.leadconnectorhq.com/payments/coupon/list",
@@ -21442,7 +21648,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
             "agency-admin-bearer"
           ],
           coveredBy: [
-            "list_account_entities"
+            "list_account_entities",
+            "set_coupon_price_scope"
           ],
           rawCallable: true,
           transport: "json",
@@ -49692,7 +49899,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "create_brand_voice"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -49723,7 +49932,10 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           provenFor: [
             "agency-admin-bearer"
           ],
-          coveredBy: [],
+          coveredBy: [
+            "create_brand_voice",
+            "list_brand_voices"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -49796,7 +50008,10 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "create_brand_voice",
+            "list_brand_voices"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -50148,7 +50363,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           kind: "write",
           note: 'Executed on the sandbox 2026-09-10 by round trip \u2014 description changed, read back on a separate request, restored. \u{1F534} THE READ SHAPE IS NOT THE WRITE SHAPE. Sending back what GET returns answers 422 twice over. First it names ten server-added properties that "should not exist" and must be stripped: id, deleted, dateAdded, dateUpdated, isSystemGenerated, locationId, createdBy, lastUpdatedBy, version, notificationStatus. Then it rejects `openHours` \u2014 the sub-object the GET itself returned \u2014 with "openHours.must be a valid day of week / daysOfTheWeek must be an array / hours must be an array". Dropping openHours entirely lands a 200 and leaves the stored hours alone. So a naive read-modify-write is refused, and the refusal arrives one layer at a time.',
           reach: "proven",
-          coveredBy: [],
+          coveredBy: [
+            "update_calendar"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -50556,7 +50773,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "set_calendar_feature_flags"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -50589,7 +50808,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           kind: "write",
           proof: "executed",
           reach: "proven",
-          coveredBy: [],
+          coveredBy: [
+            "set_calendar_feature_flags"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -50775,7 +50996,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           summary: "THE way to set a calendar's days and hours. Availability lives here, not in the calendar's openHours.",
           note: 'Body: {rules:[{day:"monday",type:"wday",intervals:[{from:"09:00",to:"18:00"}]}, \u2026], name, timezone, isDefault, calendarIds:[\u2026]}. \u{1F534} `calendarIds` IS THE BINDING \u2014 a PUT that rewrites `rules` on a schedule whose calendarIds does not contain the target calendar is accepted, stored, and changes no slots. Adding the calendar id makes the same PUT take effect immediately. No userId/locationId in the body. Proven live 2026-09-03 and again 2026-09-17.',
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "update_schedule"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -51352,7 +51575,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "update_service_price"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -51951,6 +52176,41 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "clientportal-middleware--group-channels",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{groupId}/channels",
+          path: "/clientportal-middleware/communities/{locationId}/groups/{groupId}/channels",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: "list",
+          service: "memberships-courses",
+          tree: "memberships",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "groupId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "none-observed",
+            returns: "none-observed"
+          }
+        },
+        {
           id: "memberships-courses--groups-content-reports",
           method: "GET",
           url: "https://services.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{groupId}/content-reports",
@@ -52123,6 +52383,41 @@ Flagged to the operator as a security observation about the vendor, not a capabi
             query: "none-observed",
             body: "unresolved",
             returns: "unresolved"
+          }
+        },
+        {
+          id: "clientportal-middleware--group-users-list",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{groupId}/users/list",
+          path: "/clientportal-middleware/communities/{locationId}/groups/{groupId}/users/list",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: "list",
+          service: "memberships-courses",
+          tree: "memberships",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "groupId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "none-observed",
+            returns: "none-observed"
           }
         },
         {
@@ -54631,7 +54926,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "get_form_analytics"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -54815,7 +55112,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "get_form_analytics"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -58200,7 +58499,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "set_location_calendar_language"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -79686,6 +79987,274 @@ var init_define_TOOL_CATALOG = __esm({
         proofFloorRows: [],
         riskRows: [],
         rows: []
+      },
+      get_calendar: {
+        description: "Read one calendar, normalised, with its writable keys and the fields a partial PUT may reset \u2014 proof: live-runtime (2026-11-27); risk: read",
+        risk: "read",
+        proof: "live-runtime (2026-11-27)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars"
+        ],
+        proofFloorRows: [
+          "shared--calendars"
+        ],
+        riskRows: [
+          "shared--calendars"
+        ],
+        rows: [
+          "shared--calendars"
+        ]
+      },
+      update_calendar: {
+        description: "Change named calendar settings with a partial PUT of the changed keys plus the stored team, read back per key \u2014 proof: live-runtime (2026-11-27); risk: write",
+        risk: "write",
+        proof: "live-runtime (2026-11-27)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "calendars--calendars-put-put"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "calendars--calendars-put-put"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "calendars--calendars-put-put"
+        ],
+        rows: [
+          "shared--calendars",
+          "calendars--calendars-put-put"
+        ]
+      },
+      update_event: {
+        description: "Change a draft event's type or location type, read back per key \u2014 proof: live-runtime (2026-11-27); risk: write",
+        risk: "write",
+        proof: "live-runtime (2026-11-27)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "events--events-management-event-get",
+          "events--events-management-event-put"
+        ],
+        proofFloorRows: [
+          "events--events-management-event-get",
+          "events--events-management-event-put"
+        ],
+        riskRows: [
+          "events--events-management-event-get",
+          "events--events-management-event-put"
+        ],
+        rows: [
+          "events--events-management-event-get",
+          "events--events-management-event-put"
+        ]
+      },
+      list_brand_voices: {
+        description: "List a sub-account's brand voices, or read one by id \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "brand-kit--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ],
+        proofFloorRows: [
+          "brand-kit--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ],
+        riskRows: [
+          "brand-kit--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ],
+        rows: [
+          "brand-kit--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ]
+      },
+      create_brand_voice: {
+        description: "Create an empty brand voice with a chosen name \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "brand-kit--brand-boards-voices",
+          "ai-agents--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ],
+        proofFloorRows: [
+          "brand-kit--brand-boards-voices",
+          "ai-agents--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ],
+        riskRows: [
+          "brand-kit--brand-boards-voices",
+          "ai-agents--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ],
+        rows: [
+          "brand-kit--brand-boards-voices",
+          "ai-agents--brand-boards-voices",
+          "brand-kit--brand-boards-voices-get"
+        ]
+      },
+      set_calendar_feature_flags: {
+        description: "Turn the location's calendar modules (service menu, rooms, equipment) on or off, read back per switch \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "calendars--post-calendars-location-settings-feature-flags",
+          "calendars--location-settings-get"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "calendars--post-calendars-location-settings-feature-flags",
+          "calendars--location-settings-get"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "calendars--post-calendars-location-settings-feature-flags",
+          "calendars--location-settings-get"
+        ],
+        rows: [
+          "shared--calendars",
+          "calendars--post-calendars-location-settings-feature-flags",
+          "calendars--location-settings-get"
+        ]
+      },
+      update_schedule: {
+        description: "Rename an availability schedule, change its timezone or replace its availability rules with the key-stripped PUT, read back per key \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "calendars--calendars-schedules-put"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "calendars--calendars-schedules-put"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "calendars--calendars-schedules-put"
+        ],
+        rows: [
+          "shared--calendars",
+          "calendars--calendars-schedules-put"
+        ]
+      },
+      set_calendar_view_preferences: {
+        description: "Change one user's calendar view (calendar or list) or display timezone, read back per key \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "calendars--post-calendars-user-settings-features"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "calendars--post-calendars-user-settings-features"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "calendars--post-calendars-user-settings-features"
+        ],
+        rows: [
+          "shared--calendars",
+          "calendars--post-calendars-user-settings-features"
+        ]
+      },
+      set_location_calendar_language: {
+        description: "Set the location calendar-settings language the notifications follow, with the four-key PUT, read back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "pipelines-opportunities--locations-put"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "pipelines-opportunities--locations-put"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "pipelines-opportunities--locations-put"
+        ],
+        rows: [
+          "shared--calendars",
+          "pipelines-opportunities--locations-put"
+        ]
+      },
+      update_service_price: {
+        description: "Change one service variant's price with the whole-document PUT, read back, variant ids compared \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "calendars--calendars-services-put"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "calendars--calendars-services-put"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "calendars--calendars-services-put"
+        ],
+        rows: [
+          "shared--calendars",
+          "calendars--calendars-services-put"
+        ]
+      },
+      set_coupon_price_scope: {
+        description: "Limit a scheduled coupon to given price ids or clear the limit, read back from the coupon list \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "shared--calendars",
+          "events--coupon-list"
+        ],
+        proofFloorRows: [
+          "shared--calendars",
+          "events--coupon-list"
+        ],
+        riskRows: [
+          "shared--calendars",
+          "events--coupon-list"
+        ],
+        rows: [
+          "shared--calendars",
+          "events--coupon-list"
+        ]
+      },
+      get_form_analytics: {
+        description: "Read a form's Analytics tab: event count and the per-day graph \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "funnels--stats-count-get",
+          "funnels--graph-data-get"
+        ],
+        proofFloorRows: [
+          "funnels--stats-count-get",
+          "funnels--graph-data-get"
+        ],
+        riskRows: [
+          "funnels--stats-count-get",
+          "funnels--graph-data-get"
+        ],
+        rows: [
+          "funnels--stats-count-get",
+          "funnels--graph-data-get"
+        ]
       }
     };
   }
@@ -112319,6 +112888,10 @@ function isValidationBody(body2) {
   return Array.isArray(msg) ? msg.some(one) : one(msg);
 }
 function fromHttp(status, body2) {
+  const out = fromHttpCode(status, body2);
+  return out && typeof out === "object" && out.ok === false ? { ...out, status } : out;
+}
+function fromHttpCode(status, body2) {
   const detail = typeof body2 === "string" ? body2 : JSON.stringify(scrubSecrets(body2 ?? {}));
   if (status === 401 && isValidationBody(body2)) {
     return fail(
@@ -138743,8 +139316,8 @@ function settingsDiff(requested, after) {
   const got = settingsFrom(after);
   return Object.entries(requested).map(([k, want]) => {
     const have = got[k];
-    const same5 = k === "funnelPath" ? normPath(have) === normPath(want) : JSON.stringify(have ?? "") === JSON.stringify(want ?? "");
-    return { key: k, requested: want, readBack: have, applied: same5 };
+    const same6 = k === "funnelPath" ? normPath(have) === normPath(want) : JSON.stringify(have ?? "") === JSON.stringify(want ?? "");
+    return { key: k, requested: want, readBack: have, applied: same6 };
   });
 }
 function settingsSideEffects(requested, before, after, sentBody) {
@@ -138810,8 +139383,8 @@ var isStoreStep = (s) => s?.type === "store" || /^store-/.test(s?.key ?? "");
 function planReorder({ funnel, order }) {
   const steps = funnel.steps ?? [];
   const ids = steps.map((s) => s.id);
-  const same5 = order.length === ids.length && new Set(order).size === order.length && order.every((id) => ids.includes(id));
-  if (!same5) {
+  const same6 = order.length === ids.length && new Set(order).size === order.length && order.every((id) => ids.includes(id));
+  if (!same6) {
     return { refuse: `order must name EVERY step exactly once (${ids.length} on this funnel). The route replaces the whole steps array; a subset would drop steps.` };
   }
   if (funnel.type === "store" || steps.some(isStoreStep)) {
@@ -142225,6 +142798,41 @@ ${detail.slice(0, 400)}`);
     });
     return { video, licenseId };
   }
+  /** Audio lessons use their OWN rail (proven live 2026-11-09 on a TEST lesson, knowledge build-api correction 2026-11-27):
+   *  signed-url `type: "audios"` ("audio" is rejected 400) -> PUT bytes -> POST /assets-drm/assets (sourceEntityType audios,
+   *  assetType audio, `path` exactly as signed-url returned it) -> POST /membership/locations/{loc}/audios (bind by postId).
+   *  Read back: the lesson GET shows lesson.audio.id; GET /audios/{id}. */
+  async uploadAudio({ filePath, postId, title, mimeType = "audio/mpeg" }) {
+    this.assertLocalMediaGateway();
+    const bytes = await readFile(filePath);
+    const name = basename(filePath);
+    const durationInSeconds = await probeDuration(filePath);
+    const signed = await this.req(
+      "POST",
+      `${this.D}/assets/signed-url/upload`,
+      { source: "courses", entityId: this.loc, type: "audios", mimeType }
+    );
+    await this.putBytes(signed.signedUrl, bytes, mimeType);
+    const sourceEntityId = randomUUID3();
+    const { licenseId } = await this.req("POST", `${this.D}/assets`, {
+      asset: { sourceEntityId, sourceEntityType: "audios", entityId: this.loc, entityType: "Location" },
+      path: signed.path,
+      source: "courses",
+      bucket: signed.bucket,
+      assetType: "audio",
+      name,
+      durationInSeconds,
+      contentType: mimeType
+    });
+    const audio = await this.req("POST", `${this.M}/audios`, {
+      url: `https://storage.googleapis.com/${signed.bucket}/${signed.path}`,
+      title,
+      postId,
+      assetsLicenseId: licenseId,
+      id: sourceEntityId
+    });
+    return { audio, licenseId };
+  }
   transcodeStatus(licenseId) {
     return this.req("GET", `${this.D}/assets-license/${licenseId}/processing-status`);
   }
@@ -143013,6 +143621,610 @@ function makeCourseTools(deps) {
             amount: offer.amount ?? null,
             currency: offer.currency ?? null
           }))
+        });
+      }, args)
+    }
+  ];
+}
+
+// core/calendar-tools.mjs
+init_define_BUILDER_VALIDATORS();
+init_define_CONTACT_FILTER_FIELDS();
+init_define_ENDPOINT_CATALOG();
+init_define_ENDPOINT_OVERLAY();
+init_define_FUNNEL_ELEMENTS();
+init_define_TOOL_CATALOG();
+var SERVICES3 = "https://services.leadconnectorhq.com";
+var BACKEND4 = "https://backend.leadconnectorhq.com";
+var SAFE_ID2 = /^[A-Za-z0-9_-]{1,64}$/;
+var CALENDAR_REFUSED_KEYS = Object.freeze([
+  "id",
+  "locationId",
+  "deleted",
+  "createdBy",
+  "formSubmitRedirectUrl",
+  "isSystemGenerated",
+  "lastUpdatedBy",
+  "order",
+  "productId",
+  "priceId",
+  "providerId",
+  "version",
+  "notificationStatus",
+  "createdAt",
+  "updatedAt",
+  "dateAdded",
+  "dateUpdated"
+]);
+var REPLACE_GUARDED = ["openHours", "availabilities", "slotDuration", "slotDurationUnit", "slotInterval", "slotIntervalUnit"];
+var ACK_GUARDED = ["openHours", "availabilities"];
+var nullableInt = external_exports.number().int().min(0).nullable();
+var CALENDAR_PATCH_SHAPE = {
+  eventColor: external_exports.string().regex(/^#[0-9A-Fa-f]{6}$/),
+  slug: external_exports.string().regex(/^[a-z0-9][a-z0-9-]{0,99}$/),
+  enableRecurring: external_exports.boolean(),
+  autoConfirm: external_exports.boolean(),
+  allowCancellation: external_exports.boolean(),
+  allowReschedule: external_exports.boolean(),
+  enableConsentCheck: external_exports.boolean(),
+  enableGuests: external_exports.boolean(),
+  stickyContact: external_exports.boolean(),
+  formSubmitType: external_exports.enum(["ThankYouMessage", "RedirectURL"]),
+  preBuffer: external_exports.number().int().min(0),
+  slotBuffer: external_exports.number().int().min(0),
+  slotDuration: external_exports.number().int().min(1),
+  slotInterval: external_exports.number().int().min(1),
+  allowBookingAfter: nullableInt,
+  allowBookingAfterUnit: external_exports.string().nullable(),
+  calendarType: external_exports.enum(["round_robin", "collective"])
+};
+var CALENDAR_PATCH_KEYS = Object.freeze(Object.keys(CALENDAR_PATCH_SHAPE));
+var NORMALISED_KEYS = ["id", "name", "calendarType", "isActive", "groupId", "eventType", ...CALENDAR_PATCH_KEYS, ...REPLACE_GUARDED];
+var isEmpty = (v) => v === void 0 || v === null || v === "" || Array.isArray(v) && v.length === 0 || typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0;
+var same2 = (a, b) => isEmpty(a) && isEmpty(b) && !(typeof a === "boolean" || typeof b === "boolean") || JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+function normaliseCalendar(cal) {
+  const out = {};
+  for (const k of NORMALISED_KEYS) if (cal?.[k] !== void 0) out[k] = cal[k];
+  out.teamMembers = (Array.isArray(cal?.teamMembers) ? cal.teamMembers : []).map((m) => ({
+    userId: m?.userId ?? null,
+    priority: m?.priority ?? null,
+    isPrimary: m?.isPrimary ?? null,
+    locationConfigurations: m?.locationConfigurations ?? []
+  }));
+  return out;
+}
+function replaceRisk(cal) {
+  const nonEmpty2 = REPLACE_GUARDED.filter((k) => !isEmpty(cal?.[k]));
+  const needsAck = ACK_GUARDED.filter((k) => !isEmpty(cal?.[k]));
+  return {
+    nonEmpty: nonEmpty2,
+    needsAck,
+    warning: nonEmpty2.length ? `The calendar PUT replaces the fields it governs: a partial body has reset openHours to empty before. Stored and not re-sent: ${nonEmpty2.join(", ")}. The tool reads them after the write and names any that moved.` : "No replace-guarded field is stored on this calendar."
+  };
+}
+function buildCalendarBody(stored, patch) {
+  const keys = Object.keys(patch ?? {});
+  const refused = keys.filter((k) => CALENDAR_REFUSED_KEYS.includes(k) || REPLACE_GUARDED.includes(k) && !CALENDAR_PATCH_KEYS.includes(k));
+  if (refused.length) throw new Error(`update_calendar: these keys are not sent (refused by the server or no proven write shape): ${refused.join(", ")}`);
+  const unknown2 = keys.filter((k) => !CALENDAR_PATCH_KEYS.includes(k));
+  if (unknown2.length) throw new Error(`update_calendar: keys outside the typed patch: ${unknown2.join(", ")}. Writable: ${CALENDAR_PATCH_KEYS.join(", ")}`);
+  const changed = keys.filter((k) => !same2(stored?.[k], patch[k]));
+  const body2 = Object.fromEntries(changed.map((k) => [k, patch[k]]));
+  if (Array.isArray(stored?.teamMembers) && stored.teamMembers.length) body2.teamMembers = stored.teamMembers;
+  return { body: body2, changed };
+}
+async function readCalendar(gw, calendarId, locationId) {
+  const r = await gw.call("GET", `/calendars/${calendarId}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const cal = r.json?.calendar ?? r.json;
+  if (!cal || typeof cal !== "object") throw new Error("the calendar read returned no calendar");
+  if (cal.locationId !== locationId) throw new Error("the calendar does not belong to this location; nothing was sent");
+  return { cal };
+}
+var EVENT_PATCH_SHAPE = {
+  type: external_exports.enum(["rsvp", "ticketed"]),
+  locationType: external_exports.enum(["online", "in-person"])
+};
+var EVENT_TS = /^(updatedAt|updated_at|lastUpdated|modifiedAt|lastModified|dateUpdated)$/;
+var eventField = { type: (e) => e?.type ?? null, locationType: (e) => e?.location?.type ?? null };
+async function readEvent(gw, eventId, locationId) {
+  const r = await gw.call("GET", `/events-management/event/${eventId}?locationId=${encodeURIComponent(locationId)}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const ev = r.json?.event ?? r.json?.data ?? r.json;
+  if (!ev || typeof ev !== "object") throw new Error("the event read returned no event");
+  if (ev.locationId !== locationId) throw new Error("the event does not belong to this location; nothing was sent");
+  return { ev };
+}
+function makeCalendarTools(deps) {
+  const { describe: describe4, schema: schema2, guard: guard2 } = deps;
+  return [
+    {
+      name: "get_calendar",
+      description: describe4(
+        "get_calendar",
+        "Read one calendar (GET /calendars/{id}, services host), normalised: its settings, slot fields, openHours, availabilities and team members, with stored-only keys dropped. Also returns writableKeys (what update_calendar accepts) and replaceRisk (stored fields a partial PUT may reset). Reads only."
+      ),
+      inputSchema: schema2({ locationId: external_exports.string(), calendarId: external_exports.string().regex(SAFE_ID2) }),
+      capabilities: [{ method: "GET", path: "/calendars/{calendarId}", origin: SERVICES3 }],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.calendarId)) throw new Error("get_calendar: calendarId must be a plain id");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "ai", state: handlerDeps.state });
+        const { cal, error: error51 } = await readCalendar(gw, args.calendarId, args.locationId);
+        if (error51) return error51;
+        return ok({ calendar: normaliseCalendar(cal), writableKeys: CALENDAR_PATCH_KEYS, replaceRisk: replaceRisk(cal) });
+      }, args)
+    },
+    {
+      name: "update_calendar",
+      description: describe4(
+        "update_calendar",
+        "Change named settings on one calendar. Reads it, then sends only the changed keys plus the stored team members (PUT /calendars/{id}, services host); never echoes the whole GET (stored-only keys are refused 422). Preview (confirm false) makes one read, no write. The PUT replaces the fields it governs: when openHours or availabilities are stored, a confirmed call needs acceptReplaceRisk true; they are never re-sent (no proven write shape). Reads back on a separate GET and returns before, sent, after and applied for each key, plus any replace-guarded field that moved."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        calendarId: external_exports.string().regex(SAFE_ID2),
+        patch: external_exports.object(CALENDAR_PATCH_SHAPE).partial().strict(),
+        confirm: external_exports.boolean().default(false),
+        acceptReplaceRisk: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/calendars/{calendarId}", origin: SERVICES3 },
+        { method: "PUT", path: "/calendars/{calendarId}", origin: SERVICES3 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.calendarId)) throw new Error("update_calendar: calendarId must be a plain id");
+        const patch = args.patch ?? {};
+        if (!Object.keys(patch).length) throw new Error("update_calendar: patch names no setting");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "ai", state: handlerDeps.state });
+        const { cal: before, error: error51 } = await readCalendar(gw, args.calendarId, args.locationId);
+        if (error51) return error51;
+        const { body: body2, changed } = buildCalendarBody(before, patch);
+        const risk = replaceRisk(before);
+        if (!changed.length) return ok({ outcome: "no-change", calendarId: args.calendarId, note: "every patched key already holds that value; nothing was sent" });
+        if (!args.confirm) {
+          return ok({
+            preview: true,
+            calendarId: args.calendarId,
+            changed,
+            body: body2,
+            replaceRisk: risk,
+            note: "Preview only: one read, no write. Confirm to send this body and read the calendar back on a separate request."
+          });
+        }
+        if (risk.needsAck.length && args.acceptReplaceRisk !== true) {
+          throw new Error(`update_calendar: ${risk.needsAck.join(" and ")} stored on this calendar and the PUT may reset them; they are not re-sent. Pass acceptReplaceRisk:true to write anyway (the read-back names any that moved). Nothing was sent.`);
+        }
+        const put = await gw.call("PUT", `/calendars/${args.calendarId}`, body2);
+        if (!put.ok) return { ...fromHttp(put.status, put.json), httpStatus: put.status, sent: Object.keys(body2) };
+        const { cal: after, error: readError } = await readCalendar(gw, args.calendarId, args.locationId);
+        if (readError) return { ...readError, note: "the PUT answered 2xx but the read-back failed; the change is unverified" };
+        const changes = Object.fromEntries(changed.map((k) => [k, { before: before[k] ?? null, sent: body2[k], after: after[k] ?? null, applied: same2(after[k], body2[k]) }]));
+        const appliedCount = changed.filter((k) => changes[k].applied).length;
+        const guardedFieldsChanged = REPLACE_GUARDED.filter((k) => !changed.includes(k) && !same2(before[k], after[k]));
+        return ok({
+          outcome: appliedCount === changed.length ? "applied" : appliedCount ? "partial" : "not-applied",
+          calendarId: args.calendarId,
+          changes,
+          guardedFieldsChanged,
+          ...guardedFieldsChanged.length ? {
+            guardedBefore: Object.fromEntries(guardedFieldsChanged.map((k) => [k, before[k] ?? null])),
+            warning: `The PUT changed fields it was not sent: ${guardedFieldsChanged.join(", ")}. guardedBefore holds the prior values; restoring openHours or availabilities has no proven write shape here, so do it in the app or by a proven schedule route.`
+          } : {},
+          readBack: "calendar read on a separate GET after the PUT"
+        });
+      }, args)
+    },
+    {
+      name: "update_event",
+      description: describe4(
+        "update_event",
+        "Change an event's type (rsvp or ticketed) or its location type (online or in-person). Reads the event, then sends {locationId, status (as stored), changed keys} with PUT /events-management/event/{id} (services host); a location change keeps the rest of the stored location object. Proven only on a draft event, so a non-draft event is refused. Preview (confirm false) makes one read, no write. Reads back on a separate GET and returns before, after and applied per key, and otherKeysChanged (a switch to ticketed can set productId)."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        eventId: external_exports.string().regex(SAFE_ID2),
+        patch: external_exports.object(EVENT_PATCH_SHAPE).partial().strict(),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/events-management/event/{eventId}?locationId={loc}", origin: SERVICES3 },
+        { method: "PUT", path: "/events-management/event/{eventId}", origin: SERVICES3 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.eventId)) throw new Error("update_event: eventId must be a plain id");
+        const patch = args.patch ?? {};
+        const keys = Object.keys(patch);
+        const unknown2 = keys.filter((k) => !(k in EVENT_PATCH_SHAPE));
+        if (unknown2.length) throw new Error(`update_event: keys outside the typed patch: ${unknown2.join(", ")}`);
+        if (!keys.length) throw new Error("update_event: patch names no setting");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "ai", state: handlerDeps.state });
+        const { ev: before, error: error51 } = await readEvent(gw, args.eventId, args.locationId);
+        if (error51) return error51;
+        if (before.status !== "draft") throw new Error(`update_event: the event is ${before.status ?? "of unknown status"}; this write is proven only on a draft event. Nothing was sent.`);
+        const changed = keys.filter((k) => eventField[k](before) !== patch[k]);
+        if (!changed.length) return ok({ outcome: "no-change", eventId: args.eventId, note: "every patched key already holds that value; nothing was sent" });
+        const body2 = { locationId: args.locationId, status: before.status };
+        if (changed.includes("type")) body2.type = patch.type;
+        if (changed.includes("locationType")) body2.location = { ...before.location ?? {}, type: patch.locationType };
+        if (!args.confirm) {
+          return ok({
+            preview: true,
+            eventId: args.eventId,
+            changed,
+            body: body2,
+            note: "Preview only: one read, no write. Confirm to send this body and read the event back on a separate request."
+          });
+        }
+        const put = await gw.call("PUT", `/events-management/event/${args.eventId}`, body2);
+        if (!put.ok) return { ...fromHttp(put.status, put.json), httpStatus: put.status };
+        const { ev: after, error: readError } = await readEvent(gw, args.eventId, args.locationId);
+        if (readError) return { ...readError, note: "the PUT answered 2xx but the read-back failed; the change is unverified" };
+        const changes = Object.fromEntries(changed.map((k) => [k, { before: eventField[k](before), sent: patch[k], after: eventField[k](after), applied: eventField[k](after) === patch[k] }]));
+        const touched = /* @__PURE__ */ new Set([...changed.includes("type") ? ["type"] : [], ...changed.includes("locationType") ? ["location"] : []]);
+        const allKeys = [.../* @__PURE__ */ new Set([...Object.keys(before), ...Object.keys(after)])].sort();
+        const otherKeysChanged = allKeys.filter((k) => !touched.has(k) && !EVENT_TS.test(k) && JSON.stringify(before[k]) !== JSON.stringify(after[k]));
+        const appliedCount = changed.filter((k) => changes[k].applied).length;
+        return ok({
+          outcome: appliedCount === changed.length ? "applied" : appliedCount ? "partial" : "not-applied",
+          eventId: args.eventId,
+          changes,
+          otherKeysChanged,
+          readBack: "event read on a separate GET after the PUT"
+        });
+      }, args)
+    },
+    ...makeR4Tools(deps)
+  ];
+}
+var clone2 = (o) => JSON.parse(JSON.stringify(o));
+var outcomeOf = (applied, total) => applied === total ? "applied" : applied ? "partial" : "not-applied";
+var keyDiff = (a, b, skip) => [.../* @__PURE__ */ new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})])].filter((k) => !skip.includes(k) && JSON.stringify(a?.[k]) !== JSON.stringify(b?.[k])).sort();
+var STAMP_KEYS = ["updatedAt", "lastUpdatedBy", "__v", "dateUpdated", "lastUpdated", "traceId"];
+var wrote = (put) => put.ok ? null : { ...fromHttp(put.status, put.json), httpStatus: put.status };
+var PREVIEW_NOTE = "Preview only: reads, no write. Confirm to send this body and read it back on a separate request.";
+var FLAG_KEYS = ["isServiceMenuEnabled", "isRoomEnabled", "isEquipmentEnabled"];
+async function readFlags(gw, loc) {
+  const r = await gw.call("GET", `/calendars/location-settings/${loc}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const s = r.json?.locationSettings ?? r.json;
+  if (s?.locationId && s.locationId !== loc) throw new Error("the location settings read belongs to another location; nothing was sent");
+  return { flags: s?.featureFlags ?? null };
+}
+var SCHEDULE_READ_ONLY = ["id", "_id", "userId", "locationId", "createdBy", "deleted", "dateAdded", ...STAMP_KEYS];
+var HHMM2 = external_exports.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+var WEEKDAYS2 = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+var SCHEDULE_RULES = external_exports.array(external_exports.object({ type: external_exports.literal("wday"), day: external_exports.enum(WEEKDAYS2), intervals: external_exports.array(external_exports.object({ from: HHMM2, to: HHMM2 }).strict()).min(1).max(12) }).strict()).min(1).max(7).refine((rs) => new Set(rs.map((r) => r.day)).size === rs.length, "one rule per day");
+var ruleKey = (rs) => JSON.stringify((Array.isArray(rs) ? rs : []).map((r) => ({
+  type: r?.type ?? null,
+  day: r?.day ?? null,
+  intervals: (Array.isArray(r?.intervals) ? r.intervals : []).map((i) => ({ from: i?.from ?? null, to: i?.to ?? null }))
+})).sort((a, b) => WEEKDAYS2.indexOf(a.day) - WEEKDAYS2.indexOf(b.day)));
+var schedSame = (k, a, b) => k === "rules" ? ruleKey(a) === ruleKey(b) : a === b;
+async function readSchedule(gw, id, loc) {
+  const r = await gw.call("GET", `/calendars/schedules/${id}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const s = r.json?.schedule ?? r.json;
+  if (!s || typeof s !== "object") throw new Error("the schedule read returned no schedule");
+  if (s.locationId !== loc) throw new Error("the schedule does not belong to this location; nothing was sent");
+  return { sched: s };
+}
+async function readFeatures(gw, loc, user) {
+  const r = await gw.call("GET", `/calendars/user-settings/${loc}/${user}/features`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const f = r.json;
+  if (!f || typeof f !== "object") throw new Error("the user-settings read returned no body");
+  if (f.locationId !== loc || f.userId !== user) throw new Error("the user-settings body belongs to another user or location; nothing was sent");
+  const body2 = clone2(f);
+  delete body2.traceId;
+  return { features: body2 };
+}
+var featureValue = { activeView: (f) => f?.calendarFilters?.meetings?.activeView ?? null, timezonePreference: (f) => f?.userTimezonePreference ?? null };
+var LOCATION_BODY_KEYS = ["appStartDayOfWeek", "startDayOfWeek", "language", "use24hFormat"];
+function locationBody(cs) {
+  if (!cs) return null;
+  const h24 = "use_24hFormat" in cs ? cs.use_24hFormat : "use24hFormat" in cs ? cs.use24hFormat : void 0;
+  if (!("appStartDayOfWeek" in cs) || !("startDayOfWeek" in cs) || !("language" in cs) || h24 === void 0) return null;
+  return { appStartDayOfWeek: String(cs.appStartDayOfWeek), startDayOfWeek: String(cs.startDayOfWeek), language: cs.language, use24hFormat: Boolean(h24) };
+}
+async function readLocationCalendarSettings(gw, loc) {
+  const r = await gw.call("GET", `/locations/${loc}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const l = r.json?.location ?? r.json;
+  if (l?.id && l.id !== loc) throw new Error("the location read returned another location; nothing was sent");
+  return { cs: l?.calendarSettings ?? null };
+}
+async function readService(gw, id, loc) {
+  const r = await gw.call("GET", `/calendars/services/${id}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const s = r.json?.service ?? r.json;
+  if (!s || typeof s !== "object") throw new Error("the service read returned no service");
+  if (s.locationId !== loc) throw new Error("the service does not belong to this location; nothing was sent");
+  return { svc: s };
+}
+var stripStamps = (o) => JSON.parse(JSON.stringify(o, (k, v) => STAMP_KEYS.includes(k) ? void 0 : v));
+var variantIds = (s) => Array.isArray(s?.variants) ? s.variants.map((v) => v?.variantId ?? null) : [];
+var couponListPath = (loc) => `/payments/coupon/list?altId=${loc}&altType=location&limit=100&offset=0`;
+async function readCoupon(gw, id, loc) {
+  const r = await gw.call("GET", couponListPath(loc));
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const c = (Array.isArray(r.json?.data) ? r.json.data : []).find((x) => x?._id === id) ?? null;
+  if (!c) throw new Error("the coupon is not in this location's first 100 coupons; nothing was sent");
+  if (c.altId !== loc) throw new Error("the coupon belongs to another location; nothing was sent");
+  return { coupon: c };
+}
+var couponForm = (c, priceIds) => ({
+  id: c._id,
+  altId: c.altId,
+  altType: "location",
+  name: c.name,
+  code: c.code,
+  discountType: c.discountType,
+  discountValue: c.discountValue,
+  limitPerCustomer: c.limitPerCustomer ?? 1,
+  usageLimit: c.usageLimit,
+  applyToFuturePayments: c.applyToFuturePayments ?? false,
+  productIds: c.productIds,
+  startDate: c.startDate,
+  endDate: c.endDate,
+  priceIds
+});
+var samePriceIds = (stored, want) => JSON.stringify([...stored ?? []].sort()) === JSON.stringify([...want ?? []].sort());
+function makeR4Tools({ describe: describe4, schema: schema2, guard: guard2 }) {
+  return [
+    {
+      name: "set_calendar_feature_flags",
+      description: describe4(
+        "set_calendar_feature_flags",
+        "Turn the location's calendar modules on or off: isServiceMenuEnabled, isRoomEnabled, isEquipmentEnabled (the switches the account preferences save). Reads GET /calendars/location-settings/{locationId}, then POSTs all three switches to /calendars/location-settings/{locationId}/feature-flags (services host) and reads back on a separate GET. Preview (confirm false) reads only. Refuses when a stored switch is missing (no guessed body)."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        flags: external_exports.object(Object.fromEntries(FLAG_KEYS.map((k) => [k, external_exports.boolean()]))).partial().strict(),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/calendars/location-settings/{locationId}", origin: SERVICES3 },
+        { method: "POST", path: "/calendars/location-settings/{locationId}/feature-flags", origin: SERVICES3 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        const want = args.flags ?? {};
+        if (!Object.keys(want).length) throw new Error("set_calendar_feature_flags: flags names no switch");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "ai", state: handlerDeps.state });
+        const { flags: before, error: error51 } = await readFlags(gw, args.locationId);
+        if (error51) return error51;
+        if (!before || FLAG_KEYS.some((k) => typeof before[k] !== "boolean")) throw new Error("set_calendar_feature_flags: the stored featureFlags lack one of the three switches; nothing was sent");
+        const changed = Object.keys(want).filter((k) => before[k] !== want[k]);
+        if (!changed.length) return ok({ outcome: "no-change", note: "every switch already holds that value; nothing was sent" });
+        const body2 = Object.fromEntries(FLAG_KEYS.map((k) => [k, k in want ? want[k] : before[k]]));
+        if (!args.confirm) return ok({ preview: true, changed, body: body2, note: PREVIEW_NOTE });
+        const put = await gw.call("POST", `/calendars/location-settings/${args.locationId}/feature-flags`, body2);
+        if (wrote(put)) return wrote(put);
+        const { flags: after, error: readError } = await readFlags(gw, args.locationId);
+        if (readError) return { ...readError, note: "the POST answered 2xx but the read-back failed; the change is unverified" };
+        const changes = Object.fromEntries(changed.map((k) => [k, { before: before[k], sent: body2[k], after: after?.[k] ?? null, applied: after?.[k] === body2[k] }]));
+        return ok({ outcome: outcomeOf(changed.filter((k) => changes[k].applied).length, changed.length), changes, readBack: "location settings read on a separate GET after the POST" });
+      }, args)
+    },
+    {
+      name: "update_schedule",
+      description: describe4(
+        "update_schedule",
+        "Rename an availability schedule, change its timezone, or replace its availability rules (one {type wday, day, intervals [{from, to}]} entry per day). Reads GET /calendars/schedules/{id}, then PUTs the read object with the read-only keys removed (id, userId, locationId, createdBy, deleted, stamps) and the patched keys changed, and reads back on a separate GET (backend host). calendarIds are re-sent as stored, never edited; rules are re-sent as stored unless patched. Preview (confirm false) reads only. Returns before, after and applied per key, and any other key that moved."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        scheduleId: external_exports.string().regex(SAFE_ID2),
+        patch: external_exports.object({ name: external_exports.string().min(1).max(200), timezone: external_exports.string().regex(/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/), rules: SCHEDULE_RULES }).partial().strict(),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/calendars/schedules/{scheduleId}", origin: BACKEND4 },
+        { method: "PUT", path: "/calendars/schedules/{scheduleId}", origin: BACKEND4 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.scheduleId)) throw new Error("update_schedule: scheduleId must be a plain id");
+        const patch = args.patch ?? {};
+        if (!Object.keys(patch).length) throw new Error("update_schedule: patch names no setting");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "jwt", state: handlerDeps.state });
+        const { sched: before, error: error51 } = await readSchedule(gw, args.scheduleId, args.locationId);
+        if (error51) return error51;
+        const changed = Object.keys(patch).filter((k) => !schedSame(k, before[k], patch[k]));
+        if (!changed.length) return ok({ outcome: "no-change", scheduleId: args.scheduleId, note: "every patched key already holds that value; nothing was sent" });
+        const body2 = clone2(before);
+        for (const k of SCHEDULE_READ_ONLY) delete body2[k];
+        for (const k of changed) body2[k] = patch[k];
+        if (!args.confirm) return ok({ preview: true, scheduleId: args.scheduleId, changed, body: body2, note: PREVIEW_NOTE });
+        const put = await gw.call("PUT", `/calendars/schedules/${args.scheduleId}`, body2);
+        if (wrote(put)) return wrote(put);
+        const { sched: after, error: readError } = await readSchedule(gw, args.scheduleId, args.locationId);
+        if (readError) return { ...readError, note: "the PUT answered 2xx but the read-back failed; the change is unverified" };
+        const changes = Object.fromEntries(changed.map((k) => [k, { before: before[k] ?? null, sent: body2[k], after: after[k] ?? null, applied: schedSame(k, after[k], body2[k]) }]));
+        return ok({
+          outcome: outcomeOf(changed.filter((k) => changes[k].applied).length, changed.length),
+          scheduleId: args.scheduleId,
+          changes,
+          otherKeysChanged: keyDiff(before, after, [...changed, ...STAMP_KEYS]),
+          readBack: "schedule read on a separate GET after the PUT"
+        });
+      }, args)
+    },
+    {
+      name: "set_calendar_view_preferences",
+      description: describe4(
+        "set_calendar_view_preferences",
+        "Change one user's calendar view preferences: the appointments view (activeView calendar or list) or the timezone the calendar is shown in (timezonePreference {label, value}). Reads GET /calendars/user-settings/{locationId}/{userId}/features, then POSTs the whole body back with that key changed to /calendars/user-settings/features (backend host; a PUT there is 404) and reads back on a separate GET. Preview (confirm false) reads only."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        userId: external_exports.string().regex(SAFE_ID2),
+        patch: external_exports.object({
+          activeView: external_exports.enum(["calendar", "list"]),
+          timezonePreference: external_exports.object({ label: external_exports.string().min(1).max(120), value: external_exports.string().min(1).max(80) }).strict()
+        }).partial().strict(),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/calendars/user-settings/{locationId}/{userId}/features", origin: BACKEND4 },
+        { method: "POST", path: "/calendars/user-settings/features", origin: BACKEND4 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.userId)) throw new Error("set_calendar_view_preferences: userId must be a plain id");
+        const patch = args.patch ?? {};
+        if (!Object.keys(patch).length) throw new Error("set_calendar_view_preferences: patch names no setting");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "jwt", state: handlerDeps.state });
+        const { features: before, error: error51 } = await readFeatures(gw, args.locationId, args.userId);
+        if (error51) return error51;
+        const changed = Object.keys(patch).filter((k) => JSON.stringify(featureValue[k](before)) !== JSON.stringify(patch[k]));
+        if (!changed.length) return ok({ outcome: "no-change", note: "every patched key already holds that value; nothing was sent" });
+        const body2 = clone2(before);
+        if (changed.includes("activeView")) {
+          if (!body2.calendarFilters?.meetings || typeof body2.calendarFilters.meetings !== "object") throw new Error("set_calendar_view_preferences: the stored body has no calendarFilters.meetings; nothing was sent");
+          body2.calendarFilters.meetings.activeView = patch.activeView;
+        }
+        if (changed.includes("timezonePreference")) body2.userTimezonePreference = { ...patch.timezonePreference };
+        if (!args.confirm) return ok({ preview: true, changed, body: body2, note: PREVIEW_NOTE });
+        const put = await gw.call("POST", "/calendars/user-settings/features", body2);
+        if (wrote(put)) return wrote(put);
+        const { features: after, error: readError } = await readFeatures(gw, args.locationId, args.userId);
+        if (readError) return { ...readError, note: "the POST answered 2xx but the read-back failed; the change is unverified" };
+        const changes = Object.fromEntries(changed.map((k) => [k, {
+          before: featureValue[k](before),
+          sent: patch[k],
+          after: featureValue[k](after),
+          applied: JSON.stringify(featureValue[k](after)) === JSON.stringify(patch[k])
+        }]));
+        return ok({ outcome: outcomeOf(changed.filter((k) => changes[k].applied).length, changed.length), changes, readBack: "user settings read on a separate GET after the POST" });
+      }, args)
+    },
+    {
+      name: "set_location_calendar_language",
+      description: describe4(
+        "set_location_calendar_language",
+        "Set the language of the location's calendar settings, which the calendar notifications follow (there is no per-calendar language key). Reads GET /locations/{locationId}, then PUTs exactly the four calendar-settings keys the app's account preferences send (appStartDayOfWeek, startDayOfWeek, language, use24hFormat), with only language changed (services host), and reads back on a separate GET. Empty string is the default. Preview (confirm false) reads only."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        language: external_exports.string().regex(/^([a-z]{2}([_-][A-Za-z]{2})?)?$/),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/locations/{locationId}", origin: SERVICES3 },
+        { method: "PUT", path: "/locations/{locationId}", origin: SERVICES3 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "ai", state: handlerDeps.state });
+        const { cs, error: error51 } = await readLocationCalendarSettings(gw, args.locationId);
+        if (error51) return error51;
+        const stored = locationBody(cs);
+        if (!stored) throw new Error("set_location_calendar_language: the stored calendarSettings lack one of the four keys this write sends; nothing was sent");
+        if (stored.language === args.language) return ok({ outcome: "no-change", note: "the language already holds that value; nothing was sent" });
+        const body2 = { ...stored, language: args.language };
+        if (!args.confirm) return ok({ preview: true, body: body2, note: PREVIEW_NOTE });
+        const put = await gw.call("PUT", `/locations/${args.locationId}`, body2);
+        if (wrote(put)) return wrote(put);
+        const { cs: csAfter, error: readError } = await readLocationCalendarSettings(gw, args.locationId);
+        if (readError) return { ...readError, note: "the PUT answered 2xx but the read-back failed; the change is unverified" };
+        const after = locationBody(csAfter);
+        const otherKeysChanged = LOCATION_BODY_KEYS.filter((k) => k !== "language" && after?.[k] !== stored[k]);
+        return ok({
+          outcome: after?.language === args.language ? "applied" : "not-applied",
+          changes: { language: { before: stored.language, sent: args.language, after: after?.language ?? null, applied: after?.language === args.language } },
+          otherKeysChanged,
+          readBack: "location read on a separate GET after the PUT"
+        });
+      }, args)
+    },
+    {
+      name: "update_service_price",
+      description: describe4(
+        "update_service_price",
+        "Change the price of one variant of a service (variants[i].payment.amount; the top-level payment.amount is accepted and not applied). Reads GET /calendars/services/{id}, then PUTs the whole service back with that one amount changed and the stamps removed (backend host; the PUT is a whole-document write), and reads back on a separate GET. Compares every variantId before and after, because a PUT has rewritten them. Preview (confirm false) reads only."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        serviceId: external_exports.string().regex(SAFE_ID2),
+        variantIndex: external_exports.number().int().min(0),
+        amount: external_exports.number().min(0),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/calendars/services/{serviceId}", origin: BACKEND4 },
+        { method: "PUT", path: "/calendars/services/{serviceId}", origin: BACKEND4 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.serviceId)) throw new Error("update_service_price: serviceId must be a plain id");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "jwt", state: handlerDeps.state });
+        const { svc: before, error: error51 } = await readService(gw, args.serviceId, args.locationId);
+        if (error51) return error51;
+        const v = Array.isArray(before.variants) ? before.variants[args.variantIndex] : void 0;
+        if (!v || typeof v?.payment?.amount !== "number") throw new Error(`update_service_price: the service has no variants[${args.variantIndex}].payment.amount; nothing was sent`);
+        if (v.payment.amount === args.amount) return ok({ outcome: "no-change", note: "the variant already has that amount; nothing was sent" });
+        const body2 = stripStamps(before);
+        body2.variants[args.variantIndex].payment.amount = args.amount;
+        if (!args.confirm) return ok({ preview: true, serviceId: args.serviceId, variantIndex: args.variantIndex, from: v.payment.amount, to: args.amount, note: PREVIEW_NOTE });
+        const put = await gw.call("PUT", `/calendars/services/${args.serviceId}`, body2);
+        if (wrote(put)) return wrote(put);
+        const { svc: after, error: readError } = await readService(gw, args.serviceId, args.locationId);
+        if (readError) return { ...readError, note: "the PUT answered 2xx but the read-back failed; the change is unverified" };
+        const got = after?.variants?.[args.variantIndex]?.payment?.amount ?? null;
+        const variantIdsChanged = JSON.stringify(variantIds(before)) !== JSON.stringify(variantIds(after));
+        const a = stripStamps(after);
+        const b = stripStamps(before);
+        if (a.variants?.[args.variantIndex]?.payment) a.variants[args.variantIndex].payment.amount = null;
+        if (b.variants?.[args.variantIndex]?.payment) b.variants[args.variantIndex].payment.amount = null;
+        a.variants = (a.variants ?? []).map((x) => ({ ...x, variantId: null }));
+        b.variants = (b.variants ?? []).map((x) => ({ ...x, variantId: null }));
+        return ok({
+          outcome: got === args.amount ? "applied" : "not-applied",
+          serviceId: args.serviceId,
+          changes: { [`variants[${args.variantIndex}].payment.amount`]: { before: v.payment.amount, sent: args.amount, after: got, applied: got === args.amount } },
+          variantIdsChanged,
+          otherKeysChanged: keyDiff(b, a, []),
+          ...variantIdsChanged ? {
+            variantIdsBefore: variantIds(before),
+            variantIdsAfter: variantIds(after),
+            warning: "The PUT rewrote the variantId of one or more variants. Anything holding the old variant ids (links, bookings) may need the new ones."
+          } : {},
+          readBack: "service read on a separate GET after the PUT"
+        });
+      }, args)
+    },
+    {
+      name: "set_coupon_price_scope",
+      description: describe4(
+        "set_coupon_price_scope",
+        "Limit a coupon to given price ids (for example an event ticket price), or clear that limit with an empty list. Proven only on a scheduled coupon, so any other status is refused. Reads the coupon from GET /payments/coupon/list, then PUTs the coupon form to /payments/coupon with priceIds set (clearing sends priceIds null; an empty array is refused 422) on the backend host, and reads back from the list on a separate GET. Preview (confirm false) reads only."
+      ),
+      inputSchema: schema2({
+        locationId: external_exports.string(),
+        couponId: external_exports.string().regex(SAFE_ID2),
+        priceIds: external_exports.array(external_exports.string().regex(SAFE_ID2)).max(50),
+        confirm: external_exports.boolean().default(false)
+      }),
+      capabilities: [
+        { method: "GET", path: "/payments/coupon/list?altId={loc}&altType=location&limit=100&offset=0", origin: BACKEND4 },
+        { method: "PUT", path: "/payments/coupon", origin: BACKEND4 }
+      ],
+      handler: async (args, handlerDeps) => guard2(async () => {
+        if (!isSafeId(args.couponId)) throw new Error("set_coupon_price_scope: couponId must be a plain id");
+        const gw = handlerDeps.makeGw({ loc: args.locationId, rail: "jwt", state: handlerDeps.state });
+        const { coupon: before, error: error51 } = await readCoupon(gw, args.couponId, args.locationId);
+        if (error51) return error51;
+        if (before.status !== "scheduled") throw new Error(`set_coupon_price_scope: the coupon is ${before.status ?? "of unknown status"}; this write is proven only on a scheduled coupon. Nothing was sent.`);
+        if (samePriceIds(before.priceIds, args.priceIds)) return ok({ outcome: "no-change", note: "the coupon already has that price scope; nothing was sent" });
+        const body2 = couponForm(before, args.priceIds.length ? args.priceIds : null);
+        if (!args.confirm) return ok({ preview: true, couponId: args.couponId, body: body2, note: PREVIEW_NOTE });
+        const put = await gw.call("PUT", "/payments/coupon", body2);
+        if (wrote(put)) return wrote(put);
+        const { coupon: after, error: readError } = await readCoupon(gw, args.couponId, args.locationId);
+        if (readError) return { ...readError, note: "the PUT answered 2xx but the read-back failed; the change is unverified" };
+        const applied = samePriceIds(after.priceIds, args.priceIds);
+        return ok({
+          outcome: applied ? "applied" : "not-applied",
+          couponId: args.couponId,
+          changes: { priceIds: { before: before.priceIds ?? null, sent: body2.priceIds, after: after.priceIds ?? null, applied } },
+          otherKeysChanged: keyDiff(before, after, ["priceIds", ...STAMP_KEYS]),
+          readBack: "coupon read from the list on a separate GET after the PUT"
         });
       }, args)
     }
@@ -145108,7 +146320,7 @@ var SETTINGS_SPEC = Object.freeze({
   statsView: { ui: "Stats view toggle (meta.statsView)", def: false, type: "boolean" }
 });
 var KNOWN_SETTINGS_KEYS = new Set(Object.keys(SETTINGS_SPEC));
-var HHMM2 = /^([01]\d|2[0-3]):[0-5]\d$/;
+var HHMM3 = /^([01]\d|2[0-3]):[0-5]\d$/;
 var EMAIL = /^[^\s@{}]+@[^\s@{}]+\.[^\s@{}]+$/;
 var E164ISH = /^\+?[1-9]\d{6,14}$/;
 var isMergeTag = (v) => typeof v === "string" && /\{\{[^}]+\}\}/.test(v);
@@ -145153,13 +146365,13 @@ function normalizeSettings(settings, ctx = {}) {
       if (!WINDOW_CONDITIONS.includes(condition)) refuse3("SETTINGS_VALUE", `settings.window.condition must be 'when' (the only value the Settings tab stores; corpus 15/15) \u2014 got ${JSON.stringify(condition)}`);
       const start = w.start ?? "08:00", end = w.end ?? "17:00";
       for (const [k, v] of [["start", start], ["end", end]]) {
-        if (typeof v !== "string" || !HHMM2.test(v)) {
+        if (typeof v !== "string" || !HHMM3.test(v)) {
           refuse3("SETTINGS_VALUE", `settings.window.${k} must be 24h 'HH:mm' (UI stores e.g. '08:00', '17:00') \u2014 got ${JSON.stringify(v)}`);
           continue;
         }
         if (Number(v.slice(3)) % 15 !== 0) refuse3("SETTINGS_VALUE", `settings.window.${k} '${v}' is not on the UI's 15-minute grid (the picker offers only :00/:15/:30/:45)`);
       }
-      if (HHMM2.test(start) && HHMM2.test(end) && end <= start) warn(`settings.window: end '${end}' is not after start '${start}' \u2014 the UI does not validate this, but no window would ever be open`);
+      if (HHMM3.test(start) && HHMM3.test(end) && end <= start) warn(`settings.window: end '${end}' is not after start '${start}' \u2014 the UI does not validate this, but no window would ever be open`);
       let days = w.days ?? [1, 2, 3, 4, 5];
       if (!Array.isArray(days) || !days.length || days.some((d) => !Number.isInteger(d) || d < 0 || d > 6)) refuse3("SETTINGS_VALUE", `settings.window.days must be a non-empty array of weekday numbers 0 (Sunday) \u2026 6 (Saturday) \u2014 got ${JSON.stringify(w.days)}`);
       else days = [...new Set(days)].sort((a, b) => a - b);
@@ -210947,15 +212159,15 @@ function fires(rule2, attrs) {
     return false;
   }
 }
-var ruleKey = (type, r) => `${type}.${r.field}${r.variant ? "@" + r.variant : ""}`;
+var ruleKey2 = (type, r) => `${type}.${r.field}${r.variant ? "@" + r.variant : ""}`;
 var skipped = (skip, key) => skip === true || Array.isArray(skip) && skip.includes(key);
 function checkEnforcement(node, attrs, meta3, ctx) {
   const e = meta3?.enforcement;
   if (!e) return;
   const skip = ctx?.skipEnforcement;
-  const fired = (e.throw ?? []).filter((r) => !skipped(skip, ruleKey(meta3.type, r)) && fires(r, attrs));
+  const fired = (e.throw ?? []).filter((r) => !skipped(skip, ruleKey2(meta3.type, r)) && fires(r, attrs));
   for (const r of e.warn ?? []) {
-    if (skipped(skip, ruleKey(meta3.type, r))) continue;
+    if (skipped(skip, ruleKey2(meta3.type, r))) continue;
     if (fires(r, attrs)) ctx?.warn?.(`ENFORCEMENT_SOFT: '${node.ref ?? node.name ?? "?"}' (${meta3.type}) trips GHL's rule on '${r.field}' \u2014 guard: ${r.guard} \u2014 ${r.support}`);
   }
   if (!fired.length) return;
@@ -210964,7 +212176,7 @@ function checkEnforcement(node, attrs, meta3, ctx) {
     "ENFORCEMENT",
     `ENFORCEMENT: step '${node.ref ?? node.name ?? "?"}' (${meta3.type}) is missing required field(s) GHL will flag:
 ${lines.join("\n")}
-GHL would SAVE this step and flag it (or silently no-op at runtime) \u2014 this engine refuses instead. Fill the field(s), or pass skipEnforcement (true, or ['${ruleKey(meta3.type, fired[0])}']) if you are certain.`
+GHL would SAVE this step and flag it (or silently no-op at runtime) \u2014 this engine refuses instead. Fill the field(s), or pass skipEnforcement (true, or ['${ruleKey2(meta3.type, fired[0])}']) if you are certain.`
   );
 }
 function enforceTemplates(templates, catalog, ctx) {
@@ -211070,7 +212282,7 @@ init_define_ENDPOINT_CATALOG();
 init_define_ENDPOINT_OVERLAY();
 init_define_FUNNEL_ELEMENTS();
 init_define_TOOL_CATALOG();
-var clone2 = (v) => v === void 0 ? v : JSON.parse(JSON.stringify(v));
+var clone3 = (v) => v === void 0 ? v : JSON.parse(JSON.stringify(v));
 function applyUiDefaults(templates, catalog, ctx) {
   if (!catalog?.step || ctx?.skipUiDefaults === true) return 0;
   let added = 0;
@@ -211081,13 +212293,13 @@ function applyUiDefaults(templates, catalog, ctx) {
     const attrs = t.attributes ?? (t.attributes = {});
     for (const [k, v] of Object.entries(meta3.uiDefaults ?? {})) {
       if (attrs[k] === void 0) {
-        attrs[k] = clone2(v);
+        attrs[k] = clone3(v);
         added++;
       }
     }
     for (const [k, v] of Object.entries(meta3.uiForced ?? {})) {
       if (attrs[k] === void 0) {
-        attrs[k] = clone2(v);
+        attrs[k] = clone3(v);
         added++;
       } else if (JSON.stringify(attrs[k]) !== JSON.stringify(v))
         ctx?.warn?.(`UI_FORCED_MISMATCH: '${t.name ?? t.id}' (${t.type}) emits ${k}=${JSON.stringify(attrs[k])} but the UI's constructor always sets ${JSON.stringify(v)}`);
@@ -211529,7 +212741,7 @@ init_define_TOOL_CATALOG();
 import { createHash as createHash6 } from "node:crypto";
 var isObj2 = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 var fingerprint = (v) => createHash6("sha1").update(JSON.stringify(v) ?? "undefined").digest("hex").slice(0, 12);
-var same2 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+var same3 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 function remapIds(value, map2) {
   if (!map2 || map2.size === 0) return value;
   if (typeof value === "string") return map2.has(value) ? map2.get(value) : value;
@@ -211542,7 +212754,7 @@ function remapIds(value, map2) {
   return value;
 }
 function diffPaths(compiled, stored, p2 = [], out = []) {
-  if (same2(compiled, stored)) return out;
+  if (same3(compiled, stored)) return out;
   if (isObj2(compiled) && isObj2(stored)) {
     for (const k of /* @__PURE__ */ new Set([...Object.keys(compiled), ...Object.keys(stored)])) {
       if (!(k in stored)) out.push({ p: [...p2, k], f: compiled[k] });
@@ -211599,7 +212811,7 @@ function applyResidual(template, entries) {
   for (const e of entries ?? []) {
     if ((e.g ?? []).some(([k, h]) => elementPrint(pristine, e.p.slice(0, k + 1), minted) !== h)) continue;
     const cur = getAt(template, e.p);
-    const matches = e.any ? cur.found : "f" in e ? cur.found && same2(cur.value, e.f) : !cur.found;
+    const matches = e.any ? cur.found : "f" in e ? cur.found && same3(cur.value, e.f) : !cur.found;
     if (!matches) continue;
     setAt(template, e.p, e);
     applied++;
@@ -219872,11 +221084,11 @@ function duplicateStep(templates, stepId, idGen, { afterId } = {}) {
   }
   const marked = tpls.find((t) => t.id === stepId);
   const { comments, id: _id, next: _n, parentKey: _p, parent: _pa, order: _o, ...rest } = marked;
-  const clone4 = { ...JSON.parse(JSON.stringify(rest)), id: idGen() };
-  if (src.advanceCanvasMeta) clone4.advanceCanvasMeta = JSON.parse(JSON.stringify(src.advanceCanvasMeta));
-  const r = insertAfter(tpls, clone4, afterId ?? stepId);
+  const clone5 = { ...JSON.parse(JSON.stringify(rest)), id: idGen() };
+  if (src.advanceCanvasMeta) clone5.advanceCanvasMeta = JSON.parse(JSON.stringify(src.advanceCanvasMeta));
+  const r = insertAfter(tpls, clone5, afterId ?? stepId);
   if (!r.diff.createdSteps?.length) throw new Error(`duplicateStep: insert anchor '${afterId ?? stepId}' not found`);
-  return { templates: r.templates, diff: { ...r.diff, modifiedSteps: [.../* @__PURE__ */ new Set([...r.diff.modifiedSteps ?? [], ...modified])] }, newId: clone4.id };
+  return { templates: r.templates, diff: { ...r.diff, modifiedSteps: [.../* @__PURE__ */ new Set([...r.diff.modifiedSteps ?? [], ...modified])] }, newId: clone5.id };
 }
 var TAG_CONDITION_SUBTYPES = /* @__PURE__ */ new Set(["tags"]);
 function swapInArray(arr, oldTag, newTag) {
@@ -220333,7 +221545,7 @@ var CUSTOM_OBJECT_STEP_TYPES = /* @__PURE__ */ new Set(["create_custom_object", 
 var CRM_KEYS = /* @__PURE__ */ new Set(["contact", "business", "company", "opportunity"]);
 var NOT_SETTABLE = /* @__PURE__ */ new Set(["TEXTBOX_LIST", "SIGNATURE", "FILE_UPLOAD"]);
 var isMerge = (v) => typeof v === "string" && v.includes("{{");
-var isEmpty = (v) => v == null || typeof v === "string" && !v.trim() || Array.isArray(v) && v.length === 0;
+var isEmpty2 = (v) => v == null || typeof v === "string" && !v.trim() || Array.isArray(v) && v.length === 0;
 function referencedObjectKeys(templates = []) {
   return [...new Set(templates.filter((t) => CUSTOM_OBJECT_STEP_TYPES.has(t?.type)).map((t) => t.attributes?.key).filter((k) => typeof k === "string" && k && !CRM_KEYS.has(k.toLowerCase())))];
 }
@@ -220369,7 +221581,7 @@ function checkCustomObjectSteps(templates = [], schemas = /* @__PURE__ */ new Ma
         continue;
       }
       if (NOT_SETTABLE.has(def.dataType)) err(t, "CUSTOM_OBJECT_FIELD_TYPE", `field '${def.name ?? def.fieldKey}' is ${def.dataType}, which this step cannot set (the builder never offers it)`);
-      if (t.type === "clear_custom_object_fields" || isMerge(f.value) || isEmpty(f.value)) continue;
+      if (t.type === "clear_custom_object_fields" || isMerge(f.value) || isEmpty2(f.value)) continue;
       const opts = (def.picklistOptions ?? def.options ?? []).map((o) => typeof o === "string" ? o : o?.value ?? o?.label).filter((x) => x != null);
       if (["SINGLE_OPTIONS", "RADIO"].includes(def.dataType) && opts.length && !opts.includes(f.value))
         err(t, "CUSTOM_OBJECT_OPTION", `field '${def.name ?? def.fieldKey}' value ${JSON.stringify(f.value)} is not one of its options (${opts.map((o) => JSON.stringify(o)).join(", ")})`);
@@ -220382,7 +221594,7 @@ function checkCustomObjectSteps(templates = [], schemas = /* @__PURE__ */ new Ma
       const mandatory = (schema2.fields ?? []).filter((f) => f.fieldKey === schema2.object?.primaryDisplayProperty || (schema2.object?.requiredProperties ?? []).includes(f.fieldKey));
       for (const m of mandatory) {
         const given = fields2.find((f) => f?.fieldKey === m.id);
-        if (!given || isEmpty(given.value)) err(t, "CUSTOM_OBJECT_REQUIRED", `creating a '${key}' record needs '${m.name ?? m.fieldKey}' (the object's ${m.fieldKey === schema2.object?.primaryDisplayProperty ? "primary display property" : "required property"}), and the step does not set it`);
+        if (!given || isEmpty2(given.value)) err(t, "CUSTOM_OBJECT_REQUIRED", `creating a '${key}' record needs '${m.name ?? m.fieldKey}' (the object's ${m.fieldKey === schema2.object?.primaryDisplayProperty ? "primary display property" : "required property"}), and the step does not set it`);
       }
     }
     if (!fields2.length && !(a.followers ?? []).length && !a.owner && !a.clearOwner && !a.clearFollowers)
@@ -224336,8 +225548,8 @@ function planPipelineEdit(row, edit = {}) {
   });
   if (edit.stageOrder !== void 0) {
     const order = edit.stageOrder;
-    const same5 = Array.isArray(order) && order.length === final.length && new Set(order).size === order.length && order.every((id) => keptIds.has(id));
-    if (!same5) errors.push("stageOrder must list every KEPT existing stage id exactly once (new stages are placed with afterStageId)");
+    const same6 = Array.isArray(order) && order.length === final.length && new Set(order).size === order.length && order.every((id) => keptIds.has(id));
+    if (!same6) errors.push("stageOrder must list every KEPT existing stage id exactly once (new stages are placed with afterStageId)");
     else final = order.map((id) => final.find((s) => s.id === id));
   }
   for (const a of add) {
@@ -225463,7 +226675,7 @@ init_define_ENDPOINT_CATALOG();
 init_define_ENDPOINT_OVERLAY();
 init_define_FUNNEL_ELEMENTS();
 init_define_TOOL_CATALOG();
-var HHMM3 = /^([01]\d|2[0-3]):[0-5]\d$/;
+var HHMM4 = /^([01]\d|2[0-3]):[0-5]\d$/;
 function loadDoctrinePack(json2) {
   const errors = [];
   let raw = json2;
@@ -225479,7 +226691,7 @@ function loadDoctrinePack(json2) {
   if (raw.sendWindow !== void 0) {
     const w = raw.sendWindow;
     if (!w || typeof w !== "object") errors.push("sendWindow must be an object");
-    else if (!HHMM3.test(w.start ?? "") || !HHMM3.test(w.end ?? "")) errors.push("sendWindow.start/end must be HH:MM");
+    else if (!HHMM4.test(w.start ?? "") || !HHMM4.test(w.end ?? "")) errors.push("sendWindow.start/end must be HH:MM");
     else rules.sendWindow = { start: w.start, end: w.end, days: Array.isArray(w.days) ? w.days : null };
   }
   if (raw.requireRedirectPage !== void 0) {
@@ -225733,12 +226945,12 @@ init_define_ENDPOINT_CATALOG();
 init_define_ENDPOINT_OVERLAY();
 init_define_FUNNEL_ELEMENTS();
 init_define_TOOL_CATALOG();
-var BACKEND4 = "https://backend.leadconnectorhq.com";
+var BACKEND5 = "https://backend.leadconnectorhq.com";
 var Credentials = class {
   constructor(api) {
     this.api = api;
     this.loc = api.loc;
-    this.C = `${BACKEND4}/certificates/locations/${api.loc}`;
+    this.C = `${BACKEND5}/certificates/locations/${api.loc}`;
   }
   req(...a) {
     return this.api.req(...a);
@@ -226233,7 +227445,7 @@ async function buildCourse({
           visibility: itemVisibility(chapter, lesson),
           embed
         });
-        const output = { type, postId: post.id, title: lesson.title, embed: !!embed };
+        const output = { type, postId: post.id, title: lesson.title, embed: !!embed, hasText: !!lesson.text };
         chapterOutput.lessons.push(output);
         log(`    + lesson "${lesson.title}" -> ${post.id} (${embed ? "embed" : contentType || "text"})`);
         if (embed) {
@@ -226244,12 +227456,13 @@ async function buildCourse({
         const mediaPath = lesson.video || lesson.audio;
         if (mediaPath) {
           phase("media_upload");
-          const { licenseId } = await api.uploadVideo({
+          const { licenseId } = await (lesson.audio ? api.uploadAudio : api.uploadVideo).call(api, {
             filePath: resolve2(specDir, mediaPath),
             postId: post.id,
             title: lesson.title
           });
           output.licenseId = licenseId;
+          output.mediaKind = lesson.audio ? "audio" : "video";
           log(`        media ${mediaPath} uploaded (license ${licenseId})`);
         }
         for (const [fileIndex, filePath] of (lesson.files || []).entries()) {
@@ -226371,14 +227584,18 @@ async function buildCourse({
         }
         phase("lesson_verify", false);
         const full = await api.getPost(lesson.postId);
+        const boundMedia = lesson.mediaKind === "audio" ? full.audio : full.video;
+        const transcoding = String(boundMedia?.transcodingStatus ?? "").toLowerCase();
+        const playbackPending = !!boundMedia?.id && transcoding !== "" && !/^(completed?|done|success|succeeded|ready|failed|error)$/.test(transcoding);
         const checks = {
-          text: !!full.description,
-          media: lesson.licenseId ? !!full.video?.id : true,
-          playback: lesson.licenseId ? !!full.asset_urls?.url : true,
+          text: lesson.hasText === false ? true : !!full.description,
+          // bl-1398: an audio lesson binds post.audio, not post.video (live 2026-11-27: every audio lesson failed 'media').
+          media: lesson.licenseId ? !!boundMedia?.id : true,
+          playback: lesson.licenseId ? !!full.asset_urls?.url || playbackPending : true,
           embed: lesson.embed ? !!full.embedJson?.src : true
         };
         const failed = Object.entries(checks).filter(([, passed]) => !passed).map(([name]) => name);
-        verification.checks.push({ type: "lesson", id: lesson.postId, title: lesson.title, passed: failed.length === 0, failed });
+        verification.checks.push({ type: "lesson", id: lesson.postId, title: lesson.title, passed: failed.length === 0, failed, ...lesson.licenseId && !full.asset_urls?.url && playbackPending ? { playbackPending: true, transcodingStatus: transcoding } : {} });
         if (failed.length) verification.problems++;
       }
     }
@@ -227989,7 +229206,7 @@ function compileVoiceAiPartialUpdate(current, spec, { agentId, locationId } = {}
   if (carried) body2.languages = carried;
   return { method: "PUT", path: `/voice-ai/agents/${agentId}`, body: body2, expected, setKeys: Object.keys(spec), ...carried ? { carried: { languages: carried } } : {} };
 }
-var same3 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+var same4 = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 var KB_KEYS = ["knowledgeBaseIds", "knowledgeBasePrompt"];
 var MODEL_CASCADE = /* @__PURE__ */ new Set(["provider", "providerAgentId", "providerAgents", "agentSettings.s2sBehaviour"]);
 var kbActions = (record2) => (record2?.actions ?? []).filter((a) => a?.actionType === "KNOWLEDGE_BASE");
@@ -228027,7 +229244,7 @@ async function executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage: se
   const after = await read();
   if (!after) return { ok: false, code: "AGENT_VERIFY_UNREACHABLE", detail: "the write answered but the agent could not be re-read; nothing is proven" };
   if (!put?.ok) {
-    const stored = plan2.setKeys.filter((k) => !same3(readFlat(after, k), readFlat(before, k)));
+    const stored = plan2.setKeys.filter((k) => !same4(readFlat(after, k), readFlat(before, k)));
     const message = serverMessage2(put?.json) ?? `HTTP ${put?.status ?? "?"}`;
     if (!stored.length) return { ok: false, code: "AGENT_UPDATE_FAILED", status: put?.status ?? null, detail: message, written: [] };
     const undo = { locationId: plan2.body.locationId, ...plan2.carried ?? {} };
@@ -228036,7 +229253,7 @@ async function executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage: se
     }
     const u = await gw.call("PUT", plan2.path, undo);
     const again = await read();
-    const diverged = stored.filter((k) => !same3(readFlat(again, k), readFlat(before, k)));
+    const diverged = stored.filter((k) => !same4(readFlat(again, k), readFlat(before, k)));
     const restored = diverged.length === 0 && Boolean(u?.ok);
     const values = Object.fromEntries(stored.map((k) => [k, {
       sent: plan2.body[k],
@@ -228077,7 +229294,7 @@ async function executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage: se
     if (k === "prompts") return Object.fromEntries(Object.keys(plan2.expected.prompts).map((s) => [s, after?.prompts?.[s] ?? null]));
     return readSet(after, k);
   };
-  for (const k of plan2.setKeys) (same3(got(k), plan2.expected[k]) ? confirmed : mismatches).push(k);
+  for (const k of plan2.setKeys) (same4(got(k), plan2.expected[k]) ? confirmed : mismatches).push(k);
   const setNames = new Set(plan2.setKeys.flatMap(readNames));
   const b = fields(before);
   const a = fields(after);
@@ -228096,11 +229313,11 @@ async function executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage: se
     if (setNames.has(k)) continue;
     if (k === "agentSettings.s2sBehaviour" && plan2.setKeys.includes("voiceId")) {
       const omitVoice = (o) => isObj3(o) ? Object.fromEntries(Object.entries(o).filter(([x]) => x !== "voiceId")) : o;
-      if (same3(omitVoice(b[k]), omitVoice(a[k]))) continue;
+      if (same4(omitVoice(b[k]), omitVoice(a[k]))) continue;
     }
     if (kbChange && k === "actions" && nonKb(b[k]) === nonKb(a[k])) continue;
-    if (kbChange && k === "actionIds" && same3((b[k] ?? []).filter((x) => !kbIds.has(x)), (a[k] ?? []).filter((x) => !kbIds.has(x)))) continue;
-    if (same3(b[k], a[k])) continue;
+    if (kbChange && k === "actionIds" && same4((b[k] ?? []).filter((x) => !kbIds.has(x)), (a[k] ?? []).filter((x) => !kbIds.has(x)))) continue;
+    if (same4(b[k], a[k])) continue;
     if (k === "agentPrompt" && isRetemplate(b[k], a[k])) {
       retemplated.push({ key: k, from: oldName, to: newName });
       continue;
@@ -228117,7 +229334,7 @@ async function executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage: se
     const pa = after?.prompts ?? {};
     for (const s of /* @__PURE__ */ new Set([...Object.keys(pb), ...Object.keys(pa)])) {
       if (s in plan2.expected.prompts) continue;
-      if (!same3(pb[s], pa[s])) changed.push({ key: `prompts.${s}`, before: pb[s], after: pa[s] });
+      if (!same4(pb[s], pa[s])) changed.push({ key: `prompts.${s}`, before: pb[s], after: pa[s] });
     }
   }
   if (plan2.setKeys.includes("s2sBehaviour")) {
@@ -228126,7 +229343,7 @@ async function executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage: se
     const sent = Object.keys(plan2.expected.s2sBehaviour);
     for (const k of /* @__PURE__ */ new Set([...Object.keys(sb), ...Object.keys(sa)])) {
       if (sent.includes(k) || k === "totalTokens") continue;
-      if (!same3(sb[k], sa[k])) changed.push({ key: `agentSettings.s2sBehaviour.${k}`, before: sb[k], after: sa[k] });
+      if (!same4(sb[k], sa[k])) changed.push({ key: `agentSettings.s2sBehaviour.${k}`, before: sb[k], after: sa[k] });
     }
   }
   const verification = { verified: mismatches.length === 0 && confirmed.length > 0, confirmed, mismatches };
@@ -229542,14 +230759,14 @@ function planDeployment(rows, intent, { locationId }) {
 }
 var pick2 = (r) => Object.fromEntries(ROW_KEYS.map((k) => [k, val3(r, k)]));
 var canon2 = (v) => Array.isArray(v) ? v.map(canon2) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon2(v[k])])) : v;
-var same4 = (a, b) => JSON.stringify(canon2(a)) === JSON.stringify(canon2(b));
+var same5 = (a, b) => JSON.stringify(canon2(a)) === JSON.stringify(canon2(b));
 function verifyDeployment(beforeRows, afterRows, intent, targetId) {
   const target = targetId ? afterRows.find((r) => r.id === targetId) : afterRows.filter((r) => sameTarget(r, intent.identity));
   const row = Array.isArray(target) ? target.length === 1 ? target[0] : null : target;
   const mismatches = row ? ROW_KEYS.filter((k) => JSON.stringify(val3(row, k)) !== JSON.stringify(intent.row[k])) : ["row not found after the write"];
   const byId = new Map(afterRows.map((r) => [r.id, r]));
   const others = beforeRows.filter((r) => r.id !== row?.id);
-  const changedOthers = others.filter((r) => !byId.has(r.id) || !same4(r, byId.get(r.id))).map((r) => r.id);
+  const changedOthers = others.filter((r) => !byId.has(r.id) || !same5(r, byId.get(r.id))).map((r) => r.id);
   const appeared = afterRows.filter((r) => r.id !== row?.id && !beforeRows.some((b) => b.id === r.id)).map((r) => r.id);
   return {
     verified: !!row && !mismatches.length && !changedOthers.length && !appeared.length,
@@ -229791,7 +231008,7 @@ var BUILDER_FIELD_SHAPES = Object.freeze({
   "group_address": { "label": "Address", "tag": "group_address", "hiddenFieldQueryKey": "group_address", "type": "group", "placeholder": "Street Address", "required": false, "standard": true, "title": "Street Address", "active": false },
   "button": { "label": "Submit", "tag": "button", "hiddenFieldQueryKey": "button", "type": "submit", "placeholder": "Button", "submitSubText": "", "bgColor": "155EEFFF", "padding": { "top": 9, "bottom": 9, "left": 10, "right": 10 }, "border": 0, "borderType": "none", "borderColor": "FFFFFF", "borderRadius": 6, "shadow": { "horizontal": 0, "vertical": 0, "blur": 0, "spread": 0, "color": "FFFFFF" }, "fullwidth": true, "color": "FFFFFF", "weight": 500, "radius": 4, "subTextColor": "000000", "subTextWeight": 200, "align": "center", "standard": true, "active": false, "fieldWidthPercentage": 100 }
 });
-var clone3 = (v) => structuredClone(v);
+var clone4 = (v) => structuredClone(v);
 function shapeForBuilder(input) {
   const added = [];
   const fields2 = (input ?? []).map((f, index) => {
@@ -229802,7 +231019,7 @@ function shapeForBuilder(input) {
     for (const [k, v] of Object.entries(shape)) {
       if (out[k] !== void 0) continue;
       if (k === "typeLabel" && out.type !== shape.type) continue;
-      out[k] = clone3(v);
+      out[k] = clone4(v);
       keys.push(k);
     }
     if (keys.length) added.push({ index, tag: f.tag, keys });
@@ -231427,6 +232644,23 @@ function verifyEditRoundTrip(expectedTemplates, beforeTemplates, gotTemplates) {
   };
 }
 var withFailureData = (failure2, data2) => ({ ...failure2, data: ok(data2).data });
+var BRAND_VOICE_SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
+var brandVoiceRows = (json2) => {
+  if (Array.isArray(json2)) return json2;
+  for (const k of ["brandVoices", "voices", "data", "items"]) if (Array.isArray(json2?.[k])) return json2[k];
+  return null;
+};
+var brandVoiceRecord = (json2) => {
+  const r = json2?.brandVoice ?? json2?.voice ?? json2?.data ?? json2;
+  return r && typeof r === "object" && !Array.isArray(r) && (r._id || r.id) ? r : null;
+};
+var brandVoiceRow = (v) => ({
+  id: v?._id ?? v?.id ?? null,
+  name: v?.name ?? null,
+  createdAt: v?.createdAt ?? null,
+  updatedAt: v?.updatedAt ?? null,
+  ...v && "isDefault" in v ? { isDefault: v.isDefault } : {}
+});
 var outwardTokenRefusal = (args, { kind, targetId, digest, preview, what }) => {
   if (args.confirm === true) return null;
   return withFailureData(
@@ -235621,11 +236855,11 @@ var TOOLS2 = [
       const r = await gw.call("POST", "/agent-logs/metrics", body2);
       if (!r.ok) return fromHttp(r.status, r.json);
       const { status: _s, traceId: _t, tokenDataVisible, ...rest } = r.json ?? {};
-      const isEmpty2 = (v) => v == null || Array.isArray(v) && v.length === 0;
+      const isEmpty3 = (v) => v == null || Array.isArray(v) && v.length === 0;
       const data2 = {};
       const empty2 = [];
       for (const [k, v] of Object.entries(rest)) {
-        if (isEmpty2(v)) empty2.push(k);
+        if (isEmpty3(v)) empty2.push(k);
         else data2[k] = v;
       }
       const picked = args.sections?.length ? Object.fromEntries(Object.entries(data2).filter(([k]) => args.sections.includes(k))) : data2;
@@ -235979,6 +237213,7 @@ var TOOLS2 = [
       { method: "POST", path: "/assets-drm/assets/signed-url/upload" },
       { method: "POST", path: "/assets-drm/assets" },
       { method: "POST", path: "/membership/locations/{loc}/videos" },
+      { method: "POST", path: "/membership/locations/{loc}/audios" },
       { method: "POST", path: "/membership/locations/{loc}/media/signed-url" },
       { method: "POST", path: "/membership/locations/{loc}/posts/material" },
       { method: "POST", path: "/membership/locations/{loc}/offers" },
@@ -238230,7 +239465,7 @@ var TOOLS2 = [
     handler: async (args, deps) => guard(async () => {
       const gw = deps.makeGw({ loc: args.locationId, state: deps.state });
       const loc = encodeURIComponent(args.locationId);
-      const isEmpty2 = (v) => v === null || v === void 0 || Array.isArray(v) && v.length === 0 || typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0;
+      const isEmpty3 = (v) => v === null || v === void 0 || Array.isArray(v) && v.length === 0 || typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0;
       const NO_RECORD = "the account has no record on this route (GHL answered 200 with an empty body) \u2014 this is NOT the same as the feature being disabled";
       const section = async (path) => {
         const r = await gw.call("GET", path);
@@ -238238,7 +239473,7 @@ var TOOLS2 = [
           const e = fromHttp(r.status, r.json);
           return { present: null, error: e.detail ?? `GHL answered ${r.status}`, status: r.status };
         }
-        return isEmpty2(r.json) ? { present: false, note: NO_RECORD, value: r.json ?? null } : { present: true, value: r.json };
+        return isEmpty3(r.json) ? { present: false, note: NO_RECORD, value: r.json ?? null } : { present: true, value: r.json };
       };
       const out = {
         autoSave: await section(`/workflow/${loc}/auto-save/settings`),
@@ -238592,20 +239827,20 @@ var TOOLS2 = [
         );
       }
       const cloneResponse = await getWorkflow(gw, args.locationId, newId);
-      const clone4 = cloneResponse.ok ? cloneResponse.json : null;
+      const clone5 = cloneResponse.ok ? cloneResponse.json : null;
       const cloneTriggers = await listWorkflowTriggers(gw, args.locationId, newId);
       const cloneTriggerList = cloneTriggers.response.ok ? cloneTriggers.triggers : [];
       return ok({
         workflowId: newId,
         preview,
-        workflow: clone4 ? {
+        workflow: clone5 ? {
           id: newId,
-          name: clone4.name,
-          status: clone4.status,
-          version: clone4.version,
-          parentId: clone4.parentId ?? null,
-          originType: clone4.originType ?? null,
-          steps: clone4.workflowData?.templates?.length ?? null
+          name: clone5.name,
+          status: clone5.status,
+          version: clone5.version,
+          parentId: clone5.parentId ?? null,
+          originType: clone5.originType ?? null,
+          steps: clone5.workflowData?.templates?.length ?? null
         } : null,
         triggers: {
           source: sourceTriggerCount,
@@ -238614,7 +239849,7 @@ var TOOLS2 = [
           inactive: cloneTriggerList.filter((trigger) => trigger.active !== true).length,
           note: "Cloned triggers land active:false. They fire only after the clone is published."
         },
-        verified: Boolean(clone4),
+        verified: Boolean(clone5),
         builderUrl: `https://app.gohighlevel.com/v2/location/${loc}/automation/workflow/${encodeURIComponent(newId)}`
       });
     }, args)
@@ -240805,6 +242040,49 @@ var TOOLS2 = [
       });
     }, args)
   },
+  // forms.analytics.tab E (W9, 2026-11-28): the builder's Analytics tab reads, typed. Both routes answered 200 on a TEST form
+  // (per the live analytics read, 2026-11-27): medium=form and mediumId=<form id> name the form, eventType
+  // picks the series; formId, type and unique are refused 422 ("should not exist"), so this tool never sends them.
+  {
+    name: "get_form_analytics",
+    description: `${describe3("get_form_analytics", "Read a form's Analytics tab: event count and the per-day graph \u2014 risk: read")}. Calls GET /forms/stats/count and GET /forms/graph/data on the services host with locationId, medium=form, mediumId=<formId>, fromDate, toDate and eventType (page_view or view; the tab's two series). formId, type and unique are refused 422 by the API and are never sent. graph/data answers {xAxis, yAxis}. Dates are passed through as given (the tab sends YYYY-MM-DD).`,
+    inputSchema: schema({
+      locationId: external_exports.string(),
+      formId: external_exports.string(),
+      fromDate: external_exports.string().describe("window start as the tab sends it (YYYY-MM-DD)"),
+      toDate: external_exports.string().describe("window end (YYYY-MM-DD)"),
+      eventType: external_exports.enum(["page_view", "view"]).default("page_view"),
+      include: external_exports.enum(["both", "count", "graph"]).default("both")
+    }),
+    capabilities: [
+      { method: "GET", path: "/forms/stats/count", origin: "https://services.leadconnectorhq.com" },
+      { method: "GET", path: "/forms/graph/data", origin: "https://services.leadconnectorhq.com" }
+    ],
+    handler: async (args, deps) => guard(async () => {
+      const gw = deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state });
+      const q3 = new URLSearchParams({
+        locationId: args.locationId,
+        medium: "form",
+        mediumId: args.formId,
+        fromDate: args.fromDate,
+        toDate: args.toDate,
+        eventType: args.eventType ?? "page_view"
+      });
+      const want = args.include ?? "both";
+      const outv = { formId: args.formId, eventType: args.eventType ?? "page_view", fromDate: args.fromDate, toDate: args.toDate };
+      if (want !== "graph") {
+        const r = await gw.call("GET", `/forms/stats/count?${q3}`, void 0, { base: AI_BASE3 });
+        if (!r.ok) return fromHttp(r.status, r.json);
+        outv.count = r.json;
+      }
+      if (want !== "count") {
+        const r = await gw.call("GET", `/forms/graph/data?${q3}`, void 0, { base: AI_BASE3 });
+        if (!r.ok) return fromHttp(r.status, r.json);
+        outv.graph = { xAxis: r.json?.xAxis ?? null, yAxis: r.json?.yAxis ?? null };
+      }
+      return ok(outv);
+    }, args)
+  },
   // ── smart lists ──────────────────────────────────────────────────────────────────────────────
   //
   // READ ONLY, deliberately. A smart list create is effectively PERMANENT — `DELETE
@@ -241743,6 +243021,138 @@ var TOOLS2 = [
         ...unverified.length ? { unverifiedFields: unverified } : {},
         verification: 'The record stored, and its envelope is the shape the contacts screen requires. That envelope is RENDER-PROVEN: a list built this way showed 5 of 239 contacts with "Filters (1)" and no banner, while the same filter written one level flatter showed all 239 \u2014 measured in a browser against that control 2026-09-07. So the nesting is not what you need to check. What an API still cannot tell you is whether YOUR filter selects the contacts you meant: compare the matched count below against what you expected, and if it matters, open the list and confirm the Filters control shows a count with no "unsaved changes" banner.',
         removal: "No delete exists on this rail. Remove it from the interface if it is not wanted."
+      });
+    }, args)
+  },
+  {
+    name: "list_brand_voices",
+    description: `${describe3("list_brand_voices", "List a sub-account's brand voices, or read one by id \u2014 risk: read")}. The list is THIN: id, name, isDefault, createdAt, updatedAt and no \`answers\`, so it cannot tell a filled-in voice from an empty one. Pass \`id\` to read one record in full (the only call that carries \`answers\`). Read-only; never touches a generation, AI-credit or billing route.`,
+    inputSchema: schema({
+      locationId: external_exports.string(),
+      id: external_exports.string().optional()
+    }),
+    capabilities: [
+      { method: "GET", path: "/brand-boards/voices/{locationId}", origin: AI_BASE3 },
+      { method: "GET", path: "/brand-boards/voices/{locationId}/{brandVoiceId}", origin: AI_BASE3 }
+    ],
+    handler: async (args, deps) => guard(async () => {
+      if (!BRAND_VOICE_SAFE_ID.test(String(args.locationId ?? ""))) {
+        return fail(CODES.VALIDATION_FAILED, "locationId must be a plain id", "Pass the sub-account id, letters and digits only.");
+      }
+      if (args.id !== void 0 && !BRAND_VOICE_SAFE_ID.test(String(args.id))) {
+        return fail(CODES.VALIDATION_FAILED, "id must be a plain id", "Pass a brand voice id from list_brand_voices.");
+      }
+      const gw = deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state });
+      const loc = encodeURIComponent(args.locationId);
+      if (args.id) {
+        const r2 = await gw.call("GET", `/brand-boards/voices/${loc}/${encodeURIComponent(args.id)}`);
+        if (!r2.ok) return fromHttp(r2.status, r2.json);
+        const rec = brandVoiceRecord(r2.json);
+        if (!rec) return fail(CODES.ENGINE_ABORT, "the brand voice read returned no record.", "Confirm the id with list_brand_voices.");
+        return ok({ voice: brandVoiceRow(rec), answers: rec.answers ?? null, record: rec });
+      }
+      const r = await gw.call("GET", `/brand-boards/voices/${loc}`);
+      if (!r.ok) return fromHttp(r.status, r.json);
+      const rows = brandVoiceRows(r.json);
+      if (!rows) {
+        return fail(
+          CODES.ENGINE_ABORT,
+          "the brand voice list answered with no recognisable array.",
+          "Nothing was concluded about how many voices exist. Retry, or read one by id."
+        );
+      }
+      return ok({ count: rows.length, voices: rows.map(brandVoiceRow) });
+    }, args)
+  },
+  {
+    name: "create_brand_voice",
+    description: `${describe3("create_brand_voice", "Create an empty brand voice with a chosen name \u2014 risk: write")}. Preview by default; confirm:true writes. POSTs {locationId, name} and the server mints the defaults (answers {toneOfVoice:"professional"}). Refuses a name already used on the location (it reads the list first). Whether the server keeps a \`name\` sent on create is not proven on every build \u2014 a UI create mints "New Brand Voice" \u2014 so the tool reads the record back by id on a separate request and reports the stored name and nameKept. It does not fill \`answers\`: an update has to carry brandName, targetAudience and customerPainPoints inside \`answers\` and is not part of this tool. Never calls a generation, AI-credit, wallet or billing route.`,
+    inputSchema: schema({
+      locationId: external_exports.string(),
+      name: external_exports.string(),
+      confirm: external_exports.boolean().default(false)
+    }),
+    capabilities: [
+      { method: "GET", path: "/brand-boards/voices/{locationId}", origin: AI_BASE3 },
+      { method: "POST", path: "/brand-boards/voices/", origin: AI_BASE3 },
+      { method: "GET", path: "/brand-boards/voices/{locationId}/{brandVoiceId}", origin: AI_BASE3 }
+    ],
+    handler: async (args, deps) => guard(async () => {
+      if (!BRAND_VOICE_SAFE_ID.test(String(args.locationId ?? ""))) {
+        return fail(CODES.VALIDATION_FAILED, "locationId must be a plain id", "Pass the sub-account id, letters and digits only.");
+      }
+      const name = typeof args.name === "string" ? args.name.trim() : "";
+      if (!name) {
+        return fail(
+          CODES.VALIDATION_FAILED,
+          "name must be a non-empty string",
+          "Without a name the server mints a default one, and two of those cannot be told apart in the list."
+        );
+      }
+      const gw = deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state });
+      const loc = encodeURIComponent(args.locationId);
+      const listed = await gw.call("GET", `/brand-boards/voices/${loc}`);
+      if (!listed.ok) return fromHttp(listed.status, listed.json);
+      const rows = brandVoiceRows(listed.json);
+      if (!rows) {
+        return fail(
+          CODES.ENGINE_ABORT,
+          "the brand voice list answered with no recognisable array, so the duplicate-name check could not run.",
+          "Nothing was written. Retry later."
+        );
+      }
+      const clash = rows.map(brandVoiceRow).filter((v) => String(v.name ?? "").trim().toLowerCase() === name.toLowerCase());
+      if (clash.length) {
+        return withFailureData(
+          fail(
+            CODES.VALIDATION_FAILED,
+            `a brand voice named "${name}" already exists on this location`,
+            "Pick a different name, or use the existing voice. Nothing was written."
+          ),
+          { existing: clash }
+        );
+      }
+      const body2 = { locationId: args.locationId, name };
+      if (args.confirm !== true) {
+        return withFailureData(
+          fail(
+            CODES.CONFIRM_REQUIRED,
+            "Brand voice create preview is ready; no write was sent.",
+            "Repeat with confirm:true to create it."
+          ),
+          { preview: { creates: body2, existingCount: rows.length, note: "The server fills answers with its default; this tool does not set them." } }
+        );
+      }
+      const created = await gw.call("POST", "/brand-boards/voices/", body2);
+      if (!created.ok) return fromHttp(created.status, created.json);
+      const createdRec = brandVoiceRecord(created.json);
+      const id = createdRec?._id ?? createdRec?.id ?? null;
+      if (!id) {
+        return withFailureData(
+          fail(
+            CODES.ENGINE_ABORT,
+            "the create returned 2xx but no brand voice id.",
+            "Run list_brand_voices before retrying \u2014 a retry may create a second voice."
+          ),
+          { response: created.json ?? null }
+        );
+      }
+      const back = await gw.readBackUntil(async () => {
+        const g = await gw.call("GET", `/brand-boards/voices/${loc}/${encodeURIComponent(id)}`);
+        return g.ok ? brandVoiceRecord(g.json) : null;
+      }, { pollMs: 1500, maxPolls: 3 });
+      const stored = back.hit ?? null;
+      const storedName = stored?.name ?? null;
+      const nameKept = storedName === name;
+      return ok({
+        id,
+        storedName,
+        nameKept,
+        readBack: Boolean(stored),
+        readBackAttempts: back.attempts,
+        ...stored && !nameKept ? { note: `the server stored the name "${storedName}", not "${name}". Rename it in the interface, or with an update that carries the three required answers.` } : {},
+        ...!stored ? { note: "the create answered 2xx but the record could not be read back by id. Check list_brand_voices before retrying." } : {},
+        record: stored
       });
     }, args)
   },
@@ -243355,8 +244765,8 @@ var TOOLS2 = [
         }
         let pageRename = null;
         if (args.op === "split-test" && args.action === "add-variation") {
-          const [clone4, putPages, mkLookup] = plan2.steps;
-          const c = await gw.call(clone4.method, clone4.path, clone4.body);
+          const [clone5, putPages, mkLookup] = plan2.steps;
+          const c = await gw.call(clone5.method, clone5.path, clone5.body);
           if (!c.ok) return fromHttp(c.status, c.json);
           const vid = c.json?.pageId;
           if (!vid) return fail(CODES.VERIFY_FAILED, "clone-control-page answered 2xx without a pageId", "Nothing else was sent. Read the step with get_funnel: an unattached clone may exist.");
@@ -243767,8 +245177,8 @@ var TOOLS2 = [
               note: STEP_PRODUCT_NOTE
             };
             if (!id) return withFailureData(fail(CODES.VERIFY_FAILED, `the write answered ${w.status} without a step-product id`, "Read the step with get_funnel view step-products before adding again."), out);
-            const same5 = row && String(row.product?._id ?? row.product) === plan2.body.product && String(row.price?._id ?? row.price) === plan2.body.price;
-            if (!same5) return withFailureData(fail(CODES.VERIFY_FAILED, "the step product did not read back on the step with the requested product and price", "Compare data.stepProducts; do not add again blindly."), out);
+            const same6 = row && String(row.product?._id ?? row.product) === plan2.body.product && String(row.price?._id ?? row.price) === plan2.body.price;
+            if (!same6) return withFailureData(fail(CODES.VERIFY_FAILED, "the step product did not read back on the step with the requested product and price", "Compare data.stepProducts; do not add again blindly."), out);
             return ok(out);
           }
           case "edit-step-product": {
@@ -243782,8 +245192,8 @@ var TOOLS2 = [
             );
             const row = got.value.find((x) => x._id === args.stepProductId) ?? null;
             const out = { op: "edit-step-product", stepProductId: args.stepProductId, target: plan2.target, readBack: row ? stepProductView(row) : null, stepProducts: got.value.map(stepProductView), note: STEP_PRODUCT_NOTE };
-            const same5 = row && (row.displayText ?? "") === plan2.body.displayText && row.bumpProduct === true === plan2.body.bumpProduct && JSON.stringify(row.quantity) === JSON.stringify(plan2.body.quantity) && (row.authorizeAmount ?? 0) === plan2.body.authorizeAmount && String(row.product?._id ?? row.product) === plan2.body.product && String(row.price?._id ?? row.price) === plan2.body.price;
-            if (!same5) return withFailureData(fail(CODES.VERIFY_FAILED, "the step product did not read back with the requested values (or its product / price moved)", "Compare data.readBack with data.target.from; do not repeat blindly."), out);
+            const same6 = row && (row.displayText ?? "") === plan2.body.displayText && row.bumpProduct === true === plan2.body.bumpProduct && JSON.stringify(row.quantity) === JSON.stringify(plan2.body.quantity) && (row.authorizeAmount ?? 0) === plan2.body.authorizeAmount && String(row.product?._id ?? row.product) === plan2.body.product && String(row.price?._id ?? row.price) === plan2.body.price;
+            if (!same6) return withFailureData(fail(CODES.VERIFY_FAILED, "the step product did not read back with the requested values (or its product / price moved)", "Compare data.readBack with data.target.from; do not repeat blindly."), out);
             return ok(out);
           }
           case "delete-step-product": {
@@ -244145,7 +245555,8 @@ var TOOLS2 = [
   // p2 seams (release-lane plan): one per lane that adds tools later. Stubs return [] until each lane fills its module.
   ...makeW6cTools({ describe: describe3, schema, guard }),
   ...makeFunnelRenderTools({ describe: describe3, schema, guard }),
-  ...makeCourseTools({ describe: describe3, schema, guard })
+  ...makeCourseTools({ describe: describe3, schema, guard }),
+  ...makeCalendarTools({ describe: describe3, schema, guard })
 ];
 function registerTools(server2, deps, tools = TOOLS2) {
   for (const t of tools) {
@@ -244237,7 +245648,7 @@ init_define_FUNNEL_ELEMENTS();
 init_define_TOOL_CATALOG();
 import { renameSync, writeFileSync as writeFileSync3, chmodSync, existsSync as existsSync5, readFileSync as readFileSync5 } from "node:fs";
 import { dirname as dirname4, join as join5 } from "node:path";
-var BACKEND5 = "https://backend.leadconnectorhq.com";
+var BACKEND6 = "https://backend.leadconnectorhq.com";
 var REFRESH_PATH = "/oauth/2/login/current";
 var EXCHANGE_PATH = "/oauth/2/login/token";
 var FIREBASE_KEY_ENV = "GHL_INTERNAL_FIREBASE_KEY";
@@ -244281,14 +245692,14 @@ function formatTokenFile({ bearer, tokenId, firebaseKey, refreshToken }) {
   return `${lines.join("\n")}
 `;
 }
-async function fetchLoginCurrent({ jwt: jwt2, fetchImpl = fetch, base = BACKEND5 }) {
+async function fetchLoginCurrent({ jwt: jwt2, fetchImpl = fetch, base = BACKEND6 }) {
   const res = await fetchImpl(`${base}${REFRESH_PATH}`, { method: "GET", headers: { ...STD_HEADERS, authorization: `Bearer ${jwt2}` } });
   if (res.status !== 200) throw fail2(`refresh endpoint returned ${res.status}`);
   const body2 = await res.json().catch(() => null);
   if (!looksJwt(body2?.authToken)) throw fail2("refresh response carried no usable authToken");
   return body2;
 }
-async function renewCredentials({ jwt: jwt2, fetchImpl = fetch, firebaseKey = null, base = BACKEND5 }) {
+async function renewCredentials({ jwt: jwt2, fetchImpl = fetch, firebaseKey = null, base = BACKEND6 }) {
   const body2 = await fetchLoginCurrent({ jwt: jwt2, fetchImpl, base });
   const warnings = [];
   let tokenId = null;
@@ -244322,7 +245733,7 @@ async function renewCredentials({ jwt: jwt2, fetchImpl = fetch, firebaseKey = nu
     warnings
   };
 }
-async function exchangeRefreshToken({ refreshToken, fetchImpl = fetch, base = BACKEND5 }) {
+async function exchangeRefreshToken({ refreshToken, fetchImpl = fetch, base = BACKEND6 }) {
   const res = await fetchImpl(`${base}${EXCHANGE_PATH}`, {
     method: "POST",
     headers: { ...STD_HEADERS, "content-type": "application/json", "refresh-token": refreshToken },

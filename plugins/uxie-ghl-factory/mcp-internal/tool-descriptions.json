@@ -2728,5 +2728,273 @@
     "proofFloorRows": [],
     "riskRows": [],
     "rows": []
+  },
+  "get_calendar": {
+    "description": "Read one calendar, normalised, with its writable keys and the fields a partial PUT may reset — proof: live-runtime (2026-11-27); risk: read",
+    "risk": "read",
+    "proof": "live-runtime (2026-11-27)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars"
+    ],
+    "proofFloorRows": [
+      "shared--calendars"
+    ],
+    "riskRows": [
+      "shared--calendars"
+    ],
+    "rows": [
+      "shared--calendars"
+    ]
+  },
+  "update_calendar": {
+    "description": "Change named calendar settings with a partial PUT of the changed keys plus the stored team, read back per key — proof: live-runtime (2026-11-27); risk: write",
+    "risk": "write",
+    "proof": "live-runtime (2026-11-27)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "calendars--calendars-put-put"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "calendars--calendars-put-put"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "calendars--calendars-put-put"
+    ],
+    "rows": [
+      "shared--calendars",
+      "calendars--calendars-put-put"
+    ]
+  },
+  "update_event": {
+    "description": "Change a draft event's type or location type, read back per key — proof: live-runtime (2026-11-27); risk: write",
+    "risk": "write",
+    "proof": "live-runtime (2026-11-27)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "events--events-management-event-get",
+      "events--events-management-event-put"
+    ],
+    "proofFloorRows": [
+      "events--events-management-event-get",
+      "events--events-management-event-put"
+    ],
+    "riskRows": [
+      "events--events-management-event-get",
+      "events--events-management-event-put"
+    ],
+    "rows": [
+      "events--events-management-event-get",
+      "events--events-management-event-put"
+    ]
+  },
+  "list_brand_voices": {
+    "description": "List a sub-account's brand voices, or read one by id — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "brand-kit--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ],
+    "proofFloorRows": [
+      "brand-kit--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ],
+    "riskRows": [
+      "brand-kit--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ],
+    "rows": [
+      "brand-kit--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ]
+  },
+  "create_brand_voice": {
+    "description": "Create an empty brand voice with a chosen name — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "brand-kit--brand-boards-voices",
+      "ai-agents--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ],
+    "proofFloorRows": [
+      "brand-kit--brand-boards-voices",
+      "ai-agents--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ],
+    "riskRows": [
+      "brand-kit--brand-boards-voices",
+      "ai-agents--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ],
+    "rows": [
+      "brand-kit--brand-boards-voices",
+      "ai-agents--brand-boards-voices",
+      "brand-kit--brand-boards-voices-get"
+    ]
+  },
+  "set_calendar_feature_flags": {
+    "description": "Turn the location's calendar modules (service menu, rooms, equipment) on or off, read back per switch — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "calendars--post-calendars-location-settings-feature-flags",
+      "calendars--location-settings-get"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "calendars--post-calendars-location-settings-feature-flags",
+      "calendars--location-settings-get"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "calendars--post-calendars-location-settings-feature-flags",
+      "calendars--location-settings-get"
+    ],
+    "rows": [
+      "shared--calendars",
+      "calendars--post-calendars-location-settings-feature-flags",
+      "calendars--location-settings-get"
+    ]
+  },
+  "update_schedule": {
+    "description": "Rename an availability schedule, change its timezone or replace its availability rules with the key-stripped PUT, read back per key — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "calendars--calendars-schedules-put"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "calendars--calendars-schedules-put"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "calendars--calendars-schedules-put"
+    ],
+    "rows": [
+      "shared--calendars",
+      "calendars--calendars-schedules-put"
+    ]
+  },
+  "set_calendar_view_preferences": {
+    "description": "Change one user's calendar view (calendar or list) or display timezone, read back per key — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "calendars--post-calendars-user-settings-features"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "calendars--post-calendars-user-settings-features"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "calendars--post-calendars-user-settings-features"
+    ],
+    "rows": [
+      "shared--calendars",
+      "calendars--post-calendars-user-settings-features"
+    ]
+  },
+  "set_location_calendar_language": {
+    "description": "Set the location calendar-settings language the notifications follow, with the four-key PUT, read back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "pipelines-opportunities--locations-put"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "pipelines-opportunities--locations-put"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "pipelines-opportunities--locations-put"
+    ],
+    "rows": [
+      "shared--calendars",
+      "pipelines-opportunities--locations-put"
+    ]
+  },
+  "update_service_price": {
+    "description": "Change one service variant's price with the whole-document PUT, read back, variant ids compared — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "calendars--calendars-services-put"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "calendars--calendars-services-put"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "calendars--calendars-services-put"
+    ],
+    "rows": [
+      "shared--calendars",
+      "calendars--calendars-services-put"
+    ]
+  },
+  "set_coupon_price_scope": {
+    "description": "Limit a scheduled coupon to given price ids or clear the limit, read back from the coupon list — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "shared--calendars",
+      "events--coupon-list"
+    ],
+    "proofFloorRows": [
+      "shared--calendars",
+      "events--coupon-list"
+    ],
+    "riskRows": [
+      "shared--calendars",
+      "events--coupon-list"
+    ],
+    "rows": [
+      "shared--calendars",
+      "events--coupon-list"
+    ]
+  },
+  "get_form_analytics": {
+    "description": "Read a form's Analytics tab: event count and the per-day graph — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "funnels--stats-count-get",
+      "funnels--graph-data-get"
+    ],
+    "proofFloorRows": [
+      "funnels--stats-count-get",
+      "funnels--graph-data-get"
+    ],
+    "riskRows": [
+      "funnels--stats-count-get",
+      "funnels--graph-data-get"
+    ],
+    "rows": [
+      "funnels--stats-count-get",
+      "funnels--graph-data-get"
+    ]
   }
 }

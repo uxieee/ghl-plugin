@@ -892,6 +892,11 @@
   {
     "tool": "build_course",
     "method": "POST",
+    "path": "/membership/locations/{loc}/audios"
+  },
+  {
+    "tool": "build_course",
+    "method": "POST",
     "path": "/membership/locations/{loc}/media/signed-url"
   },
   {
@@ -2040,6 +2045,16 @@
     "path": "/forms/submissions"
   },
   {
+    "tool": "get_form_analytics",
+    "method": "GET",
+    "path": "/forms/stats/count"
+  },
+  {
+    "tool": "get_form_analytics",
+    "method": "GET",
+    "path": "/forms/graph/data"
+  },
+  {
     "tool": "list_snapshots",
     "method": "GET",
     "path": "/locations/{locationId}"
@@ -2218,6 +2233,31 @@
     "tool": "create_smart_list",
     "method": "GET",
     "path": "/locations/{locationId}/customFields"
+  },
+  {
+    "tool": "list_brand_voices",
+    "method": "GET",
+    "path": "/brand-boards/voices/{locationId}"
+  },
+  {
+    "tool": "list_brand_voices",
+    "method": "GET",
+    "path": "/brand-boards/voices/{locationId}/{brandVoiceId}"
+  },
+  {
+    "tool": "create_brand_voice",
+    "method": "GET",
+    "path": "/brand-boards/voices/{locationId}"
+  },
+  {
+    "tool": "create_brand_voice",
+    "method": "POST",
+    "path": "/brand-boards/voices/"
+  },
+  {
+    "tool": "create_brand_voice",
+    "method": "GET",
+    "path": "/brand-boards/voices/{locationId}/{brandVoiceId}"
   },
   {
     "tool": "check_smart_lists",
@@ -2793,5 +2833,90 @@
     "tool": "get_course",
     "method": "GET",
     "path": "/membership/locations/{loc}/categories?product_id={courseId}&posts=true"
+  },
+  {
+    "tool": "get_calendar",
+    "method": "GET",
+    "path": "/calendars/{calendarId}"
+  },
+  {
+    "tool": "update_calendar",
+    "method": "GET",
+    "path": "/calendars/{calendarId}"
+  },
+  {
+    "tool": "update_calendar",
+    "method": "PUT",
+    "path": "/calendars/{calendarId}"
+  },
+  {
+    "tool": "update_event",
+    "method": "GET",
+    "path": "/events-management/event/{eventId}?locationId={loc}"
+  },
+  {
+    "tool": "update_event",
+    "method": "PUT",
+    "path": "/events-management/event/{eventId}"
+  },
+  {
+    "tool": "set_calendar_feature_flags",
+    "method": "GET",
+    "path": "/calendars/location-settings/{locationId}"
+  },
+  {
+    "tool": "set_calendar_feature_flags",
+    "method": "POST",
+    "path": "/calendars/location-settings/{locationId}/feature-flags"
+  },
+  {
+    "tool": "update_schedule",
+    "method": "GET",
+    "path": "/calendars/schedules/{scheduleId}"
+  },
+  {
+    "tool": "update_schedule",
+    "method": "PUT",
+    "path": "/calendars/schedules/{scheduleId}"
+  },
+  {
+    "tool": "set_calendar_view_preferences",
+    "method": "GET",
+    "path": "/calendars/user-settings/{locationId}/{userId}/features"
+  },
+  {
+    "tool": "set_calendar_view_preferences",
+    "method": "POST",
+    "path": "/calendars/user-settings/features"
+  },
+  {
+    "tool": "set_location_calendar_language",
+    "method": "GET",
+    "path": "/locations/{locationId}"
+  },
+  {
+    "tool": "set_location_calendar_language",
+    "method": "PUT",
+    "path": "/locations/{locationId}"
+  },
+  {
+    "tool": "update_service_price",
+    "method": "GET",
+    "path": "/calendars/services/{serviceId}"
+  },
+  {
+    "tool": "update_service_price",
+    "method": "PUT",
+    "path": "/calendars/services/{serviceId}"
+  },
+  {
+    "tool": "set_coupon_price_scope",
+    "method": "GET",
+    "path": "/payments/coupon/list?altId={loc}&altType=location&limit=100&offset=0"
+  },
+  {
+    "tool": "set_coupon_price_scope",
+    "method": "PUT",
+    "path": "/payments/coupon"
   }
 ]

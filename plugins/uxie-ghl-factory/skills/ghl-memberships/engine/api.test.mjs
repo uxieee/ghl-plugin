@@ -156,3 +156,35 @@ test('bl-797: a text-only lesson with contentType omitted entirely goes out as v
   await api.createPost({ title: 'Text', description: '<p>body</p>', categoryId: 'C1', productId: 'PR1' });
   assert.equal(gw.calls[0].body.contentType, 'video');
 });
+
+// ── bl-1396: audio lessons use the audios rail (signed-url type audios, POST /audios), not the video rail ──────────────────
+test('bl-1396: uploadAudio sends type audios, an audio licence and binds through POST /audios', async () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { join } = await import('node:path');
+  const { tmpdir } = await import('node:os');
+  const dir = mkdtempSync(join(tmpdir(), 'bl1396-'));
+  try {
+    const file = join(dir, 'probe.mp3'); writeFileSync(file, Buffer.from([0xff, 0xfb, 0x90, 0x00]));
+    const gw = stubGateway([
+      { status: 201, ok: true, json: { signedUrl: 'https://storage.example/u', path: 'courses/LOC1/audios/abc.mp3', bucket: 'B1' } },
+      { status: 201, ok: true, json: { licenseId: 'LIC1' } },
+      { status: 200, ok: true, json: { id: 'A1' } },
+    ]);
+    const api = new GhlMembershipsApi({ gw });
+    api.assertLocalMediaGateway = () => {};
+    const puts = []; api.putBytes = async (url, _b, type) => { puts.push({ url, type }); };
+    const out = await api.uploadAudio({ filePath: file, postId: 'POST1', title: 'T' });
+    assert.equal(out.licenseId, 'LIC1');
+    assert.deepEqual(puts, [{ url: 'https://storage.example/u', type: 'audio/mpeg' }]);
+    const [s, l, b] = gw.calls;
+    assert.equal(s.body.type, 'audios');
+    assert.match(s.path, /\/assets\/signed-url\/upload$/);
+    assert.equal(l.body.asset.sourceEntityType, 'audios');
+    assert.equal(l.body.assetType, 'audio');
+    assert.equal(l.body.path, 'courses/LOC1/audios/abc.mp3');
+    assert.equal(b.method, 'POST');
+    assert.equal(b.path, '/membership/locations/LOC1/audios');
+    assert.equal(b.body.postId, 'POST1');
+    assert.equal(b.body.assetsLicenseId, 'LIC1');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});

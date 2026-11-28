@@ -387,7 +387,14 @@ export function isValidationBody(body) {
   return Array.isArray(msg) ? msg.some(one) : one(msg);
 }
 
+// bl-1397: the HTTP status rides on every refusal, so a caller can tell an upstream 401 from a 403 (site-info
+// trailing-slash diag, 2026-11-27: ACCESS_DENIED arrived with no status and read as never sent).
 export function fromHttp(status, body) {
+  const out = fromHttpCode(status, body);
+  return out && typeof out === 'object' && out.ok === false ? { ...out, status } : out;
+}
+
+function fromHttpCode(status, body) {
   const detail = typeof body === 'string' ? body : JSON.stringify(scrubSecrets(body ?? {}));
   // 401 and 403 are NOT the same failure and must not share a code. Folding 403 into
   // TOKEN_EXPIRED told the caller to re-authenticate for something re-authenticating

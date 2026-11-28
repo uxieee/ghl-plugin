@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { previewCourseSpec, validateCourseSpec } from './course-builder.mjs';
+import { GhlMembershipsApi } from './api.mjs';
 
 test('course preview reports every object class without performing account access', () => {
   const preview = previewCourseSpec({
@@ -233,4 +234,69 @@ test('w8-7: the preview names a paid offer as the spec wrote it (type, wire enum
   assert.deepEqual(none.wouldCreate.offer, { type: 'free', wire: 'free', publish: false });
   const nullOffer = previewCourseSpec({ ...base, offer: null });
   assert.equal(nullOffer.wouldCreate.offer, null);
+});
+
+// ── bl-1398: the lesson media check read full.video for an AUDIO lesson, so every audio lesson failed 'media' ─────────────
+// Live 2026-11-27 (knowledge record e6143c5b1): the audio was bound and read back (post.audio.id, GET /audios 200), the
+// post had no video, and build_course answered ENGINE_ABORT with 1 failed check. The fake post below is that read-back shape.
+test('bl-1398: an audio lesson passes verification on post.audio, and a video lesson still needs post.video', async () => {
+  const { buildCourse } = await import('./course-builder.mjs');
+  const orig = { a: GhlMembershipsApi.prototype.uploadAudio, v: GhlMembershipsApi.prototype.uploadVideo };
+  GhlMembershipsApi.prototype.uploadAudio = async () => ({ licenseId: 'LIC-A' });
+  GhlMembershipsApi.prototype.uploadVideo = async () => ({ licenseId: 'LIC-V' });
+  try {
+    const run = async (lesson, post) => {
+      const gw = fakeGateway();
+      const call = gw.call.bind(gw);
+      gw.call = async (m, p, b) => (m === 'GET' && /\/posts\//.test(p) ? { ok: true, status: 200, json: post } : call(m, p, b));
+      return buildCourse({ gw, spec: { course: { title: 'TEST-CONF bl-1398' }, offer: null, chapters: [{ title: 'C', lessons: [lesson] }] } });
+    };
+    const audioPost = { description: 'x', contentType: 'audio', audio: { id: 'AUD1' }, asset_urls: { url: 'u' } };
+    const a = await run({ title: 'A', audio: '/abs/a.mp3' }, audioPost);
+    const ca = a.verification.checks.find((c) => c.type === 'lesson');
+    assert.deepEqual(ca.failed, [], 'audio lesson with post.audio.id passes');
+    assert.equal(a.ok, true);
+    const noAudio = await run({ title: 'A', audio: '/abs/a.mp3' }, { ...audioPost, audio: null });
+    assert.deepEqual(noAudio.verification.checks.find((c) => c.type === 'lesson').failed, ['media'], 'control: an audio lesson with no audio still fails media');
+    const v = await run({ title: 'V', video: '/abs/v.mp4' }, { description: 'x', video: { id: 'VID1' }, asset_urls: { url: 'u' } });
+    assert.deepEqual(v.verification.checks.find((c) => c.type === 'lesson').failed, [], 'video lesson unchanged');
+    const vBad = await run({ title: 'V', video: '/abs/v.mp4' }, audioPost);
+    assert.deepEqual(vBad.verification.checks.find((c) => c.type === 'lesson').failed, ['media'], 'a video lesson is not satisfied by post.audio');
+  } finally {
+    GhlMembershipsApi.prototype.uploadAudio = orig.a; GhlMembershipsApi.prototype.uploadVideo = orig.v;
+  }
+});
+
+// ── bl-1402: a video-only lesson, video bound but still transcoding, answered ENGINE_ABORT ───────────────────────────────
+// Live 2026-11-27 (knowledge record 0e9f0a16b): post.video.id set (keys include transcodingStatus), GET /videos/{id} 200,
+// the spec had no text (description ''), and build_course answered ENGINE_ABORT with 1 failed lesson check.
+test('bl-1402: a video lesson with no text and the video still transcoding passes, and the controls still fail', async () => {
+  const { buildCourse } = await import('./course-builder.mjs');
+  const orig = GhlMembershipsApi.prototype.uploadVideo;
+  GhlMembershipsApi.prototype.uploadVideo = async () => ({ licenseId: 'LIC-V' });
+  try {
+    const run = async (lesson, post) => {
+      const gw = fakeGateway();
+      const call = gw.call.bind(gw);
+      gw.call = async (m, p, b) => (m === 'GET' && /\/posts\//.test(p) ? { ok: true, status: 200, json: post } : call(m, p, b));
+      return buildCourse({ gw, spec: { course: { title: 'TEST-CONF bl-1402' }, offer: null, chapters: [{ title: 'C', lessons: [lesson] }] } });
+    };
+    const live = { description: '', contentType: 'video', video: { id: 'VID1', transcodingStatus: 'processing' } };
+    const r = await run({ title: 'V', video: '/abs/v.mp4' }, live);
+    const c = r.verification.checks.find((x) => x.type === 'lesson');
+    assert.deepEqual(c.failed, [], 'bound video, no text, transcoding: passes');
+    assert.equal(c.playbackPending, true);
+    assert.equal(r.ok, true);
+    // controls
+    const noVideo = await run({ title: 'V', video: '/abs/v.mp4' }, { ...live, video: null });
+    assert.deepEqual(noVideo.verification.checks.find((x) => x.type === 'lesson').failed, ['media', 'playback'], 'no video bound: media and playback fail');
+    const failedTx = await run({ title: 'V', video: '/abs/v.mp4' }, { ...live, video: { id: 'VID1', transcodingStatus: 'failed' } });
+    assert.deepEqual(failedTx.verification.checks.find((x) => x.type === 'lesson').failed, ['playback'], 'transcoding failed and no url: playback fails');
+    const noStatus = await run({ title: 'V', video: '/abs/v.mp4' }, { ...live, video: { id: 'VID1' } });
+    assert.deepEqual(noStatus.verification.checks.find((x) => x.type === 'lesson').failed, ['playback'], 'no transcoding status and no url: playback fails');
+    const textMissing = await run({ title: 'V', text: '<p>t</p>', video: '/abs/v.mp4' }, { ...live, video: { id: 'VID1' }, asset_urls: { url: 'u' } });
+    assert.deepEqual(textMissing.verification.checks.find((x) => x.type === 'lesson').failed, ['text'], 'spec text with an empty description still fails text');
+  } finally {
+    GhlMembershipsApi.prototype.uploadVideo = orig;
+  }
 });

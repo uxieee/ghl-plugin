@@ -130,6 +130,23 @@ const NAMED_TOOL_PATH_EXCEPTIONS = new Set([
   'list_marketplace_apps GET /marketplace/core/search/module',
   'create_funnel GET /funnels/funnel/blog/list',
   'create_funnel POST /templates/template/load',
+  // get_calendar, update_calendar, update_event (W9 calendar E axis): the calendar GET and the event GET and PUT are dialled
+  // on services with the AI rail because that is where the live set-and-restore runs executed them (calendar keys
+  // 2026-11-09, event type and location type 2026-11-27, each read back on a separate GET). The catalogue rows are
+  // source-mined and say backend; backend was not called for these routes. Not settled as "both": one GET per host
+  // would settle it. The calendar PUT already has a services row, so it needs no exception.
+  'get_calendar GET /calendars/{}',
+  'update_calendar GET /calendars/{}',
+  'update_event GET /events-management/event/{}',
+  'update_event PUT /events-management/event/{}',
+  // W9 r4 calendar tools. Each dials the host its live set-and-restore run used; the catalogue rows are source-mined.
+  // update_schedule: the key-stripped schedule set+restore and its by-id read ran on the backend host (through the white-label
+  // alias of backend); the timezone set ran on services, so the PUT answers on both. Backend keeps the GET and PUT on one rail.
+  // update_service_price: the variants[i].payment.amount set+restore and its reads ran on the backend host (white-label alias).
+  // set_location_calendar_language: the four-key location write and its reads ran on services; the GET row is source-mined backend.
+  'update_schedule PUT /calendars/schedules/{}',
+  'update_service_price PUT /calendars/services/{}',
+  'set_location_calendar_language GET /locations/{}',
 ]);
 
 test('every tool capability the catalogue knows agrees with the catalogue on ORIGIN', () => {

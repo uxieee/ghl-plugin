@@ -58,7 +58,8 @@ A verifier that compares on what it sent reports a mismatch on a perfectly good 
 | **A blank submit is accepted** | With no required input, pressing submit stores an empty submission and creates a contact with no name, email or phone, and form-submission workflows fire on it. The tools warn under `blankSubmit`; make `email` required. |
 | **Query shapes are strict** | `forms-list` wants `formIds=a,b,c` as one comma-joined string (repeated params 422). `submissions` pages with `page`, not `skip`. `submissions-count` takes a date range and refuses `formId`. |
 | **`list_form_submissions` date window (`startAt`, `endAt`) narrows the rows** | Pass both as ISO timestamps. A window that covers the form's submission dates returns rows; a window before them (January 2026, against a form whose submissions are in November 2026) returns none. So an empty result can mean the window missed, not that the form has no submissions. Widen the window before you report "no submissions". |
-| **A quiz's score-range logic is not captured (bl-830, bl-773)** | The sandbox quiz TEST-CONF-W5-forms-quiz has one slide with NO questions and `conditionalLogic: []`, so no score-based redirect has been seen stored. `list_forms` returns quizzes only with `productType: "quiz"`. Do not describe a score-range redirect as working until a question-bearing quiz is captured. |
+| **Analytics tab numbers (`get_form_analytics`)** | Reads a form's event count and per-day graph. Pass `fromDate` and `toDate` as YYYY-MM-DD and `eventType` `page_view` or `view` (the tab's two series). The API refuses `formId`, `type` and `unique` with a 422; the tool never sends them. Both routes are on the services host. |
+| **A quiz outcome by score is a `conditionalLogic` rule (stored, proven 2026-11-27)** | Write it with `update_form_data` (the `conditionalLogic` key) or `raw_request POST /forms/{id}`: a condition `{selectedField: "overAllScore", scoreFormat: "percentage", selectedOperation: "greaterThan", inputValue: "50"}` with an outcome such as `displayCustomMessage`. It was stored and read back exactly on a separate GET. It is not `formData.logic`, which holds answer-based rules. The list is replaced whole, so send every rule you keep. Whether the outcome fires after a scored submit is not proven. `list_forms` returns quizzes only with `productType: "quiz"`. |
 | **An unknown `productType` becomes `form`** | `"banana"` is accepted and stored as `form`. Only `form` and `quiz` live on this collection. |
 | **Both hosts serve it** | `services` and `backend` answer every path, with `token-id` alone, Bearer alone, or both. The builder sends services; the typed tools use the backend Bearer rail. Recorded in the host-parity ledger, not a contradiction. |
 
@@ -148,6 +149,9 @@ Every row below is written the same way: `raw_request` `POST /forms/{id}` with t
 | Show submission in conversations | `formData.form.showSubmissionInConversationsFeed` | boolean |
 | Generate submission PDF | `formData.form.generateSubmissionDocument` | boolean |
 | Full-screen mode | `formData.form.fullScreenMode` | boolean |
+| Show form recommendations | `formData.form.showRecommendationsBeforeSaving` | boolean; absent means on. Once written it cannot be removed, so a restore from absent writes `true` |
+| Image element (Media Center result) | `formData.form.fields[i].url` on the `type:"img"` field | string URL; send the whole `fields` array, it is replaced whole |
+| Builder branding (read) | `formData.form.company` `{name, domain, logoURL}`, `formData.form.style.acBranding` | read on `GET /forms/{id}`; the builder fills `company` from the location |
 | Submit message styling | `formData.form.submitMessageStyle` | object |
 | Footer HTML | `formData.form.formAction.footerHtml` | string |
 | Facebook Pixel ID | `formData.form.fbPixelId` | string |

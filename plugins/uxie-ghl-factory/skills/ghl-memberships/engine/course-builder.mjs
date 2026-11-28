@@ -383,7 +383,7 @@ export async function buildCourse({
           visibility: itemVisibility(chapter, lesson),
           embed,
         });
-        const output = { type, postId: post.id, title: lesson.title, embed: !!embed };
+        const output = { type, postId: post.id, title: lesson.title, embed: !!embed, hasText: !!lesson.text };   // bl-1402: verification checks text only when the spec wrote it
         chapterOutput.lessons.push(output);
         log(`    + lesson "${lesson.title}" -> ${post.id} (${embed ? 'embed' : (contentType || 'text')})`);
 
@@ -396,12 +396,14 @@ export async function buildCourse({
         const mediaPath = lesson.video || lesson.audio;
         if (mediaPath) {
           phase('media_upload');
-          const { licenseId } = await api.uploadVideo({
+          // Audio has its own rail (signed-url type audios + POST /audios); it is NOT the video rail (bl-1396).
+          const { licenseId } = await (lesson.audio ? api.uploadAudio : api.uploadVideo).call(api, {
             filePath: resolve(specDir, mediaPath),
             postId: post.id,
             title: lesson.title,
           });
           output.licenseId = licenseId;
+          output.mediaKind = lesson.audio ? 'audio' : 'video';   // bl-1398: verification checks the matching post field
           log(`        media ${mediaPath} uploaded (license ${licenseId})`);
         }
         for (const [fileIndex, filePath] of (lesson.files || []).entries()) {
@@ -535,14 +537,22 @@ export async function buildCourse({
         }
         phase('lesson_verify', false);
         const full = await api.getPost(lesson.postId);
+        // bl-1402 (live 2026-11-27, knowledge record 0e9f0a16b): a video-only lesson with its video bound answered ENGINE_ABORT.
+        // (1) text: a lesson whose spec has no text stores description '', so text is only checked when the spec wrote text.
+        // (2) playback: right after upload the media is bound but still transcoding, so the post has no asset_urls.url yet;
+        //     a bound media object whose transcodingStatus is not finished/failed counts as playback pending, not failed.
+        const boundMedia = lesson.mediaKind === 'audio' ? full.audio : full.video;
+        const transcoding = String(boundMedia?.transcodingStatus ?? '').toLowerCase();
+        const playbackPending = !!boundMedia?.id && transcoding !== '' && !/^(completed?|done|success|succeeded|ready|failed|error)$/.test(transcoding);
         const checks = {
-          text: !!full.description,
-          media: lesson.licenseId ? !!full.video?.id : true,
-          playback: lesson.licenseId ? !!full.asset_urls?.url : true,
+          text: lesson.hasText === false ? true : !!full.description,
+          // bl-1398: an audio lesson binds post.audio, not post.video (live 2026-11-27: every audio lesson failed 'media').
+          media: lesson.licenseId ? !!boundMedia?.id : true,
+          playback: lesson.licenseId ? (!!full.asset_urls?.url || playbackPending) : true,
           embed: lesson.embed ? !!full.embedJson?.src : true,
         };
         const failed = Object.entries(checks).filter(([, passed]) => !passed).map(([name]) => name);
-        verification.checks.push({ type: 'lesson', id: lesson.postId, title: lesson.title, passed: failed.length === 0, failed });
+        verification.checks.push({ type: 'lesson', id: lesson.postId, title: lesson.title, passed: failed.length === 0, failed, ...(lesson.licenseId && !full.asset_urls?.url && playbackPending ? { playbackPending: true, transcodingStatus: transcoding } : {}) });
         if (failed.length) verification.problems++;
       }
     }
