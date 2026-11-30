@@ -230,7 +230,7 @@ test('fetchEntities degrades malformed and failed endpoint payloads to empty arr
   // hand-written. Compared as a SET: the registry decides the order now, not this literal.
   const degraded = await fetchEntities({ call, loc: 'LOC' });
   assert.deepEqual(Object.keys(degraded).sort(), [
-    'agents', 'calendars', 'callDispositions', 'coupons', 'customFields', 'customValues',
+    'agents', 'businesses', 'calendars', 'callDispositions', 'coupons', 'customFields', 'customValues',
     'documentTemplates', 'emailTemplates', 'eventTickets', 'events', 'fbPages', 'forms', 'funnels', 'lostReasons',
     'membershipProducts', 'objects', 'offers', 'phoneNumbers', 'pipelines', 'products',
     'smsTemplates', 'triggerLinks', 'users', 'workflows',
@@ -254,7 +254,7 @@ test('fetchEntities URL-encodes hostile location ids in every request', async ()
   const pathValue = encodeURIComponent(locationId);
   // 21 registry rows + the two agent endpoints. Phase 5 added lostReasons and callDispositions.
   // 23 -> 25 (2026-09-19): + events and eventTickets (one options endpoint, two rows).
-  assert.equal(calls.length, 25);
+  assert.equal(calls.length, 26); // + businesses (W9 P2 plat-gaps)
   // legs that carry the location in the PATH (must be encodeURIComponent'd there)
   const pathLegs = [
     new RegExp(`^/locations/${pathValue}/customFields/search\\?`),

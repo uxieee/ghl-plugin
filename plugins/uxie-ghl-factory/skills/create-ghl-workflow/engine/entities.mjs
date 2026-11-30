@@ -140,6 +140,13 @@ export const ENTITY_REGISTRY = [
     pick: (j) => recordsFrom(j?.data, j?.dispositions, j),
     project: (x) => ({ id: x.id || x._id, name: x.name ?? x.title }),
     resolver: { name: 'callDisposition', match: (r) => [r.name], value: (r) => r.name } },
+
+  // Businesses (Contacts → Companies). Listed for naming only, no resolver kind. The read was proven live on the
+  // services host (W9 P2 R run, 2026-11-30); the sweep reads backend like every row, and the plat-gaps E run proves
+  // that leg through this tool. A failed leg lands in `unreadable`, never as an empty account.
+  { key: 'businesses', path: (loc) => `/businesses/?${q(loc)}`,
+    pick: (j) => recordsFrom(j?.businesses, j),
+    project: (x) => ({ id: x.id || x._id, name: x.name }) },
 ];
 
 export function entityCapabilities() {

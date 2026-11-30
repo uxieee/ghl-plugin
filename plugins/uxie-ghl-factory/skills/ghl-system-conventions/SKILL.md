@@ -236,6 +236,10 @@ first "yes":
 The sharpest test: **if a tag's name contains a number, a date, or a category, it wants
 to be a custom field.** Keep the fields in a folder: `create_custom_field_folder` makes one (a write; confirm the name first).
 
+With the plugin, the account's fields, values and tags can be written by tool: the public MCP is the routed rail,
+and `manage_custom_field` (TEXT fields only), `manage_custom_value` and `manage_tag` are the internal-rail
+equivalents (`ghl-orientation` has the table and their limits). Confirm the names with the operator first.
+
 **Tags are deliberate.** Every tag needs a named applier, a named remover (or "permanent"),
 and at least one consumer. A tag that duplicates what a pipeline stage or a field already
 says is a defect — now there are two sources of truth and they will drift.

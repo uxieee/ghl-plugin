@@ -35,7 +35,7 @@ const LIVE_CONDITION = {
   conditionValue: '2',
   conditionValueOperator: 'inTheNext',
   conditionValueUnit: 'days',
-  __conditionId: '00000000-0000-4000-8000-000000000001',
+  __conditionId: '00000000-0000-4000-8000-0000000000f1',
   ifElseNodeId: '',
   __customFieldType__: 'standard',
   isWait: false,

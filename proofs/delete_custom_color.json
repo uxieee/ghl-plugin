@@ -1,0 +1,28 @@
+{
+  "tool": "delete_custom_color",
+  "surfaces": [
+    "brand-kit"
+  ],
+  "runs": [
+    {
+      "at": "2026-11-30",
+      "result": "pass",
+      "how": "manual",
+      "evidence": [
+        "commit:556588af6ee99db8daef9a6f9477553de12021d1"
+      ],
+      "location": "…zn6B"
+    }
+  ],
+  "depends": {
+    "hashedAt": "2026-11-30",
+    "endpoints": {
+      "GET https://services.leadconnectorhq.com /brand-boards/custom-colors/{}": "7c3c4f67aeb8e1b99a0760f79e4488438bdf6502746e295017fe6103b1cccf6f"
+    },
+    "builds": {},
+    "code": {
+      "plugins/uxie-ghl-factory/mcp-internal/core/brand-kit-tools.mjs#delete_custom_color": "f3866989f61a470d2ed1663c5cd5a448a9cacf75b49640bca0f001e7bd24e787",
+      "plugins/uxie-ghl-factory/mcp-internal/core/errors.mjs": "47044d66661150a4ba4f29bc27e4bd139ad809f8bd3aa73fa3d6bd4684414502"
+    }
+  }
+}

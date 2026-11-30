@@ -12,6 +12,9 @@ import { makeW6cTools } from '../core/workflow-w6c-tools.mjs';
 import { makeFunnelRenderTools } from '../core/funnel-render-tools.mjs';
 import { makeCourseTools } from '../core/course-tools.mjs';
 import { makeCalendarTools } from '../core/calendar-tools.mjs';
+import { makeBrandKitTools } from '../core/brand-kit-tools.mjs';
+import { makeBlogTools } from '../core/blog-tools.mjs';
+import { makePlatformTools } from '../core/platform-tools.mjs';
 
 const CORE = join(dirname(fileURLToPath(import.meta.url)), '..', 'core');
 // Tools defined in tools.mjs itself, outside the three seams. Adding or removing one of these changes this number.
@@ -22,6 +25,9 @@ const SEAMS = [
   ['makeFunnelRenderTools', 'funnel-render-tools.mjs', makeFunnelRenderTools],
   ['makeCourseTools', 'course-tools.mjs', makeCourseTools],
   ['makeCalendarTools', 'calendar-tools.mjs', makeCalendarTools],
+  ['makeBrandKitTools', 'brand-kit-tools.mjs', makeBrandKitTools],
+  ['makeBlogTools', 'blog-tools.mjs', makeBlogTools],
+  ['makePlatformTools', 'platform-tools.mjs', makePlatformTools],
 ];
 
 test('TOOLS is the 110 base tools plus whatever the seams return', () => {

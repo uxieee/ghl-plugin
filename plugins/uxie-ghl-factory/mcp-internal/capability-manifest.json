@@ -835,6 +835,11 @@
     "path": "/workflow/{loc}/list"
   },
   {
+    "tool": "list_account_entities",
+    "method": "GET",
+    "path": "/businesses/"
+  },
+  {
     "tool": "list_marketplace_apps",
     "method": "GET",
     "path": "/marketplace/core/search/module"
@@ -2918,5 +2923,345 @@
     "tool": "set_coupon_price_scope",
     "method": "PUT",
     "path": "/payments/coupon"
+  },
+  {
+    "tool": "list_custom_colors",
+    "method": "GET",
+    "path": "/brand-boards/custom-colors/{locationId}"
+  },
+  {
+    "tool": "create_custom_color",
+    "method": "POST",
+    "path": "/brand-boards/custom-colors/"
+  },
+  {
+    "tool": "create_custom_color",
+    "method": "GET",
+    "path": "/brand-boards/custom-colors/{locationId}"
+  },
+  {
+    "tool": "update_custom_color",
+    "method": "GET",
+    "path": "/brand-boards/custom-colors/{locationId}"
+  },
+  {
+    "tool": "update_custom_color",
+    "method": "PUT",
+    "path": "/brand-boards/custom-colors/{locationId}/{colorId}"
+  },
+  {
+    "tool": "delete_custom_color",
+    "method": "GET",
+    "path": "/brand-boards/custom-colors/{locationId}"
+  },
+  {
+    "tool": "delete_custom_color",
+    "method": "DELETE",
+    "path": "/brand-boards/custom-colors/{locationId}/{colorId}"
+  },
+  {
+    "tool": "import_custom_colors",
+    "method": "GET",
+    "path": "/brand-boards/custom-colors/{locationId}"
+  },
+  {
+    "tool": "import_custom_colors",
+    "method": "POST",
+    "path": "/brand-boards/custom-colors/import"
+  },
+  {
+    "tool": "list_custom_fonts",
+    "method": "GET",
+    "path": "/brand-boards/custom-fonts/{locationId}"
+  },
+  {
+    "tool": "set_custom_font_fallback",
+    "method": "GET",
+    "path": "/brand-boards/custom-fonts/{locationId}"
+  },
+  {
+    "tool": "set_custom_font_fallback",
+    "method": "PATCH",
+    "path": "/brand-boards/custom-fonts/{locationId}/{fontId}"
+  },
+  {
+    "tool": "delete_custom_font",
+    "method": "GET",
+    "path": "/brand-boards/custom-fonts/{locationId}"
+  },
+  {
+    "tool": "delete_custom_font",
+    "method": "DELETE",
+    "path": "/brand-boards/custom-fonts/{locationId}/{fontId}"
+  },
+  {
+    "tool": "list_blogs",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
+  },
+  {
+    "tool": "list_blogs",
+    "method": "GET",
+    "path": "/blogs/posts/metrics"
+  },
+  {
+    "tool": "list_blog_posts",
+    "method": "GET",
+    "path": "/blogs/posts/all"
+  },
+  {
+    "tool": "get_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "get_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/versions"
+  },
+  {
+    "tool": "list_blog_taxonomy",
+    "method": "GET",
+    "path": "/blogs/categories"
+  },
+  {
+    "tool": "list_blog_taxonomy",
+    "method": "GET",
+    "path": "/blogs/authors"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "GET",
+    "path": "/blogs/categories"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "GET",
+    "path": "/blogs/authors"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "POST",
+    "path": "/blogs/categories"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "POST",
+    "path": "/blogs/authors"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "PUT",
+    "path": "/blogs/categories/{id}"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "PUT",
+    "path": "/blogs/authors/{id}"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "POST",
+    "path": "/blogs/categories/update-canonical"
+  },
+  {
+    "tool": "upsert_blog_taxonomy",
+    "method": "POST",
+    "path": "/blogs/authors/update-canonical"
+  },
+  {
+    "tool": "delete_blog_taxonomy",
+    "method": "GET",
+    "path": "/blogs/categories"
+  },
+  {
+    "tool": "delete_blog_taxonomy",
+    "method": "GET",
+    "path": "/blogs/authors"
+  },
+  {
+    "tool": "delete_blog_taxonomy",
+    "method": "DELETE",
+    "path": "/blogs/categories/{id}"
+  },
+  {
+    "tool": "delete_blog_taxonomy",
+    "method": "DELETE",
+    "path": "/blogs/authors/{id}"
+  },
+  {
+    "tool": "delete_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "delete_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/all"
+  },
+  {
+    "tool": "delete_blog_post",
+    "method": "DELETE",
+    "path": "/blogs/posts/{locationId}/{postId}"
+  },
+  {
+    "tool": "create_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/all"
+  },
+  {
+    "tool": "create_blog_post",
+    "method": "POST",
+    "path": "/blogs/posts"
+  },
+  {
+    "tool": "update_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "update_blog_post",
+    "method": "PUT",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "publish_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "publish_blog_post",
+    "method": "PUT",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "duplicate_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "duplicate_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/all"
+  },
+  {
+    "tool": "duplicate_blog_post",
+    "method": "POST",
+    "path": "/blogs/posts/duplicate"
+  },
+  {
+    "tool": "archive_blog_post",
+    "method": "GET",
+    "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "archive_blog_post",
+    "method": "POST",
+    "path": "/blogs/posts/archive"
+  },
+  {
+    "tool": "list_tasks",
+    "method": "POST",
+    "path": "/locations/{loc}/tasks/search"
+  },
+  {
+    "tool": "get_location",
+    "method": "GET",
+    "path": "/locations/{loc}"
+  },
+  {
+    "tool": "get_location",
+    "method": "GET",
+    "path": "/locations/{loc}/timezones"
+  },
+  {
+    "tool": "get_location",
+    "method": "GET",
+    "path": "/labs/feature-flags/location/{loc}"
+  },
+  {
+    "tool": "update_location",
+    "method": "GET",
+    "path": "/locations/{loc}"
+  },
+  {
+    "tool": "update_location",
+    "method": "PUT",
+    "path": "/locations/{loc}"
+  },
+  {
+    "tool": "manage_custom_field",
+    "method": "GET",
+    "path": "/locations/{loc}/customFields"
+  },
+  {
+    "tool": "manage_custom_field",
+    "method": "POST",
+    "path": "/locations/{loc}/customFields"
+  },
+  {
+    "tool": "manage_custom_field",
+    "method": "PUT",
+    "path": "/locations/{loc}/customFields/{id}"
+  },
+  {
+    "tool": "manage_custom_field",
+    "method": "DELETE",
+    "path": "/locations/{loc}/customFields/{id}"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "GET",
+    "path": "/locations/{loc}/customValues"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "POST",
+    "path": "/locations/{loc}/customValues"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "PUT",
+    "path": "/locations/{loc}/customValues/{id}"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "DELETE",
+    "path": "/locations/{loc}/customValues/{id}"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "GET",
+    "path": "/locations/{loc}/customValues/search"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "POST",
+    "path": "/locations/{loc}/customValues"
+  },
+  {
+    "tool": "manage_custom_value",
+    "method": "DELETE",
+    "path": "/locations/{loc}/customValues/{id}"
+  },
+  {
+    "tool": "manage_tag",
+    "method": "GET",
+    "path": "/locations/{loc}/tags"
+  },
+  {
+    "tool": "manage_tag",
+    "method": "POST",
+    "path": "/locations/{loc}/tags"
+  },
+  {
+    "tool": "manage_tag",
+    "method": "PUT",
+    "path": "/locations/{loc}/tags/{id}"
+  },
+  {
+    "tool": "manage_tag",
+    "method": "DELETE",
+    "path": "/locations/{loc}/tags/{id}"
   }
 ]

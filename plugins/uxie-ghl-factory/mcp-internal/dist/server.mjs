@@ -176,9 +176,9 @@ var define_ENDPOINT_CATALOG_default;
 var init_define_ENDPOINT_CATALOG = __esm({
   "<define:__ENDPOINT_CATALOG__>"() {
     define_ENDPOINT_CATALOG_default = {
-      generated: "2026-11-28",
+      generated: "2026-11-30",
       note: "Compiled from internal-endpoints.source.json (mined by [private corpus]) plus this repo's endpoint-overlay.json. `path` is the FULL wire path raw_request takes; `origin` is scheme and host only. A row proves the GHL builder calls that path \u2014 not that your token reaches it, and not that calling it is safe. rawCallable:false means raw_request cannot make this call at all (multipart, SSE, blob, or an endpoint-specific header).",
-      count: 1800,
+      count: 1880,
       endpoints: [
         {
           id: "forms--get-widget-form",
@@ -2049,6 +2049,34 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "calendars--search-v2",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/audit/search/v2",
+          path: "/audit/search/v2",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "ai-agents--auth-firebase-token",
           method: "GET",
           url: "https://backend.leadconnectorhq.com/auth/firebase-token",
@@ -2141,6 +2169,45 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "typed--list_blog_taxonomy--blogs-authors",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/blogs/authors",
+          path: "/blogs/authors",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "delete_blog_taxonomy",
+            "list_blog_taxonomy",
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "list_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (list_blog_taxonomy, upsert_blog_taxonomy, delete_blog_taxonomy)"
+          ],
+          publicEquivalent: [
+            "blogs-v3__get-all-blog-authors-by-location",
+            "blogs__get-all-blog-authors-by-location"
+          ]
+        },
+        {
           id: "funnels--blogs-authors",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/blogs/authors",
@@ -2149,7 +2216,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -2169,6 +2238,291 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "typed--delete_blog_taxonomy--blogs-authors",
+          method: "DELETE",
+          url: "https://backend.leadconnectorhq.com/blogs/authors/{id}",
+          path: "/blogs/authors/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "destructive",
+          reach: "proven",
+          coveredBy: [
+            "delete_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "delete_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (delete_blog_taxonomy)"
+          ]
+        },
+        {
+          id: "typed--upsert_blog_taxonomy--blogs-authors",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/blogs/authors/{id}",
+          path: "/blogs/authors/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "upsert_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (upsert_blog_taxonomy)"
+          ]
+        },
+        {
+          id: "typed--upsert_blog_taxonomy--authors-update-canonical",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/blogs/authors/update-canonical",
+          path: "/blogs/authors/update-canonical",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "upsert_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (upsert_blog_taxonomy)"
+          ]
+        },
+        {
+          id: "typed--list_blog_taxonomy--blogs-categories",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/blogs/categories",
+          path: "/blogs/categories",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "delete_blog_taxonomy",
+            "list_blog_taxonomy",
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "list_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (list_blog_taxonomy, upsert_blog_taxonomy, delete_blog_taxonomy)"
+          ],
+          publicEquivalent: [
+            "blogs-v3__get-all-categories-by-location",
+            "blogs__get-all-categories-by-location"
+          ]
+        },
+        {
+          id: "typed--delete_blog_taxonomy--blogs-categories",
+          method: "DELETE",
+          url: "https://backend.leadconnectorhq.com/blogs/categories/{id}",
+          path: "/blogs/categories/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "destructive",
+          reach: "proven",
+          coveredBy: [
+            "delete_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "delete_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (delete_blog_taxonomy)"
+          ]
+        },
+        {
+          id: "blogs--blogs-categories",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/blogs/categories/{id}",
+          path: "/blogs/categories/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "typed--upsert_blog_taxonomy--blogs-categories",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/blogs/categories/{id}",
+          path: "/blogs/categories/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "upsert_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (upsert_blog_taxonomy)"
+          ]
+        },
+        {
+          id: "typed--upsert_blog_taxonomy--categories-update-canonical",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/blogs/categories/update-canonical",
+          path: "/blogs/categories/update-canonical",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "upsert_blog_taxonomy",
+          tree: "typed-tool",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (upsert_blog_taxonomy)"
+          ]
+        },
+        {
           id: "funnels--blogs-posts",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/blogs/posts",
@@ -2177,7 +2531,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "create_blog_post"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -2214,7 +2570,10 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "publish_blog_post",
+            "update_blog_post"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -2247,6 +2606,36 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "blogs--posts-metrics",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/blogs/posts/metrics",
+          path: "/blogs/posts/metrics",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "list_blogs"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "funnels--blogs-site",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/blogs/site",
@@ -2263,9 +2652,44 @@ var init_define_ENDPOINT_CATALOG = __esm({
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "blogs",
           tree: "documented",
           pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-site",
+          method: "DELETE",
+          url: "https://backend.leadconnectorhq.com/blogs/site/{locationId}/{id}",
+          path: "/blogs/site/{locationId}/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
           query: [],
           body: null,
           returns: null,
@@ -2331,6 +2755,83 @@ var init_define_ENDPOINT_CATALOG = __esm({
             body: "unresolved",
             returns: "unresolved"
           }
+        },
+        {
+          id: "typed--set_custom_font_fallback--brand-boards-custom-fonts",
+          method: "PATCH",
+          url: "https://backend.leadconnectorhq.com/brand-boards/custom-fonts/{locationId}/{fontId}",
+          path: "/brand-boards/custom-fonts/{locationId}/{fontId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "proven",
+          coveredBy: [
+            "set_custom_font_fallback"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "set_custom_font_fallback",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "fontId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (set_custom_font_fallback)"
+          ]
+        },
+        {
+          id: "typed--list_account_entities--businesses",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/businesses/",
+          path: "/businesses/",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "list_account_entities"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "list_account_entities",
+          tree: "typed-tool",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (list_account_entities)"
+          ],
+          publicEquivalent: [
+            "businesses-v3__get-businesses-by-location",
+            "businesses__get-businesses-by-location"
+          ]
         },
         {
           id: "backend--get-location-calendars",
@@ -2775,6 +3276,100 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "calendars--default-notification-configs",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/event-notifications/default/notification-configs",
+          path: "/calendars/event-notifications/default/notification-configs",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [],
+          query: [
+            {
+              name: "altId",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "altType",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "channel",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "notificationType",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "calendars--event-notifications-list-get",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/event-notifications/list",
+          path: "/calendars/event-notifications/list",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [],
+          query: [
+            {
+              name: "altId",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "altType",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "calendars--calendars-events",
           method: "GET",
           url: "https://backend.leadconnectorhq.com/calendars/events",
@@ -2964,6 +3559,78 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "calendars--calendars-groups",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/calendars/groups/{groupId}",
+          path: "/calendars/groups/{groupId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "groupId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "calendars-v3__edit-group",
+            "calendars__edit-group"
+          ]
+        },
+        {
+          id: "calendars--calendars-resources",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/resources/{type}",
+          path: "/calendars/resources/{type}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "type"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "calendars-v3__fetch-calendar-resources",
+            "calendars__fetch-calendar-resources"
+          ]
+        },
+        {
           id: "calendars--resources-create",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/calendars/resources/{type}",
@@ -3025,6 +3692,83 @@ var init_define_ENDPOINT_CATALOG = __esm({
           ]
         },
         {
+          id: "calendars--calendars-schedules-post",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/calendars/schedules",
+          path: "/calendars/schedules",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "calendars-v3__createSchedule",
+            "calendars__createSchedule"
+          ]
+        },
+        {
+          id: "calendars--calendars-schedules-put-put",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/calendars/schedules/{id}",
+          path: "/calendars/schedules/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          summary: "THE way to set a calendar's days and hours. Availability lives here, not in the calendar's openHours.",
+          note: 'Body: {rules:[{day:"monday",type:"wday",intervals:[{from:"09:00",to:"18:00"}]}, \u2026], name, timezone, isDefault, calendarIds:[\u2026]}. \u{1F534} `calendarIds` IS THE BINDING \u2014 a PUT that rewrites `rules` on a schedule whose calendarIds does not contain the target calendar is accepted, stored, and changes no slots. Adding the calendar id makes the same PUT take effect immediately. No userId/locationId in the body. Proven live 2026-09-03 and again 2026-09-17.',
+          reach: "source-only",
+          coveredBy: [
+            "update_schedule"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "calendars-v3__updateSchedule",
+            "calendars__updateSchedule"
+          ],
+          railDecision: {
+            product: "calendars",
+            job: "edit",
+            decision: "undecided"
+          }
+        },
+        {
           id: "typed--update_schedule--calendars-schedules",
           method: "GET",
           url: "https://backend.leadconnectorhq.com/calendars/schedules/{scheduleId}",
@@ -3080,7 +3824,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "calendars",
           tree: "documented",
           pathParams: [
             {
@@ -3104,6 +3848,34 @@ var init_define_ENDPOINT_CATALOG = __esm({
             product: "calendars",
             job: "edit",
             decision: "undecided"
+          }
+        },
+        {
+          id: "calendars--calendars-service-addons-post",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/calendars/service-addons",
+          path: "/calendars/service-addons",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -3162,6 +3934,38 @@ var init_define_ENDPOINT_CATALOG = __esm({
             query: "none-observed",
             body: "resolved",
             returns: "none-observed"
+          }
+        },
+        {
+          id: "calendars--service-menus-status",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/calendars/service-menus/{id}/status",
+          path: "/calendars/service-menus/{id}/status",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -3227,6 +4031,40 @@ var init_define_ENDPOINT_CATALOG = __esm({
           confidence: {
             path: "documented",
             query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "calendars--calendars-services-put-put",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/calendars/services/{id}",
+          path: "/calendars/services/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "update_service_price"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
             body: "unresolved",
             returns: "unresolved"
           }
@@ -3303,6 +4141,38 @@ var init_define_ENDPOINT_CATALOG = __esm({
             product: "calendars",
             job: "create",
             decision: "undecided"
+          }
+        },
+        {
+          id: "calendars--calendars-statuses-get",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/calendars/statuses/{module}",
+          path: "/calendars/statuses/{module}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "module"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -3576,7 +4446,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
-          id: "certificates-service--delete-template",
+          id: "memberships-courses--locations-templates-delete",
           method: "DELETE",
           url: "https://backend.leadconnectorhq.com/certificates/locations/{locationId}/templates/{templateId}",
           path: "/certificates/locations/{locationId}/templates/{templateId}",
@@ -3589,9 +4459,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
-          operation: "delete",
+          operation: null,
           service: "memberships-courses",
-          tree: "memberships",
+          tree: "documented",
           pathParams: [
             {
               name: "locationId"
@@ -3605,13 +4475,13 @@ var init_define_ENDPOINT_CATALOG = __esm({
           returns: null,
           confidence: {
             path: "documented",
-            query: "resolved",
-            body: "none-observed",
-            returns: "none-observed"
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
-          id: "certificates-service--update-template",
+          id: "memberships-courses--locations-templates-patch",
           method: "PATCH",
           url: "https://backend.leadconnectorhq.com/certificates/locations/{locationId}/templates/{templateId}",
           path: "/certificates/locations/{locationId}/templates/{templateId}",
@@ -3624,9 +4494,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
-          operation: "update",
+          operation: null,
           service: "memberships-courses",
-          tree: "memberships",
+          tree: "documented",
           pathParams: [
             {
               name: "locationId"
@@ -3636,17 +4506,13 @@ var init_define_ENDPOINT_CATALOG = __esm({
             }
           ],
           query: [],
-          body: {
-            typeName: "{ locationId: string; title: string; templateJson: object; }",
-            properties: null,
-            confidence: "open-map"
-          },
+          body: null,
           returns: null,
           confidence: {
             path: "documented",
-            query: "resolved",
-            body: "open-map",
-            returns: "none-observed"
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -4175,7 +5041,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
-          id: "clientclub-users--invite",
+          id: "memberships-courses--users-invite",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/clientclub/{locationId}/users/invite",
           path: "/clientclub/{locationId}/users/invite",
@@ -4188,30 +5054,65 @@ var init_define_ENDPOINT_CATALOG = __esm({
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
-          operation: "create",
+          operation: null,
           service: "memberships-courses",
-          tree: "memberships",
+          tree: "documented",
           pathParams: [
             {
               name: "locationId"
             }
           ],
           query: [],
-          body: {
-            typeName: "{ locationId: string; email: string[]; }",
-            properties: null,
-            confidence: "open-map"
-          },
+          body: null,
           returns: null,
           confidence: {
             path: "documented",
-            query: "resolved",
-            body: "open-map",
-            returns: "none-observed"
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
-          id: "clientclub-notification-preferences--create",
+          id: "memberships-courses--clientclub-notification-preferences",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/clientclub/notification-preferences/{locationId}",
+          path: "/clientclub/notification-preferences/{locationId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [
+            {
+              name: "category",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--clientclub-notification-preferences-post",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/clientclub/notification-preferences/{locationId}",
           path: "/clientclub/notification-preferences/{locationId}",
@@ -4224,26 +5125,63 @@ var init_define_ENDPOINT_CATALOG = __esm({
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
-          operation: "create",
+          operation: null,
           service: "memberships-courses",
-          tree: "memberships",
+          tree: "documented",
           pathParams: [
             {
               name: "locationId"
             }
           ],
           query: [],
-          body: {
-            typeName: "{ [key: string]: any; }",
-            properties: null,
-            confidence: "open-map"
-          },
+          body: null,
           returns: null,
           confidence: {
             path: "documented",
-            query: "resolved",
-            body: "open-map",
-            returns: "none-observed"
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--default-email-template",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/clientclub/notification-preferences/default/email-template",
+          path: "/clientclub/notification-preferences/default/email-template",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [],
+          query: [
+            {
+              name: "notificationKey",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "sourceApp",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -4329,6 +5267,200 @@ var init_define_ENDPOINT_CATALOG = __esm({
           pathParams: [
             {
               name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--auth-check-email",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/clientportal-middleware/clientclub/auth/check-email",
+          path: "/clientportal-middleware/clientclub/auth/check-email",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--otps-send",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/clientportal-middleware/clientclub/otps/{locationId}/send",
+          path: "/clientportal-middleware/clientclub/otps/{locationId}/send",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--otps-validate",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/clientportal-middleware/clientclub/otps/{locationId}/validate",
+          path: "/clientportal-middleware/clientclub/otps/{locationId}/validate",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--auth-signup",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/clientportal-middleware/clientclub/v2/{locationId}/auth/signup",
+          path: "/clientportal-middleware/clientclub/v2/{locationId}/auth/signup",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--groups-channels-get",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{gid}/channels",
+          path: "/clientportal-middleware/communities/{locationId}/groups/{gid}/channels",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "gid"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--users-list",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/clientportal-middleware/communities/{locationId}/groups/{gid}/users/list",
+          path: "/clientportal-middleware/communities/{locationId}/groups/{gid}/users/list",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "gid"
             }
           ],
           query: [],
@@ -6140,6 +7272,41 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "memberships-courses--locations-course-progress",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/courses/analytics/locations/{locationId}/course-progress/{name}",
+          path: "/courses/analytics/locations/{locationId}/course-progress/{name}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "name"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "courses-analytics--course-progress-funnel",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/courses/analytics/locations/{locationId}/course-progress/funnel",
@@ -6245,6 +7412,41 @@ var init_define_ENDPOINT_CATALOG = __esm({
             query: "resolved",
             body: "open-map",
             returns: "none-observed"
+          }
+        },
+        {
+          id: "memberships-courses--dashboard-summary",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/courses/analytics/locations/{locationId}/dashboard/{name}/summary",
+          path: "/courses/analytics/locations/{locationId}/dashboard/{name}/summary",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "name"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -9607,6 +10809,38 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "forms--forms-upload-custom-files",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/forms/upload-custom-files",
+          path: "/forms/upload-custom-files",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "forms",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "forms-v3__upload-to-custom-fields",
+            "forms__upload-to-custom-fields"
+          ]
+        },
+        {
           id: "funnels--funnel-ai-v2-copilot-messages",
           method: "GET",
           url: "https://backend.leadconnectorhq.com/funnel-ai-v2/copilot-messages",
@@ -11822,14 +13056,15 @@ var init_define_ENDPOINT_CATALOG = __esm({
           kind: "read",
           reach: "source-only",
           coveredBy: [
-            "create_funnel"
+            "create_funnel",
+            "list_blogs"
           ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "blogs",
           tree: "documented",
           pathParams: [],
           query: [
@@ -11844,7 +13079,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           returns: null,
           confidence: {
             path: "documented",
-            query: "documented",
+            query: "none-observed",
             body: "unresolved",
             returns: "unresolved"
           }
@@ -12513,7 +13748,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "blogs",
           tree: "documented",
           pathParams: [
             {
@@ -13016,7 +14251,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "blogs",
           tree: "documented",
           pathParams: [],
           query: [],
@@ -15694,7 +16929,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "get_location"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -16491,12 +17728,14 @@ var init_define_ENDPOINT_CATALOG = __esm({
             "create_funnel",
             "create_snapshot",
             "edit_funnel",
+            "get_location",
             "get_snapshot_contents",
             "get_snapshot_manifest",
             "list_snapshots",
             "push_snapshot",
             "refresh_snapshot",
-            "set_location_calendar_language"
+            "set_location_calendar_language",
+            "update_location"
           ],
           rawCallable: true,
           transport: "json",
@@ -16538,14 +17777,15 @@ var init_define_ENDPOINT_CATALOG = __esm({
           kind: "write",
           reach: "source-only",
           coveredBy: [
-            "set_location_calendar_language"
+            "set_location_calendar_language",
+            "update_location"
           ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "workflows",
+          service: "platform",
           tree: "documented",
           pathParams: [
             {
@@ -16618,7 +17858,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
           ],
           coveredBy: [
             "check_smart_lists",
-            "create_smart_list"
+            "create_smart_list",
+            "manage_custom_field"
           ],
           rawCallable: true,
           transport: "json",
@@ -16675,7 +17916,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
           kind: "write",
           reach: "source-only",
           coveredBy: [
-            "create_custom_field_folder"
+            "create_custom_field_folder",
+            "manage_custom_field"
           ],
           rawCallable: true,
           transport: "json",
@@ -16753,7 +17995,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
           kind: "write",
           reach: "source-only",
           coveredBy: [
-            "create_custom_field_folder"
+            "create_custom_field_folder",
+            "manage_custom_field"
           ],
           rawCallable: true,
           transport: "json",
@@ -16852,7 +18095,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "manage_custom_field"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -16980,6 +18225,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
             "check_workflow",
             "edit_workflow",
             "list_account_entities",
+            "manage_custom_value",
             "repair_workflow",
             "search_merge_tags"
           ],
@@ -17029,7 +18275,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           summary: 'Create a custom VALUE \u2014 or, with {name, documentType:"folder"}, a custom-value FOLDER (the response echoes documentType:"folder"). Proven 2026-08-30.',
           note: `Executed on the designated sandbox 2026-09-10, write-parity sweep, with a read-back on a separate request. Body {name, value}. Proven by differential: the location's custom values went 15 -> 16 and the new one was found by name. Response returns the minted fieldKey, e.g. "{{ custom_values.zzparity123100 }}" \u2014 the key is DERIVED from the name (lowercased, non-alphanumerics stripped), not supplied.`,
           reach: "proven",
-          coveredBy: [],
+          coveredBy: [
+            "manage_custom_value"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -17062,6 +18310,50 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "platform--locations-custom-values-delete",
+          aka: [
+            "/locations/{locationId}/customValues/{id}"
+          ],
+          method: "DELETE",
+          url: "https://backend.leadconnectorhq.com/locations/{locationId}/customValues/{valueId}",
+          path: "/locations/{locationId}/customValues/{valueId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "manage_custom_value"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "valueId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__delete-custom-value",
+            "locations__delete-custom-value"
+          ]
+        },
+        {
           id: "platform--locations-custom-values-put",
           method: "PUT",
           url: "https://backend.leadconnectorhq.com/locations/{locationId}/customValues/{valueId}",
@@ -17070,7 +18362,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           rail: "workflow",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "manage_custom_value"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -17119,7 +18413,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
           provenFor: [
             "agency-admin-bearer"
           ],
-          coveredBy: [],
+          coveredBy: [
+            "manage_custom_value"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -17305,6 +18601,7 @@ var init_define_ENDPOINT_CATALOG = __esm({
           coveredBy: [
             "build_workflow",
             "edit_workflow",
+            "manage_tag",
             "validate_workflow"
           ],
           rawCallable: true,
@@ -17351,7 +18648,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
           reach: "proven",
           coveredBy: [
             "build_workflow",
-            "edit_workflow"
+            "edit_workflow",
+            "manage_tag"
           ],
           rawCallable: true,
           transport: "json",
@@ -17432,6 +18730,44 @@ var init_define_ENDPOINT_CATALOG = __esm({
             body: "none-observed",
             returns: "none-observed"
           }
+        },
+        {
+          id: "platform--tasks-search",
+          method: "POST",
+          url: "https://backend.leadconnectorhq.com/locations/{locationId}/tasks/search",
+          path: "/locations/{locationId}/tasks/search",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "list_tasks"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__task-search",
+            "locations__task-search"
+          ]
         },
         {
           id: "template-service--get-templates",
@@ -17535,6 +18871,47 @@ var init_define_ENDPOINT_CATALOG = __esm({
             body: "none-observed",
             returns: "none-observed"
           }
+        },
+        {
+          id: "typed--get_location--locations-timezones",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/locations/{locationId}/timezones",
+          path: "/locations/{locationId}/timezones",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "proven",
+          coveredBy: [
+            "get_location"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "get_location",
+          tree: "typed-tool",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "proven",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          sources: [
+            "capability-manifest.json (get_location)"
+          ],
+          publicEquivalent: [
+            "locations-v3__get-timezones",
+            "locations__get-timezones"
+          ]
         },
         {
           id: "locations-service--search-locations",
@@ -18955,6 +20332,43 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "memberships-courses--assessments-assignment-get",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/assessments/assignment/{POST_ID}",
+          path: "/membership/locations/{locationId}/assessments/assignment/{POST_ID}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "build_course"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "POST_ID"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "memberships-courses--assessments-quiz-post",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/assessments/quiz",
@@ -18984,6 +20398,57 @@ var init_define_ENDPOINT_CATALOG = __esm({
           confidence: {
             path: "documented",
             query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--location-submission",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/assessments/quiz/assessmentStatus/location/submission",
+          path: "/membership/locations/{locationId}/assessments/quiz/assessmentStatus/location/submission",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [
+            {
+              name: "pageNumber",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "pageSize",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "searchText",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
             body: "unresolved",
             returns: "unresolved"
           }
@@ -19024,14 +20489,14 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
-          id: "typed--build_course--locations-audios",
+          id: "memberships-courses--locations-audios",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/audios",
           path: "/membership/locations/{locationId}/audios",
           origin: "https://backend.leadconnectorhq.com",
           rail: "workflow",
           kind: "write",
-          reach: "proven",
+          reach: "source-only",
           coveredBy: [
             "build_course"
           ],
@@ -19040,8 +20505,8 @@ var init_define_ENDPOINT_CATALOG = __esm({
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "build_course",
-          tree: "typed-tool",
+          service: "memberships-courses",
+          tree: "documented",
           pathParams: [
             {
               name: "locationId"
@@ -19051,14 +20516,11 @@ var init_define_ENDPOINT_CATALOG = __esm({
           body: null,
           returns: null,
           confidence: {
-            path: "proven",
+            path: "documented",
             query: "none-observed",
             body: "unresolved",
             returns: "unresolved"
-          },
-          sources: [
-            "capability-manifest.json (build_course)"
-          ]
+          }
         },
         {
           id: "memberships-courses--locations-categories-get",
@@ -19403,6 +20865,45 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "memberships-courses--locations-posts-get",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/posts",
+          path: "/membership/locations/{locationId}/posts",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [
+            {
+              name: "category_id",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "memberships-courses--locations-posts",
           method: "POST",
           url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/posts",
@@ -19424,6 +20925,80 @@ var init_define_ENDPOINT_CATALOG = __esm({
           pathParams: [
             {
               name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--locations-posts-get-get",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/posts/{postId}",
+          path: "/membership/locations/{locationId}/posts/{postId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "build_course"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "postId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--locations-posts-put",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/posts/{postId}",
+          path: "/membership/locations/{locationId}/posts/{postId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "build_course"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "postId"
             }
           ],
           query: [],
@@ -19616,6 +21191,108 @@ var init_define_ENDPOINT_CATALOG = __esm({
           confidence: {
             path: "documented",
             query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--products-customizations-put-put",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/products/customizations/{id}",
+          path: "/membership/locations/{locationId}/products/customizations/{id}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--settings-builder-settings",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/settings/builder-settings",
+          path: "/membership/locations/{locationId}/settings/builder-settings",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "memberships-courses--settings-builder-settings-put",
+          method: "PUT",
+          url: "https://backend.leadconnectorhq.com/membership/locations/{locationId}/settings/builder-settings/{builderSettingsId}",
+          path: "/membership/locations/{locationId}/settings/builder-settings/{builderSettingsId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "memberships-courses",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "builderSettingsId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
             body: "unresolved",
             returns: "unresolved"
           }
@@ -19824,6 +21501,9 @@ var init_define_ENDPOINT_CATALOG = __esm({
         },
         {
           id: "location-membership--fetch-lessons",
+          aka: [
+            "/membership/smart-list/category/{id}/lessons"
+          ],
           method: "GET",
           url: "https://backend.leadconnectorhq.com/membership/smart-list/category/{category_id}/lessons",
           path: "/membership/smart-list/category/{category_id}/lessons",
@@ -21897,41 +23577,6 @@ var init_define_ENDPOINT_CATALOG = __esm({
             },
             {
               name: "type",
-              type: "string",
-              required: false,
-              source: "documented"
-            }
-          ],
-          body: null,
-          returns: null,
-          confidence: {
-            path: "documented",
-            query: "documented",
-            body: "unresolved",
-            returns: "unresolved"
-          }
-        },
-        {
-          id: "memberships-courses--integrations-stripe",
-          method: "GET",
-          url: "https://backend.leadconnectorhq.com/payments/integrations/stripe/",
-          path: "/payments/integrations/stripe/",
-          origin: "https://backend.leadconnectorhq.com",
-          rail: "workflow",
-          kind: "read",
-          reach: "reached",
-          coveredBy: [],
-          rawCallable: true,
-          transport: "json",
-          responseMode: "json",
-          extraHeaders: [],
-          operation: null,
-          service: "memberships-courses",
-          tree: "documented",
-          pathParams: [],
-          query: [
-            {
-              name: "location_id",
               type: "string",
               required: false,
               source: "documented"
@@ -28657,6 +30302,38 @@ var init_define_ENDPOINT_CATALOG = __esm({
           }
         },
         {
+          id: "calendars--widget-booking",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/widget/booking/{calendarId}",
+          path: "/widget/booking/{calendarId}",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "calendars",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "calendarId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "forms--widget-form",
           aka: [
             "/widget/form/{id}"
@@ -31964,6 +33641,38 @@ Flagged to the operator as a security observation about the vendor, not a capabi
             query: "none-observed",
             body: "none-observed",
             returns: "none-observed"
+          }
+        },
+        {
+          id: "marketplace-apps--facebook-linked-pages",
+          method: "GET",
+          url: "https://backend.leadconnectorhq.com/workflow/{locationId}/facebook/linked-pages",
+          path: "/workflow/{locationId}/facebook/linked-pages",
+          origin: "https://backend.leadconnectorhq.com",
+          rail: "workflow",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "marketplace-apps",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -37938,7 +39647,7 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           responseMode: "json",
           extraHeaders: [],
           operation: "fetchBrandBoardById",
-          service: "workflows",
+          service: "brand-kit",
           tree: "workflow-builder",
           pathParams: [
             {
@@ -38039,7 +39748,7 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           responseMode: "json",
           extraHeaders: [],
           operation: "fetchBrandVoiceById",
-          service: "workflows",
+          service: "brand-kit",
           tree: "workflow-builder",
           pathParams: [
             {
@@ -47595,7 +49304,14 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           service: "ai-agents",
           tree: "documented",
           pathParams: [],
-          query: [],
+          query: [
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
           body: null,
           returns: null,
           confidence: {
@@ -48432,6 +50148,258 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "blogs--blogs",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/blogs/{kind}",
+          path: "/blogs/{kind}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "kind"
+            }
+          ],
+          query: [
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "limit",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "offset",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/blogs/{kind}/{id}",
+          path: "/blogs/{kind}/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "kind"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-put",
+          method: "PUT",
+          url: "https://services.leadconnectorhq.com/blogs/{kind}/{id}",
+          path: "/blogs/{kind}/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "kind"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-update-canonical",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/{kind}/update-canonical",
+          path: "/blogs/{kind}/update-canonical",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "kind"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-authors",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/authors",
+          path: "/blogs/authors",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-categories-post",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/categories",
+          path: "/blogs/categories",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "upsert_blog_taxonomy"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-categories-get",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/blogs/categories/{id}",
+          path: "/blogs/categories/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "funnels--comments-admin",
           method: "GET",
           url: "https://services.leadconnectorhq.com/blogs/comments/admin",
@@ -48572,6 +50540,294 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "blogs--blogs-posts",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/posts",
+          path: "/blogs/posts",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "create_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "blogs-v3__create-blog-post",
+            "blogs__create-blog-post"
+          ],
+          railDecision: {
+            product: "blogs",
+            job: "create",
+            decision: "undecided"
+          }
+        },
+        {
+          id: "blogs--blogs-posts-get",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/blogs/posts/{id}",
+          path: "/blogs/posts/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "archive_blog_post",
+            "delete_blog_post",
+            "duplicate_blog_post",
+            "get_blog_post",
+            "publish_blog_post",
+            "update_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--blogs-posts-put",
+          method: "PUT",
+          url: "https://services.leadconnectorhq.com/blogs/posts/{id}",
+          path: "/blogs/posts/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "publish_blog_post",
+            "update_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "blogs-v3__update-blog-post",
+            "blogs__update-blog-post"
+          ],
+          railDecision: {
+            product: "blogs",
+            job: "edit",
+            decision: "undecided"
+          }
+        },
+        {
+          id: "blogs--blogs-posts-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/blogs/posts/{locationId}/{id}",
+          path: "/blogs/posts/{locationId}/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "delete_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--posts-all",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/blogs/posts/all",
+          path: "/blogs/posts/all",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "create_blog_post",
+            "delete_blog_post",
+            "duplicate_blog_post",
+            "list_blog_posts"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "blogId",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "limit",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "offset",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "blogs-v3__get-blog-post",
+            "blogs__get-blog-post"
+          ]
+        },
+        {
+          id: "blogs--posts-archive",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/posts/archive",
+          path: "/blogs/posts/archive",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "archive_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--posts-duplicate",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/posts/duplicate",
+          path: "/blogs/posts/duplicate",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "duplicate_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "funnels--posts-metrics",
           method: "GET",
           url: "https://services.leadconnectorhq.com/blogs/posts/metrics",
@@ -48583,13 +50839,15 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           provenFor: [
             "agency-admin-bearer"
           ],
-          coveredBy: [],
+          coveredBy: [
+            "list_blogs"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "blogs",
           tree: "documented",
           pathParams: [],
           query: [
@@ -48610,10 +50868,119 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "blogs--restore-blog-post",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/posts/restore/blog-post",
+          path: "/blogs/posts/restore/blog-post",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--posts-version-restore",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/blogs/posts/version-restore",
+          path: "/blogs/posts/version-restore",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "blogs--posts-versions",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/blogs/posts/versions",
+          path: "/blogs/posts/versions",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "get_blog_post"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "blogs",
+          tree: "documented",
+          pathParams: [],
+          query: [
+            {
+              name: "postId",
+              type: "string",
+              required: false,
+              source: "documented"
+            },
+            {
+              name: "locationId",
+              type: "string",
+              required: false,
+              source: "documented"
+            }
+          ],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "documented",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "funnels--blogs-site-delete",
+          aka: [
+            "/blogs/site/{id}/{id2}"
+          ],
           method: "DELETE",
-          url: "https://services.leadconnectorhq.com/blogs/site/{id}/{id2}",
-          path: "/blogs/site/{id}/{id2}",
+          url: "https://services.leadconnectorhq.com/blogs/site/{locationId}/{siteId}",
+          path: "/blogs/site/{locationId}/{siteId}",
           origin: "https://services.leadconnectorhq.com",
           rail: "ai",
           kind: "destructive",
@@ -48628,10 +50995,10 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           tree: "documented",
           pathParams: [
             {
-              name: "id"
+              name: "locationId"
             },
             {
-              name: "id2"
+              name: "siteId"
             }
           ],
           query: [],
@@ -49504,7 +51871,12 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           publicEquivalent: [
             "brand-boards-v3__createBrandBoard",
             "brand-boards__createBrandBoard"
-          ]
+          ],
+          railDecision: {
+            product: "brand-kit",
+            job: "create",
+            decision: "undecided"
+          }
         },
         {
           id: "brand-kit--brand-boards-get",
@@ -49544,7 +51916,12 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           publicEquivalent: [
             "brand-boards-v3__getBrandBoardsByLocation",
             "brand-boards__getBrandBoardsByLocation"
-          ]
+          ],
+          railDecision: {
+            product: "brand-kit",
+            job: "read",
+            decision: "undecided"
+          }
         },
         {
           id: "brand-kit--brand-boards-delete",
@@ -49583,7 +51960,12 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           publicEquivalent: [
             "brand-boards-v3__deleteBrandBoard",
             "brand-boards__deleteBrandBoard"
-          ]
+          ],
+          railDecision: {
+            product: "brand-kit",
+            job: "delete",
+            decision: "undecided"
+          }
         },
         {
           id: "brand-kit--brand-boards-get-get",
@@ -49622,7 +52004,12 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           publicEquivalent: [
             "brand-boards-v3__getBrandBoardById",
             "brand-boards__getBrandBoardById"
-          ]
+          ],
+          railDecision: {
+            product: "brand-kit",
+            job: "read",
+            decision: "undecided"
+          }
         },
         {
           id: "brand-kit--brand-boards-post",
@@ -49752,6 +52139,36 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "brand-kit--brand-boards-custom-colors",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/brand-boards/custom-colors/",
+          path: "/brand-boards/custom-colors/",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "create_custom_color"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "brand-kit",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "brand-kit--get-brand-boards-custom-colors",
           method: "GET",
           url: "https://services.leadconnectorhq.com/brand-boards/custom-colors/{locationId}",
@@ -49764,7 +52181,13 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           provenFor: [
             "agency-admin-bearer"
           ],
-          coveredBy: [],
+          coveredBy: [
+            "create_custom_color",
+            "delete_custom_color",
+            "import_custom_colors",
+            "list_custom_colors",
+            "update_custom_color"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -49785,6 +52208,80 @@ Flagged to the operator as a security observation about the vendor, not a capabi
             query: "documented",
             body: "unresolved",
             returns: "documented"
+          }
+        },
+        {
+          id: "brand-kit--brand-boards-custom-colors-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/brand-boards/custom-colors/{locationId}/{id}",
+          path: "/brand-boards/custom-colors/{locationId}/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "delete_custom_color"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "brand-kit",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "brand-kit--brand-boards-custom-colors-put",
+          method: "PUT",
+          url: "https://services.leadconnectorhq.com/brand-boards/custom-colors/{locationId}/{id}",
+          path: "/brand-boards/custom-colors/{locationId}/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "update_custom_color"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "brand-kit",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -49823,6 +52320,36 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "brand-kit--custom-colors-import",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/brand-boards/custom-colors/import",
+          path: "/brand-boards/custom-colors/import",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "import_custom_colors"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "brand-kit",
+          tree: "documented",
+          pathParams: [],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
           id: "brand-kit--get-brand-boards-custom-fonts",
           method: "GET",
           url: "https://services.leadconnectorhq.com/brand-boards/custom-fonts/{locationId}",
@@ -49835,7 +52362,11 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           provenFor: [
             "agency-admin-bearer"
           ],
-          coveredBy: [],
+          coveredBy: [
+            "delete_custom_font",
+            "list_custom_fonts",
+            "set_custom_font_fallback"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -49856,6 +52387,75 @@ Flagged to the operator as a security observation about the vendor, not a capabi
             query: "documented",
             body: "unresolved",
             returns: "documented"
+          }
+        },
+        {
+          id: "brand-kit--brand-boards-custom-fonts",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/brand-boards/custom-fonts/{locationId}",
+          path: "/brand-boards/custom-fonts/{locationId}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "brand-kit",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          }
+        },
+        {
+          id: "brand-kit--brand-boards-custom-fonts-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/brand-boards/custom-fonts/{locationId}/{id}",
+          path: "/brand-boards/custom-fonts/{locationId}/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "delete_custom_font"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "brand-kit",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -50949,15 +53549,14 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
-          id: "calendars--post-calendars-schedules",
+          id: "calendars--calendars-schedules-post-post",
           method: "POST",
           url: "https://services.leadconnectorhq.com/calendars/schedules",
           path: "/calendars/schedules",
           origin: "https://services.leadconnectorhq.com",
-          rail: "workflow",
+          rail: "ai",
           kind: "write",
-          proof: "executed",
-          reach: "proven",
+          reach: "source-only",
           coveredBy: [],
           rawCallable: true,
           transport: "json",
@@ -50968,17 +53567,13 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           tree: "documented",
           pathParams: [],
           query: [],
-          body: {
-            typeName: "{ name: string; userId: string; calendarIds: string[]; timezone: string; isDefault: boolean; locationId: string; rules: Array<object>; }",
-            properties: null,
-            confidence: "proven-live"
-          },
+          body: null,
           returns: null,
           confidence: {
             path: "documented",
             query: "none-observed",
-            body: "proven-live",
-            returns: "none-observed"
+            body: "unresolved",
+            returns: "unresolved"
           },
           publicEquivalent: [
             "calendars-v3__createSchedule",
@@ -51673,7 +54268,7 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           url: "https://services.leadconnectorhq.com/calendars/statuses/rename/{statusId}",
           path: "/calendars/statuses/rename/{statusId}",
           origin: "https://services.leadconnectorhq.com",
-          rail: "workflow",
+          rail: "ai",
           kind: "write",
           reach: "source-only",
           coveredBy: [],
@@ -51683,35 +54278,20 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           extraHeaders: [],
           operation: null,
           service: "calendars",
-          tree: "workflow-builder",
+          tree: "documented",
           pathParams: [
             {
               name: "statusId"
             }
           ],
           query: [],
-          body: {
-            typeName: "{ locationId: string; status: string; }",
-            properties: [
-              {
-                name: "locationId",
-                type: "string",
-                optional: false
-              },
-              {
-                name: "status",
-                type: "string",
-                optional: false
-              }
-            ],
-            confidence: "resolved"
-          },
+          body: null,
           returns: null,
           confidence: {
-            path: "resolved",
+            path: "documented",
             query: "none-observed",
-            body: "resolved",
-            returns: "none-observed"
+            body: "unresolved",
+            returns: "unresolved"
           }
         },
         {
@@ -55606,14 +58186,15 @@ Flagged to the operator as a security observation about the vendor, not a capabi
             "agency-admin-bearer"
           ],
           coveredBy: [
-            "create_funnel"
+            "create_funnel",
+            "list_blogs"
           ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
           extraHeaders: [],
           operation: null,
-          service: "funnels",
+          service: "blogs",
           tree: "documented",
           pathParams: [],
           query: [
@@ -58425,7 +61006,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "read",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "get_location"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -58500,7 +61083,8 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           kind: "write",
           reach: "source-only",
           coveredBy: [
-            "set_location_calendar_language"
+            "set_location_calendar_language",
+            "update_location"
           ],
           rawCallable: true,
           transport: "json",
@@ -58529,6 +61113,142 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           ]
         },
         {
+          id: "platform--locations-custom-fields-post-post",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/customFields",
+          path: "/locations/{locationId}/customFields",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "create_custom_field_folder",
+            "manage_custom_field"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__create-custom-field",
+            "locations__create-custom-field"
+          ],
+          railDecision: {
+            product: "custom-fields",
+            job: "create",
+            decision: "undecided"
+          }
+        },
+        {
+          id: "platform--locations-custom-fields-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/customFields/{id}",
+          path: "/locations/{locationId}/customFields/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "manage_custom_field"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__delete-custom-field",
+            "locations__delete-custom-field"
+          ]
+        },
+        {
+          id: "platform--locations-custom-fields-get-get-get",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/customFields/{id}",
+          path: "/locations/{locationId}/customFields/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          summary: "One custom field by id: {customField:{id, model, name, fieldKey, dataType, documentType, parentId (folder), description, standard, scopes, \u2026}}. Proven 2026-08-31.",
+          note: "The read-back for filing (parentId) and for description \u2014 both stored and returned. dataType is IMMUTABLE after creation: a PUT changing it answers success and the read-back keeps the old type; retype = delete, then create (the old KEY blocks the name until deleted).",
+          reach: "proven",
+          coveredBy: [
+            "edit_workflow"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__get-custom-field",
+            "locations__get-custom-field"
+          ],
+          railDecision: {
+            product: "custom-fields",
+            job: "read",
+            decision: "undecided",
+            decidedOn: [
+              "GET /locations/{locationId}/customFields"
+            ]
+          }
+        },
+        {
           id: "pipelines-opportunities--locations-custom-fields",
           method: "PUT",
           url: "https://services.leadconnectorhq.com/locations/{locationId}/customFields/{id}",
@@ -58537,7 +61257,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "manage_custom_field"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -58573,6 +61295,138 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           }
         },
         {
+          id: "platform--locations-custom-values-post",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/customValues",
+          path: "/locations/{locationId}/customValues",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          summary: 'Create a custom VALUE \u2014 or, with {name, documentType:"folder"}, a custom-value FOLDER (the response echoes documentType:"folder"). Proven 2026-08-30.',
+          note: `Executed on the designated sandbox 2026-09-10, write-parity sweep, with a read-back on a separate request. Body {name, value}. Proven by differential: the location's custom values went 15 -> 16 and the new one was found by name. Response returns the minted fieldKey, e.g. "{{ custom_values.zzparity123100 }}" \u2014 the key is DERIVED from the name (lowercased, non-alphanumerics stripped), not supplied.`,
+          reach: "proven",
+          coveredBy: [
+            "manage_custom_value"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__create-custom-value",
+            "locations__create-custom-value"
+          ],
+          railDecision: {
+            product: "custom-values",
+            job: "create",
+            decision: "undecided"
+          }
+        },
+        {
+          id: "platform--locations-custom-values-delete-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/customValues/{id}",
+          path: "/locations/{locationId}/customValues/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "manage_custom_value"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__delete-custom-value",
+            "locations__delete-custom-value"
+          ]
+        },
+        {
+          id: "platform--locations-custom-values-put-put",
+          method: "PUT",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/customValues/{id}",
+          path: "/locations/{locationId}/customValues/{id}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "manage_custom_value"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "id"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__update-custom-value",
+            "locations__update-custom-value"
+          ],
+          railDecision: {
+            product: "custom-values",
+            job: "edit",
+            decision: "undecided"
+          }
+        },
+        {
           id: "services--search",
           method: "GET",
           url: "https://services.leadconnectorhq.com/locations/{locationId}/customValues/search",
@@ -58586,7 +61440,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           provenFor: [
             "agency-admin-bearer"
           ],
-          coveredBy: [],
+          coveredBy: [
+            "manage_custom_value"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -58612,6 +61468,220 @@ Flagged to the operator as a security observation about the vendor, not a capabi
             body: "none-observed",
             returns: "erased"
           }
+        },
+        {
+          id: "platform--locations-tags",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/tags",
+          path: "/locations/{locationId}/tags",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [
+            "build_workflow",
+            "edit_workflow",
+            "manage_tag",
+            "validate_workflow"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "workflows",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__get-location-tags",
+            "locations__get-location-tags"
+          ],
+          railDecision: {
+            product: "tags",
+            job: "read",
+            decision: "both"
+          }
+        },
+        {
+          id: "platform--locations-tags-post",
+          method: "POST",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/tags",
+          path: "/locations/{locationId}/tags",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          summary: "Create a tag on the location; returns the minted tag.",
+          note: "PROVEN LIVE 2026-09-23 (and seen live by a peer 2026-09-15): body {name} -> 201 {tag:{id, name, locationId, categoryId, description, color}}; reads back on GET /locations/{loc}/tags. The builder's /workflow/{loc}/tags/create does the same with {tag} and answers a bare 'OK'. No tool wraps either: an add-tag step creates a missing tag by itself (operator decision on tags/create, 2026-09-23).",
+          reach: "proven",
+          coveredBy: [
+            "build_workflow",
+            "edit_workflow",
+            "manage_tag"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__create-tag",
+            "locations__create-tag"
+          ],
+          railDecision: {
+            product: "tags",
+            job: "create",
+            decision: "undecided"
+          }
+        },
+        {
+          id: "platform--locations-tags-delete",
+          method: "DELETE",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/tags/{tagId}",
+          path: "/locations/{locationId}/tags/{tagId}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "destructive",
+          reach: "source-only",
+          coveredBy: [
+            "manage_tag"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "tagId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__delete-tag",
+            "locations__delete-tag"
+          ]
+        },
+        {
+          id: "platform--locations-tags-get",
+          method: "GET",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/tags/{tagId}",
+          path: "/locations/{locationId}/tags/{tagId}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "read",
+          reach: "source-only",
+          coveredBy: [],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "tagId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__get-tag-by-id",
+            "locations__get-tag-by-id"
+          ]
+        },
+        {
+          id: "platform--locations-tags-put",
+          method: "PUT",
+          url: "https://services.leadconnectorhq.com/locations/{locationId}/tags/{tagId}",
+          path: "/locations/{locationId}/tags/{tagId}",
+          origin: "https://services.leadconnectorhq.com",
+          rail: "ai",
+          kind: "write",
+          reach: "source-only",
+          coveredBy: [
+            "manage_tag"
+          ],
+          rawCallable: true,
+          transport: "json",
+          responseMode: "json",
+          extraHeaders: [],
+          operation: null,
+          service: "platform",
+          tree: "documented",
+          pathParams: [
+            {
+              name: "locationId"
+            },
+            {
+              name: "tagId"
+            }
+          ],
+          query: [],
+          body: null,
+          returns: null,
+          confidence: {
+            path: "documented",
+            query: "none-observed",
+            body: "unresolved",
+            returns: "unresolved"
+          },
+          publicEquivalent: [
+            "locations-v3__update-tag",
+            "locations__update-tag"
+          ]
         },
         {
           id: "ai-agents--tags-search-get",
@@ -58676,7 +61746,9 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           rail: "ai",
           kind: "write",
           reach: "source-only",
-          coveredBy: [],
+          coveredBy: [
+            "list_tasks"
+          ],
           rawCallable: true,
           transport: "json",
           responseMode: "json",
@@ -66639,38 +69711,6 @@ Flagged to the operator as a security observation about the vendor, not a capabi
           service: "pipelines-opportunities",
           tree: "documented",
           pathParams: [],
-          query: [],
-          body: null,
-          returns: null,
-          confidence: {
-            path: "documented",
-            query: "none-observed",
-            body: "unresolved",
-            returns: "unresolved"
-          }
-        },
-        {
-          id: "pipelines-opportunities--opportunities-user-preferences",
-          method: "POST",
-          url: "https://services.leadconnectorhq.com/opportunities/user-preferences/{userId}",
-          path: "/opportunities/user-preferences/{userId}",
-          origin: "https://services.leadconnectorhq.com",
-          rail: "ai",
-          kind: "write",
-          reach: "source-only",
-          coveredBy: [],
-          rawCallable: true,
-          transport: "json",
-          responseMode: "json",
-          extraHeaders: [],
-          operation: null,
-          service: "pipelines-opportunities",
-          tree: "documented",
-          pathParams: [
-            {
-              name: "userId"
-            }
-          ],
           query: [],
           body: null,
           returns: null,
@@ -80254,6 +83294,630 @@ var init_define_TOOL_CATALOG = __esm({
         rows: [
           "funnels--stats-count-get",
           "funnels--graph-data-get"
+        ]
+      },
+      list_custom_colors: {
+        description: "List the sub-account's global custom colors \u2014 proof: live-runtime (2026-11-30); risk: read",
+        risk: "read",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "brand-kit--get-brand-boards-custom-colors"
+        ],
+        proofFloorRows: [
+          "brand-kit--get-brand-boards-custom-colors"
+        ],
+        riskRows: [
+          "brand-kit--get-brand-boards-custom-colors"
+        ],
+        rows: [
+          "brand-kit--get-brand-boards-custom-colors"
+        ]
+      },
+      create_custom_color: {
+        description: "Create one global custom color, then read it back \u2014 proof: live-runtime (2026-11-30); risk: write",
+        risk: "write",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--create_custom_color--brand-boards-custom-colors"
+        ],
+        proofFloorRows: [
+          "typed--create_custom_color--brand-boards-custom-colors"
+        ],
+        riskRows: [
+          "typed--create_custom_color--brand-boards-custom-colors"
+        ],
+        rows: [
+          "typed--create_custom_color--brand-boards-custom-colors"
+        ]
+      },
+      update_custom_color: {
+        description: "Update one global custom color by id and name, then read it back \u2014 proof: live-runtime (2026-11-30); risk: write",
+        risk: "write",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--update_custom_color--brand-boards-custom-colors"
+        ],
+        proofFloorRows: [
+          "typed--update_custom_color--brand-boards-custom-colors"
+        ],
+        riskRows: [
+          "typed--update_custom_color--brand-boards-custom-colors"
+        ],
+        rows: [
+          "typed--update_custom_color--brand-boards-custom-colors"
+        ]
+      },
+      delete_custom_color: {
+        description: "Delete one global custom color by id and name, then prove it gone \u2014 proof: live-runtime (2026-11-30); risk: destructive",
+        risk: "destructive",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--delete_custom_color--brand-boards-custom-colors"
+        ],
+        proofFloorRows: [
+          "typed--delete_custom_color--brand-boards-custom-colors"
+        ],
+        riskRows: [
+          "typed--delete_custom_color--brand-boards-custom-colors"
+        ],
+        rows: [
+          "typed--delete_custom_color--brand-boards-custom-colors"
+        ]
+      },
+      import_custom_colors: {
+        description: "Import global custom colors as new rows, found by id diff \u2014 proof: live-runtime (2026-11-30); risk: write",
+        risk: "write",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--import_custom_colors--custom-colors-import"
+        ],
+        proofFloorRows: [
+          "typed--import_custom_colors--custom-colors-import"
+        ],
+        riskRows: [
+          "typed--import_custom_colors--custom-colors-import"
+        ],
+        rows: [
+          "typed--import_custom_colors--custom-colors-import"
+        ]
+      },
+      list_custom_fonts: {
+        description: "List the sub-account's uploaded custom fonts \u2014 proof: live-runtime (2026-11-30); risk: read",
+        risk: "read",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "brand-kit--get-brand-boards-custom-fonts"
+        ],
+        proofFloorRows: [
+          "brand-kit--get-brand-boards-custom-fonts"
+        ],
+        riskRows: [
+          "brand-kit--get-brand-boards-custom-fonts"
+        ],
+        rows: [
+          "brand-kit--get-brand-boards-custom-fonts"
+        ]
+      },
+      set_custom_font_fallback: {
+        description: "Set one custom font's fallback, then read it back \u2014 proof: live-runtime (2026-11-30); risk: write",
+        risk: "write",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+        ],
+        proofFloorRows: [
+          "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+        ],
+        riskRows: [
+          "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+        ],
+        rows: [
+          "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+        ]
+      },
+      delete_custom_font: {
+        description: "Delete one custom font by id and label, then prove it gone \u2014 proof: live-runtime (2026-11-30); risk: destructive",
+        risk: "destructive",
+        proof: "live-runtime (2026-11-30)",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--delete_custom_font--brand-boards-custom-fonts"
+        ],
+        proofFloorRows: [
+          "typed--delete_custom_font--brand-boards-custom-fonts"
+        ],
+        riskRows: [
+          "typed--delete_custom_font--brand-boards-custom-fonts"
+        ],
+        rows: [
+          "typed--delete_custom_font--brand-boards-custom-fonts"
+        ]
+      },
+      list_blogs: {
+        description: "List the blog sites with the post totals \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "funnels--blog-list",
+          "funnels--posts-metrics"
+        ],
+        proofFloorRows: [
+          "funnels--blog-list",
+          "funnels--posts-metrics"
+        ],
+        riskRows: [
+          "funnels--blog-list",
+          "funnels--posts-metrics"
+        ],
+        rows: [
+          "funnels--blog-list",
+          "funnels--posts-metrics"
+        ]
+      },
+      list_blog_posts: {
+        description: "List every post of one blog site, paged to the count \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--list_blog_posts--posts-all"
+        ],
+        proofFloorRows: [
+          "typed--list_blog_posts--posts-all"
+        ],
+        riskRows: [
+          "typed--list_blog_posts--posts-all"
+        ],
+        rows: [
+          "typed--list_blog_posts--posts-all"
+        ]
+      },
+      get_blog_post: {
+        description: "Read one blog post, optionally with its versions \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--get_blog_post--blogs-posts",
+          "typed--get_blog_post--posts-versions"
+        ],
+        proofFloorRows: [
+          "typed--get_blog_post--blogs-posts",
+          "typed--get_blog_post--posts-versions"
+        ],
+        riskRows: [
+          "typed--get_blog_post--blogs-posts",
+          "typed--get_blog_post--posts-versions"
+        ],
+        rows: [
+          "typed--get_blog_post--blogs-posts",
+          "typed--get_blog_post--posts-versions"
+        ]
+      },
+      list_blog_taxonomy: {
+        description: "List the blog categories or authors, paged to the count \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--list_blog_taxonomy--blogs-categories",
+          "typed--list_blog_taxonomy--blogs-authors"
+        ],
+        proofFloorRows: [
+          "typed--list_blog_taxonomy--blogs-categories",
+          "typed--list_blog_taxonomy--blogs-authors"
+        ],
+        riskRows: [
+          "typed--list_blog_taxonomy--blogs-categories",
+          "typed--list_blog_taxonomy--blogs-authors"
+        ],
+        rows: [
+          "typed--list_blog_taxonomy--blogs-categories",
+          "typed--list_blog_taxonomy--blogs-authors"
+        ]
+      },
+      upsert_blog_taxonomy: {
+        description: "Create or edit one blog category or author, then read it back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--upsert_blog_taxonomy--blogs-categories",
+          "funnels--blogs-authors",
+          "typed--upsert_blog_taxonomy--blogs-categories-2",
+          "typed--upsert_blog_taxonomy--blogs-authors",
+          "typed--upsert_blog_taxonomy--categories-update-canonical",
+          "typed--upsert_blog_taxonomy--authors-update-canonical"
+        ],
+        proofFloorRows: [
+          "typed--upsert_blog_taxonomy--blogs-categories",
+          "funnels--blogs-authors",
+          "typed--upsert_blog_taxonomy--blogs-categories-2",
+          "typed--upsert_blog_taxonomy--blogs-authors",
+          "typed--upsert_blog_taxonomy--categories-update-canonical",
+          "typed--upsert_blog_taxonomy--authors-update-canonical"
+        ],
+        riskRows: [
+          "typed--upsert_blog_taxonomy--blogs-categories",
+          "funnels--blogs-authors",
+          "typed--upsert_blog_taxonomy--blogs-categories-2",
+          "typed--upsert_blog_taxonomy--blogs-authors",
+          "typed--upsert_blog_taxonomy--categories-update-canonical",
+          "typed--upsert_blog_taxonomy--authors-update-canonical"
+        ],
+        rows: [
+          "typed--upsert_blog_taxonomy--blogs-categories",
+          "funnels--blogs-authors",
+          "typed--upsert_blog_taxonomy--blogs-categories-2",
+          "typed--upsert_blog_taxonomy--blogs-authors",
+          "typed--upsert_blog_taxonomy--categories-update-canonical",
+          "typed--upsert_blog_taxonomy--authors-update-canonical"
+        ]
+      },
+      delete_blog_taxonomy: {
+        description: "Delete one blog category or author, then read it gone \u2014 proof: external-receipt-required; risk: destructive",
+        risk: "destructive",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--delete_blog_taxonomy--blogs-categories",
+          "typed--delete_blog_taxonomy--blogs-authors"
+        ],
+        proofFloorRows: [
+          "typed--delete_blog_taxonomy--blogs-categories",
+          "typed--delete_blog_taxonomy--blogs-authors"
+        ],
+        riskRows: [
+          "typed--delete_blog_taxonomy--blogs-categories",
+          "typed--delete_blog_taxonomy--blogs-authors"
+        ],
+        rows: [
+          "typed--delete_blog_taxonomy--blogs-categories",
+          "typed--delete_blog_taxonomy--blogs-authors"
+        ]
+      },
+      delete_blog_post: {
+        description: "Delete one blog post, then read it gone \u2014 proof: external-receipt-required; risk: destructive",
+        risk: "destructive",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--delete_blog_post--blogs-posts"
+        ],
+        proofFloorRows: [
+          "typed--delete_blog_post--blogs-posts"
+        ],
+        riskRows: [
+          "typed--delete_blog_post--blogs-posts"
+        ],
+        rows: [
+          "typed--delete_blog_post--blogs-posts"
+        ]
+      },
+      create_blog_post: {
+        description: "Create one DRAFT blog post, then read it back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "funnels--blogs-posts",
+          "typed--list_blog_posts--posts-all"
+        ],
+        proofFloorRows: [
+          "funnels--blogs-posts",
+          "typed--list_blog_posts--posts-all"
+        ],
+        riskRows: [
+          "funnels--blogs-posts",
+          "typed--list_blog_posts--posts-all"
+        ],
+        rows: [
+          "funnels--blogs-posts",
+          "typed--list_blog_posts--posts-all"
+        ]
+      },
+      update_blog_post: {
+        description: "Edit a blog post's title, body or slug, then read it back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        proofFloorRows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        riskRows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        rows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ]
+      },
+      publish_blog_post: {
+        description: "Publish, schedule or unpublish one blog post, then read it back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        proofFloorRows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        riskRows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        rows: [
+          "funnels--blogs-posts-put",
+          "typed--get_blog_post--blogs-posts"
+        ]
+      },
+      duplicate_blog_post: {
+        description: "Duplicate one blog post, then return the new copy \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--duplicate_blog_post--posts-duplicate",
+          "typed--list_blog_posts--posts-all"
+        ],
+        proofFloorRows: [
+          "typed--duplicate_blog_post--posts-duplicate",
+          "typed--list_blog_posts--posts-all"
+        ],
+        riskRows: [
+          "typed--duplicate_blog_post--posts-duplicate",
+          "typed--list_blog_posts--posts-all"
+        ],
+        rows: [
+          "typed--duplicate_blog_post--posts-duplicate",
+          "typed--list_blog_posts--posts-all"
+        ]
+      },
+      archive_blog_post: {
+        description: "Archive one blog post, then read it back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "typed--archive_blog_post--posts-archive",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        proofFloorRows: [
+          "typed--archive_blog_post--posts-archive",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        riskRows: [
+          "typed--archive_blog_post--posts-archive",
+          "typed--get_blog_post--blogs-posts"
+        ],
+        rows: [
+          "typed--archive_blog_post--posts-archive",
+          "typed--get_blog_post--blogs-posts"
+        ]
+      },
+      list_tasks: {
+        description: "Search the sub-account's tasks (POST tasks/search), read only \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "platform--tasks-search",
+          "services--search--post-tasks-search"
+        ],
+        proofFloorRows: [
+          "platform--tasks-search",
+          "services--search--post-tasks-search"
+        ],
+        riskRows: [
+          "platform--tasks-search",
+          "services--search--post-tasks-search"
+        ],
+        rows: [
+          "platform--tasks-search",
+          "services--search--post-tasks-search"
+        ]
+      },
+      get_location: {
+        description: "Read the location record, optionally its timezones and Labs flags \u2014 proof: external-receipt-required; risk: read",
+        risk: "read",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "locations-service--get-by-id",
+          "typed--get_location--locations-timezones",
+          "services--get-labs-feature-flags",
+          "pipelines-opportunities--feature-flags-location"
+        ],
+        proofFloorRows: [
+          "locations-service--get-by-id",
+          "typed--get_location--locations-timezones",
+          "services--get-labs-feature-flags",
+          "pipelines-opportunities--feature-flags-location"
+        ],
+        riskRows: [
+          "locations-service--get-by-id",
+          "typed--get_location--locations-timezones",
+          "services--get-labs-feature-flags",
+          "pipelines-opportunities--feature-flags-location"
+        ],
+        rows: [
+          "locations-service--get-by-id",
+          "typed--get_location--locations-timezones",
+          "services--get-labs-feature-flags",
+          "pipelines-opportunities--feature-flags-location"
+        ]
+      },
+      update_location: {
+        description: "Set the location facebookUrl only, read back with a diff guard \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "locations-service--get-by-id",
+          "workflows--locations",
+          "pipelines-opportunities--locations-put"
+        ],
+        proofFloorRows: [
+          "locations-service--get-by-id",
+          "workflows--locations",
+          "pipelines-opportunities--locations-put"
+        ],
+        riskRows: [
+          "locations-service--get-by-id",
+          "workflows--locations",
+          "pipelines-opportunities--locations-put"
+        ],
+        rows: [
+          "locations-service--get-by-id",
+          "workflows--locations",
+          "pipelines-opportunities--locations-put"
+        ]
+      },
+      manage_custom_field: {
+        description: "Create, rename or delete one custom field, read back on the list \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "opportunity-custom-field-service--get-custom-fields",
+          "platform--locations-custom-fields-post",
+          "platform--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-put",
+          "pipelines-opportunities--locations-custom-fields",
+          "platform--locations-custom-fields-delete"
+        ],
+        proofFloorRows: [
+          "opportunity-custom-field-service--get-custom-fields",
+          "platform--locations-custom-fields-post",
+          "platform--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-put",
+          "pipelines-opportunities--locations-custom-fields",
+          "platform--locations-custom-fields-delete"
+        ],
+        riskRows: [
+          "opportunity-custom-field-service--get-custom-fields",
+          "platform--locations-custom-fields-post",
+          "platform--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-put",
+          "pipelines-opportunities--locations-custom-fields",
+          "platform--locations-custom-fields-delete"
+        ],
+        rows: [
+          "opportunity-custom-field-service--get-custom-fields",
+          "platform--locations-custom-fields-post",
+          "platform--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-post-post",
+          "forms--locations-custom-fields-put",
+          "pipelines-opportunities--locations-custom-fields",
+          "platform--locations-custom-fields-delete"
+        ]
+      },
+      manage_custom_value: {
+        description: "Create, update or delete one custom value or value folder, read back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "backend--custom-values",
+          "platform--locations-custom-values",
+          "platform--locations-custom-values-post",
+          "platform--locations-custom-values-put",
+          "platform--locations-custom-values-put-put",
+          "platform--locations-custom-values-delete",
+          "platform--locations-custom-values-delete-delete",
+          "platform--custom-values-search",
+          "services--search"
+        ],
+        proofFloorRows: [
+          "backend--custom-values",
+          "platform--locations-custom-values",
+          "platform--locations-custom-values-post",
+          "platform--locations-custom-values-put",
+          "platform--locations-custom-values-put-put",
+          "platform--locations-custom-values-delete",
+          "platform--locations-custom-values-delete-delete",
+          "platform--custom-values-search",
+          "services--search"
+        ],
+        riskRows: [
+          "backend--custom-values",
+          "platform--locations-custom-values",
+          "platform--locations-custom-values-post",
+          "platform--locations-custom-values-put",
+          "platform--locations-custom-values-put-put",
+          "platform--locations-custom-values-delete",
+          "platform--locations-custom-values-delete-delete",
+          "platform--custom-values-search",
+          "services--search"
+        ],
+        rows: [
+          "backend--custom-values",
+          "platform--locations-custom-values",
+          "platform--locations-custom-values-post",
+          "platform--locations-custom-values-put",
+          "platform--locations-custom-values-put-put",
+          "platform--locations-custom-values-delete",
+          "platform--locations-custom-values-delete-delete",
+          "platform--custom-values-search",
+          "services--search"
+        ]
+      },
+      manage_tag: {
+        description: "Create, rename or delete one tag (stored lower-case), read back \u2014 proof: external-receipt-required; risk: write",
+        risk: "write",
+        proof: "external-receipt-required",
+        proofFloor: "external-receipt-required",
+        proofRows: [
+          "platform--locations-tags",
+          "workflows--locations-tags",
+          "platform--locations-tags-post",
+          "email-service--create-tag-marketplace",
+          "platform--locations-tags-put",
+          "platform--locations-tags-delete"
+        ],
+        proofFloorRows: [
+          "platform--locations-tags",
+          "workflows--locations-tags",
+          "platform--locations-tags-post",
+          "email-service--create-tag-marketplace",
+          "platform--locations-tags-put",
+          "platform--locations-tags-delete"
+        ],
+        riskRows: [
+          "platform--locations-tags",
+          "workflows--locations-tags",
+          "platform--locations-tags-post",
+          "email-service--create-tag-marketplace",
+          "platform--locations-tags-put",
+          "platform--locations-tags-delete"
+        ],
+        rows: [
+          "platform--locations-tags",
+          "workflows--locations-tags",
+          "platform--locations-tags-post",
+          "email-service--create-tag-marketplace",
+          "platform--locations-tags-put",
+          "platform--locations-tags-delete"
         ]
       }
     };
@@ -114114,14 +117778,14 @@ function judgeRendered({ html, url: url2, headline = null }) {
       detail: 'the served page renders "Unable to find form" \u2014 lead capture is dead on this page'
     });
   }
-  const preview = [...html.matchAll(/https?:\/\/app\.gohighlevel\.com\/v2\/preview\/[A-Za-z0-9]+/g)].map((m) => m[0]);
-  if (preview.length) {
+  const preview2 = [...html.matchAll(/https?:\/\/app\.gohighlevel\.com\/v2\/preview\/[A-Za-z0-9]+/g)].map((m) => m[0]);
+  if (preview2.length) {
     findings.push({
       severity: "medium",
       check: "render",
       url: url2,
-      count: preview.length,
-      sample: [...new Set(preview)].slice(0, 3),
+      count: preview2.length,
+      sample: [...new Set(preview2)].slice(0, 3),
       detail: "the served page links to app.gohighlevel.com/v2/preview/\u2026 \u2014 template-origin links that do not resolve for a visitor"
     });
   }
@@ -139665,13 +143329,13 @@ async function readStepProducts(gw, locationId, funnelId, stepId) {
   return { res, rows: (res.json?.products ?? []).filter((r) => r.deleted !== true) };
 }
 function stepProductView(r) {
-  const idOf3 = (x) => (x && typeof x === "object" ? x._id : x) ?? null;
+  const idOf5 = (x) => (x && typeof x === "object" ? x._id : x) ?? null;
   return {
     stepProductId: r._id,
     name: r.name,
     displayText: r.displayText ?? "",
-    product: { id: idOf3(r.product), name: typeof r.product === "object" ? r.product?.name ?? null : null },
-    price: { id: idOf3(r.price), ...typeof r.price === "object" ? { name: r.price?.name, amount: r.price?.amount, currency: r.price?.currency, type: r.price?.type } : {} },
+    product: { id: idOf5(r.product), name: typeof r.product === "object" ? r.product?.name ?? null : null },
+    price: { id: idOf5(r.price), ...typeof r.price === "object" ? { name: r.price?.name, amount: r.price?.amount, currency: r.price?.currency, type: r.price?.type } : {} },
     quantity: r.quantity ?? null,
     bump: r.bumpProduct === true
   };
@@ -142370,8 +146034,8 @@ var PROBE_SOURCE = `(async () => {
 })()`;
 var NUM = ["x", "y", "w", "h"];
 var STYLE_KEYS = ["fontSize", "fontFamily", "color", "backgroundColor", "padding", "margin", "borderRadius", "display"];
-function compareRenders({ canvas, preview, live }, { tolerancePx = 2, widths = [1440, 390], notMeasurable = [] } = {}) {
-  const surfaces = { canvas, preview, live };
+function compareRenders({ canvas, preview: preview2, live }, { tolerancePx = 2, widths = [1440, 390], notMeasurable = [] } = {}) {
+  const surfaces = { canvas, preview: preview2, live };
   const skipped2 = new Set(notMeasurable);
   const diffs = [];
   const missing = [];
@@ -144231,6 +147895,992 @@ function makeR4Tools({ describe: describe4, schema: schema2, guard: guard2 }) {
   ];
 }
 
+// core/brand-kit-tools.mjs
+init_define_BUILDER_VALIDATORS();
+init_define_CONTACT_FILTER_FIELDS();
+init_define_ENDPOINT_CATALOG();
+init_define_ENDPOINT_OVERLAY();
+init_define_FUNNEL_ELEMENTS();
+init_define_TOOL_CATALOG();
+var SERVICES4 = "https://services.leadconnectorhq.com";
+var SAFE_ID3 = /^[A-Za-z0-9_-]{1,64}$/;
+var HEX = /^#[0-9A-Fa-f]{6}$/;
+var rowsOf2 = (json2, keys) => {
+  if (Array.isArray(json2)) return json2;
+  for (const k of keys) if (Array.isArray(json2?.[k])) return json2[k];
+  if (json2?.data && typeof json2.data === "object") {
+    for (const k of keys) if (Array.isArray(json2.data[k])) return json2.data[k];
+  }
+  return null;
+};
+var COLOR_KEYS = ["customColors", "colors", "data", "items"];
+var FONT_KEYS = ["customFonts", "fonts", "data", "items"];
+var colorId = (r) => r?._id ?? r?.id;
+var fontId = (r) => r?.id ?? r?._id;
+var colorRow = (r) => ({ id: colorId(r), name: r.name, key: r.key, value: r.value });
+var fontRow = (r) => ({ id: fontId(r), name: r.name, family: r.family, variant: r.variant, format: r.format, fallback: r.fallback });
+var colorKey = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+function checkIds(args, ...names) {
+  if (!SAFE_ID3.test(String(args.locationId ?? ""))) return fail(CODES.VALIDATION_FAILED, "locationId must be a plain id", "Pass the sub-account id.");
+  for (const n of names) if (!SAFE_ID3.test(String(args[n] ?? ""))) return fail(CODES.VALIDATION_FAILED, `${n} must be a plain id`, "Take it from the matching list tool.");
+  return null;
+}
+async function listColors(gw, loc) {
+  const r = await gw.call("GET", `/brand-boards/custom-colors/${loc}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const rows = rowsOf2(r.json, COLOR_KEYS);
+  if (!rows) return { error: fail(CODES.ENGINE_ABORT, "the custom color list answered with no recognisable array.", "Nothing was concluded; retry.") };
+  return { rows };
+}
+async function listFonts(gw, loc) {
+  const r = await gw.call("GET", `/brand-boards/custom-fonts/${loc}`);
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const rows = rowsOf2(r.json, FONT_KEYS);
+  if (!rows) return { error: fail(CODES.ENGINE_ABORT, "the custom font list answered with no recognisable array.", "Nothing was concluded; retry.") };
+  return { rows };
+}
+function proveTarget(rows, id, expectedName, idOf5) {
+  const byId = rows.filter((r) => idOf5(r) === id);
+  if (byId.length !== 1) return `${byId.length} rows carry that id`;
+  if (expectedName !== void 0 && byId[0].name !== expectedName) return "the stored name does not match expectedName";
+  return null;
+}
+function makeBrandKitTools(deps) {
+  const { describe: describe4, schema: schema2, guard: guard2 } = deps;
+  const gwFor = (args, h) => h.makeGw({ loc: args.locationId, rail: "ai", state: h.state });
+  return [
+    {
+      name: "list_custom_colors",
+      description: describe4("list_custom_colors", "List the sub-account's Global colors (custom colors; Brand Boards \u2192 Global settings \u2192 Custom colors): id, name, key, value \u2014 risk: read. Reads only."),
+      inputSchema: schema2({ locationId: external_exports.string() }),
+      capabilities: [{ method: "GET", path: "/brand-boards/custom-colors/{locationId}", origin: SERVICES4 }],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args);
+        if (bad) return bad;
+        const { rows, error: error51 } = await listColors(gwFor(args, h), args.locationId);
+        if (error51) return error51;
+        return ok({ count: rows.length, colors: rows.map(colorRow) });
+      }, args)
+    },
+    {
+      name: "create_custom_color",
+      description: describe4("create_custom_color", "Add one Global color (custom color; POST /brand-boards/custom-colors/, body {locationId, name, value, key}; key defaults to the name in snake case) \u2014 risk: write. Preview unless confirm is true. Reads the list back on a separate request and returns the stored row."),
+      inputSchema: schema2({ locationId: external_exports.string(), name: external_exports.string().min(1).max(100), value: external_exports.string().regex(HEX), key: external_exports.string().regex(/^[a-z0-9_]{1,100}$/).optional(), confirm: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "POST", path: "/brand-boards/custom-colors/", origin: SERVICES4 },
+        { method: "GET", path: "/brand-boards/custom-colors/{locationId}", origin: SERVICES4 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args);
+        if (bad) return bad;
+        const body2 = { locationId: args.locationId, name: args.name, value: args.value, key: args.key ?? colorKey(args.name) };
+        if (!args.confirm) return ok({ preview: true, body: body2, note: "Preview only, nothing sent. Confirm to create and read back." });
+        const gw = gwFor(args, h);
+        const c = await gw.call("POST", "/brand-boards/custom-colors/", body2);
+        if (!c.ok) return fromHttp(c.status, c.json);
+        const id = colorId(c.json?.customColor ?? c.json?.data ?? c.json);
+        const { rows, error: error51 } = await listColors(gw, args.locationId);
+        if (error51) return error51;
+        const row = rows.find((r) => colorId(r) === id);
+        return ok({ outcome: row ? "created" : "unconfirmed", color: row ? colorRow(row) : null, httpStatus: c.status });
+      }, args)
+    },
+    {
+      name: "update_custom_color",
+      description: describe4("update_custom_color", "Change a Global color's (custom color) name and/or value (PUT /brand-boards/custom-colors/{locationId}/{id}, body {name, value}) \u2014 risk: write. Refuses unless exactly one stored row has that id (and expectedName, when given). Preview unless confirm. Reads back on a separate request: before, after and applied."),
+      inputSchema: schema2({ locationId: external_exports.string(), colorId: external_exports.string(), expectedName: external_exports.string().optional(), name: external_exports.string().min(1).max(100).optional(), value: external_exports.string().regex(HEX).optional(), confirm: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/brand-boards/custom-colors/{locationId}", origin: SERVICES4 },
+        { method: "PUT", path: "/brand-boards/custom-colors/{locationId}/{colorId}", origin: SERVICES4 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args, "colorId");
+        if (bad) return bad;
+        if (args.name === void 0 && args.value === void 0) return fail(CODES.VALIDATION_FAILED, "name or value is required", "Pass what to change.");
+        const gw = gwFor(args, h);
+        const pre = await listColors(gw, args.locationId);
+        if (pre.error) return pre.error;
+        const why = proveTarget(pre.rows, args.colorId, args.expectedName, colorId);
+        if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, "Nothing was sent. Check the id with list_custom_colors.");
+        const before = pre.rows.find((r) => colorId(r) === args.colorId);
+        const body2 = { name: args.name ?? before.name, value: args.value ?? before.value };
+        if (!args.confirm) return ok({ preview: true, before: colorRow(before), body: body2, note: "Preview only: one read, no write." });
+        const put = await gw.call("PUT", `/brand-boards/custom-colors/${args.locationId}/${args.colorId}`, body2);
+        if (!put.ok) return fromHttp(put.status, put.json);
+        const post = await listColors(gw, args.locationId);
+        if (post.error) return post.error;
+        const after = post.rows.find((r) => colorId(r) === args.colorId);
+        const applied = !!after && after.name === body2.name && after.value === body2.value;
+        return ok({ outcome: applied ? "applied" : "not-applied", before: colorRow(before), after: after ? colorRow(after) : null, applied });
+      }, args)
+    },
+    {
+      name: "delete_custom_color",
+      description: describe4("delete_custom_color", "Delete one Global color (custom color; DELETE /brand-boards/custom-colors/{locationId}/{id}) \u2014 risk: destructive. Refuses unless a fresh list shows exactly that id with expectedName. Needs confirm. Re-lists after: the id must be gone."),
+      inputSchema: schema2({ locationId: external_exports.string(), colorId: external_exports.string(), expectedName: external_exports.string().min(1), confirm: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/brand-boards/custom-colors/{locationId}", origin: SERVICES4 },
+        { method: "DELETE", path: "/brand-boards/custom-colors/{locationId}/{colorId}", origin: SERVICES4 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args, "colorId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await listColors(gw, args.locationId);
+        if (pre.error) return pre.error;
+        const why = proveTarget(pre.rows, args.colorId, args.expectedName, colorId);
+        if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, "Nothing was deleted.");
+        if (!args.confirm) return ok({ preview: true, target: colorRow(pre.rows.find((r) => colorId(r) === args.colorId)), note: "Preview only. Confirm to delete." });
+        const d = await gw.call("DELETE", `/brand-boards/custom-colors/${args.locationId}/${args.colorId}`);
+        if (!d.ok) return fromHttp(d.status, d.json);
+        const post = await listColors(gw, args.locationId);
+        if (post.error) return post.error;
+        const gone = !post.rows.some((r) => colorId(r) === args.colorId);
+        return ok({ outcome: gone ? "deleted" : "still-listed", gone, httpStatus: d.status });
+      }, args)
+    },
+    {
+      name: "import_custom_colors",
+      description: describe4("import_custom_colors", 'Import Global colors (custom colors) from color values (POST /brand-boards/custom-colors/import, body {locationId, colors:[{name, key, value}], conflictPolicy:"duplicate"}) \u2014 the Global settings "Import colors from custom values" action \u2014 risk: write. Preview unless confirm. Re-lists after and returns the new rows (id diff).'),
+      inputSchema: schema2({ locationId: external_exports.string(), colors: external_exports.array(external_exports.object({ name: external_exports.string().min(1).max(100), value: external_exports.string().regex(HEX), key: external_exports.string().regex(/^[a-z0-9_]{1,100}$/).optional() }).strict()).min(1).max(20), confirm: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/brand-boards/custom-colors/{locationId}", origin: SERVICES4 },
+        { method: "POST", path: "/brand-boards/custom-colors/import", origin: SERVICES4 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args);
+        if (bad) return bad;
+        const body2 = { locationId: args.locationId, colors: args.colors.map((c) => ({ name: c.name, key: c.key ?? colorKey(c.name), value: c.value })), conflictPolicy: "duplicate" };
+        if (!args.confirm) return ok({ preview: true, body: body2, note: "Preview only, nothing sent." });
+        const gw = gwFor(args, h);
+        const pre = await listColors(gw, args.locationId);
+        if (pre.error) return pre.error;
+        const had = new Set(pre.rows.map(colorId));
+        const r = await gw.call("POST", "/brand-boards/custom-colors/import", body2);
+        if (!r.ok) return fromHttp(r.status, r.json);
+        const post = await listColors(gw, args.locationId);
+        if (post.error) return post.error;
+        const fresh = post.rows.filter((x) => !had.has(colorId(x)));
+        return ok({ outcome: fresh.length === body2.colors.length ? "imported" : "partial-or-unconfirmed", created: fresh.map(colorRow), sent: body2.colors.length, httpStatus: r.status });
+      }, args)
+    },
+    {
+      name: "list_custom_fonts",
+      description: describe4("list_custom_fonts", "List the sub-account's uploaded custom fonts (Global settings \u2192 Custom fonts): id, name (the server's family + variant label, not the file name), family, variant, format, fallback \u2014 risk: read. Reads only."),
+      inputSchema: schema2({ locationId: external_exports.string() }),
+      capabilities: [{ method: "GET", path: "/brand-boards/custom-fonts/{locationId}", origin: SERVICES4 }],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args);
+        if (bad) return bad;
+        const { rows, error: error51 } = await listFonts(gwFor(args, h), args.locationId);
+        if (error51) return error51;
+        return ok({ count: rows.length, fonts: rows.map(fontRow) });
+      }, args)
+    },
+    {
+      name: "set_custom_font_fallback",
+      description: describe4("set_custom_font_fallback", "Set the fallback font used when an uploaded custom font fails to load (PATCH /brand-boards/custom-fonts/{locationId}/{id}, body {fallback}) \u2014 risk: write. Refuses unless exactly one stored font has that id (and expectedName, when given). Preview unless confirm. Reads back on a separate request."),
+      inputSchema: schema2({ locationId: external_exports.string(), fontId: external_exports.string(), expectedName: external_exports.string().optional(), fallback: external_exports.string().regex(/^[A-Za-z][A-Za-z0-9 -]{0,60}$/), confirm: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/brand-boards/custom-fonts/{locationId}", origin: SERVICES4 },
+        { method: "PATCH", path: "/brand-boards/custom-fonts/{locationId}/{fontId}", origin: SERVICES4 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args, "fontId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await listFonts(gw, args.locationId);
+        if (pre.error) return pre.error;
+        const why = proveTarget(pre.rows, args.fontId, args.expectedName, fontId);
+        if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, "Nothing was sent. Check the id with list_custom_fonts.");
+        const before = pre.rows.find((r) => fontId(r) === args.fontId);
+        if (before.fallback === args.fallback) return ok({ outcome: "no-change", font: fontRow(before) });
+        if (!args.confirm) return ok({ preview: true, before: fontRow(before), body: { fallback: args.fallback }, note: "Preview only: one read, no write." });
+        const p2 = await gw.call("PATCH", `/brand-boards/custom-fonts/${args.locationId}/${args.fontId}`, { fallback: args.fallback });
+        if (!p2.ok) return fromHttp(p2.status, p2.json);
+        const post = await listFonts(gw, args.locationId);
+        if (post.error) return post.error;
+        const after = post.rows.find((r) => fontId(r) === args.fontId);
+        const applied = after?.fallback === args.fallback;
+        return ok({ outcome: applied ? "applied" : "not-applied", before: fontRow(before), after: after ? fontRow(after) : null, applied });
+      }, args)
+    },
+    {
+      name: "delete_custom_font",
+      description: describe4("delete_custom_font", "Delete one uploaded custom font (DELETE /brand-boards/custom-fonts/{locationId}/{id}); designs using it show the fallback \u2014 risk: destructive. Refuses unless a fresh list shows exactly that id with expectedName (the server label). Needs confirm. Re-lists after: the id must be gone."),
+      inputSchema: schema2({ locationId: external_exports.string(), fontId: external_exports.string(), expectedName: external_exports.string().min(1), confirm: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/brand-boards/custom-fonts/{locationId}", origin: SERVICES4 },
+        { method: "DELETE", path: "/brand-boards/custom-fonts/{locationId}/{fontId}", origin: SERVICES4 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds(args, "fontId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await listFonts(gw, args.locationId);
+        if (pre.error) return pre.error;
+        const why = proveTarget(pre.rows, args.fontId, args.expectedName, fontId);
+        if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, "Nothing was deleted.");
+        if (!args.confirm) return ok({ preview: true, target: fontRow(pre.rows.find((r) => fontId(r) === args.fontId)), note: "Preview only. Confirm to delete." });
+        const d = await gw.call("DELETE", `/brand-boards/custom-fonts/${args.locationId}/${args.fontId}`);
+        if (!d.ok) return fromHttp(d.status, d.json);
+        const post = await listFonts(gw, args.locationId);
+        if (post.error) return post.error;
+        const gone = !post.rows.some((r) => fontId(r) === args.fontId);
+        return ok({ outcome: gone ? "deleted" : "still-listed", gone, httpStatus: d.status });
+      }, args)
+    }
+  ];
+}
+
+// core/blog-tools.mjs
+init_define_BUILDER_VALIDATORS();
+init_define_CONTACT_FILTER_FIELDS();
+init_define_ENDPOINT_CATALOG();
+init_define_ENDPOINT_OVERLAY();
+init_define_FUNNEL_ELEMENTS();
+init_define_TOOL_CATALOG();
+var SERVICES5 = "https://services.leadconnectorhq.com";
+var SAFE_ID4 = /^[A-Za-z0-9_-]{1,64}$/;
+var SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+var PAGE = 5;
+var MAX_PAGES2 = 200;
+var SITE_PAGE = 100;
+var KINDS2 = { category: { path: "categories", key: "categories", nameKey: "label" }, author: { path: "authors", key: "authors", nameKey: "name" } };
+var idOf = (r) => r?._id ?? r?.id;
+var postRow = (r) => ({ id: idOf(r), title: r.title, status: r.status, publishedAt: r.publishedAt, archived: r.archived, urlSlug: r.urlSlug, blogId: r.blogId, updatedAt: r.updatedAt });
+var taxRow = (kind, r) => ({ id: idOf(r), name: r[KINDS2[kind].nameKey], urlSlug: r.urlSlug, description: r.description, canonicalLink: r.canonicalLink });
+function checkIds2(args, ...names) {
+  if (!SAFE_ID4.test(String(args.locationId ?? ""))) return fail(CODES.VALIDATION_FAILED, "locationId must be a plain id", "Pass the sub-account id.");
+  for (const n of names) if (args[n] !== void 0 && !SAFE_ID4.test(String(args[n]))) return fail(CODES.VALIDATION_FAILED, `${n} must be a plain id`, "Take it from the matching list tool.");
+  return null;
+}
+async function pageAll(gw, base, key) {
+  const rows = [];
+  let count2 = null;
+  let done = false;
+  for (let p2 = 0; p2 < MAX_PAGES2 && !done; p2++) {
+    const r = await gw.call("GET", `${base}&limit=${PAGE}&offset=${p2 * PAGE}`);
+    if (!r.ok) return { error: fromHttp(r.status, r.json) };
+    const got = r.json?.[key] ?? r.json?.data?.[key];
+    if (!Array.isArray(got)) return { error: fail(CODES.ENGINE_ABORT, `the ${key} list answered with no array.`, "Nothing was concluded; retry.") };
+    count2 = Number(r.json?.count ?? r.json?.data?.count ?? NaN);
+    if (!Number.isFinite(count2)) return { error: fail(CODES.ENGINE_ABORT, `the ${key} list answered with no count.`, "Nothing was concluded; retry.") };
+    rows.push(...got);
+    done = got.length < PAGE || rows.length >= count2;
+  }
+  if (!done) return { error: fail(CODES.ENGINE_ABORT, `the ${key} list did not end within ${MAX_PAGES2} pages.`, "Nothing was concluded.") };
+  if (rows.length !== count2) return { error: fail(CODES.ENGINE_ABORT, `read ${rows.length} rows but the list says ${count2}.`, "Nothing was concluded; retry.") };
+  return { rows, count: rows.length };
+}
+async function listSites(gw, loc) {
+  const rows = [];
+  const seen = /* @__PURE__ */ new Set();
+  let count2 = null;
+  for (let p2 = 0; p2 < MAX_PAGES2; p2++) {
+    const r = await gw.call("GET", `/funnels/funnel/blog/list/?locationId=${loc}&limit=${SITE_PAGE}&skip=${p2 * SITE_PAGE}&searchTerm=`);
+    if (!r.ok) return { error: fromHttp(r.status, r.json) };
+    const got = r.json?.data;
+    count2 = Number(r.json?.count ?? NaN);
+    if (!Array.isArray(got) || !Number.isFinite(count2)) return { error: fail(CODES.ENGINE_ABORT, "the blog list answered without {data: [...], count}.", "Nothing was concluded; retry.") };
+    for (const x of got) {
+      if (seen.has(idOf(x))) return { error: fail(CODES.ENGINE_ABORT, "the blog list repeated a site across pages (skip not honoured).", "Nothing was concluded.") };
+      seen.add(idOf(x));
+    }
+    rows.push(...got);
+    if (rows.length >= count2 || got.length < SITE_PAGE) break;
+    if (p2 === MAX_PAGES2 - 1) return { error: fail(CODES.ENGINE_ABORT, `the blog list did not end within ${MAX_PAGES2} pages.`, "Nothing was concluded.") };
+  }
+  if (rows.length !== count2) return { error: fail(CODES.ENGINE_ABORT, `read ${rows.length} sites but the list says ${count2}.`, "Nothing was concluded; retry.") };
+  return { rows };
+}
+var listTax = (gw, loc, kind) => pageAll(gw, `/blogs/${KINDS2[kind].path}?locationId=${loc}`, KINDS2[kind].key);
+var listPosts = (gw, loc, blogId) => pageAll(gw, `/blogs/posts/all?locationId=${loc}&blogId=${blogId}`, "blogs");
+async function readPost(gw, loc, id) {
+  const r = await gw.call("GET", `/blogs/posts/${id}?locationId=${loc}`);
+  if (r.status === 404) return { missing: true };
+  if (!r.ok) return { error: fromHttp(r.status, r.json) };
+  const p2 = r.json?.data?.blogPost ?? r.json?.blogPost;
+  if (!p2) return { error: fail(CODES.ENGINE_ABORT, "the post read carried no blogPost.", "Nothing was concluded; retry.") };
+  return { post: p2 };
+}
+function proveTarget2(rows, id, expectedName, nameOf2) {
+  const byId = rows.filter((r) => idOf(r) === id);
+  if (byId.length !== 1) return `${byId.length} rows carry that id`;
+  if (nameOf2(byId[0]) !== expectedName) return "the stored name does not match expectedName";
+  if (rows.filter((r) => nameOf2(r) === expectedName).length !== 1) return "that name is on more than one row";
+  return null;
+}
+function editorBody(post, changes) {
+  const { currentVersion, updatedAt, createdAt, _id, ...rest } = post;
+  return { ...rest, externalFonts: rest.externalFonts ?? [], ...changes, isAutoSave: false };
+}
+var slugOf = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+async function provePost(gw, args) {
+  const r = await readPost(gw, args.locationId, args.postId);
+  if (r.error) return { refusal: r.error };
+  if (r.missing) return { refusal: fail(CODES.VALIDATION_FAILED, "refused: no post with that id", "Nothing was sent.") };
+  if (r.post.title !== args.expectedName) return { refusal: fail(CODES.VALIDATION_FAILED, "refused: the stored title does not match expectedName", "Nothing was sent.") };
+  return { post: r.post };
+}
+async function putPost(gw, args, changes) {
+  const pre = await provePost(gw, args);
+  if (pre.refusal) return pre.refusal;
+  const body2 = editorBody(pre.post, changes);
+  if (!args.confirm) return ok({ preview: true, before: postRow(pre.post), changes, note: "Preview only: one read, no write." });
+  const p2 = await gw.call("PUT", `/blogs/posts/${args.postId}`, body2);
+  if (!p2.ok) return fromHttp(p2.status, p2.json);
+  const again = await readPost(gw, args.locationId, args.postId);
+  if (again.error) return again.error;
+  const after = again.post;
+  const applied = !!after && Object.entries(changes).every(([k, v]) => k === "publishedAt" ? Date.parse(after[k]) === Date.parse(v) : after[k] === v);
+  return ok({ outcome: applied ? "applied" : "not-applied", before: postRow(pre.post), after: after ? postRow(after) : null, applied });
+}
+function makeBlogTools(deps) {
+  const { describe: describe4, schema: schema2, guard: guard2 } = deps;
+  const gwFor = (args, h) => h.makeGw({ loc: args.locationId, rail: "ai", state: h.state });
+  const kindEnum = external_exports.enum(["category", "author"]);
+  const confirm = external_exports.boolean().default(false);
+  return [
+    {
+      name: "list_blogs",
+      description: describe4("list_blogs", "List the sub-account's blog sites (Sites \u2192 Blogs; GET /funnels/funnel/blog/list/) with the post totals (GET /blogs/posts/metrics) \u2014 risk: read. Reads only."),
+      inputSchema: schema2({ locationId: external_exports.string() }),
+      capabilities: [
+        { method: "GET", path: "/funnels/funnel/blog/list/", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/posts/metrics", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args);
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const { rows: sites, error: error51 } = await listSites(gw, args.locationId);
+        if (error51) return error51;
+        const m = await gw.call("GET", `/blogs/posts/metrics?locationId=${args.locationId}`);
+        return ok({ count: sites.length, sites: sites.map((s) => ({ id: idOf(s), name: s.name, url: s.url, domainId: s.domainId })), metrics: m.ok ? m.json?.data ?? m.json : null });
+      }, args)
+    },
+    {
+      name: "list_blog_posts",
+      description: describe4("list_blog_posts", "List every post of one blog site (GET /blogs/posts/all, paged at 5 until the count) \u2014 risk: read. Archived posts can be missing from this list; read them with get_blog_post."),
+      inputSchema: schema2({ locationId: external_exports.string(), blogId: external_exports.string() }),
+      capabilities: [{ method: "GET", path: "/blogs/posts/all", origin: SERVICES5 }],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "blogId");
+        if (bad) return bad;
+        const { rows, error: error51 } = await listPosts(gwFor(args, h), args.locationId, args.blogId);
+        if (error51) return error51;
+        return ok({ count: rows.length, posts: rows.map(postRow) });
+      }, args)
+    },
+    {
+      name: "get_blog_post",
+      description: describe4("get_blog_post", "Read one blog post by id (GET /blogs/posts/{id}), optionally with its saved versions (GET /blogs/posts/versions) \u2014 risk: read."),
+      inputSchema: schema2({ locationId: external_exports.string(), postId: external_exports.string(), versions: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/{postId}", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/posts/versions", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "postId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const { post, missing, error: error51 } = await readPost(gw, args.locationId, args.postId);
+        if (error51) return error51;
+        if (missing) return fail(CODES.VALIDATION_FAILED, "no post with that id (404)", "Check the id with list_blog_posts.");
+        let versions;
+        if (args.versions) {
+          const v = await gw.call("GET", `/blogs/posts/versions?postId=${args.postId}&locationId=${args.locationId}`);
+          if (!v.ok) return fromHttp(v.status, v.json);
+          versions = (v.json?.versions ?? []).map((x) => ({ id: idOf(x), title: x.title, isActive: x.isActive, isAutoSave: x.isAutoSave, updatedAt: x.updatedAt }));
+        }
+        return ok({ post, versions });
+      }, args)
+    },
+    {
+      name: "list_blog_taxonomy",
+      description: describe4("list_blog_taxonomy", "List the sub-account's blog categories or authors (GET /blogs/categories or /blogs/authors, paged at 5 until the count) \u2014 risk: read."),
+      inputSchema: schema2({ locationId: external_exports.string(), kind: kindEnum }),
+      capabilities: [
+        { method: "GET", path: "/blogs/categories", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/authors", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args);
+        if (bad) return bad;
+        const { rows, error: error51 } = await listTax(gwFor(args, h), args.locationId, args.kind);
+        if (error51) return error51;
+        return ok({ kind: args.kind, count: rows.length, rows: rows.map((r) => taxRow(args.kind, r)) });
+      }, args)
+    },
+    {
+      name: "upsert_blog_taxonomy",
+      description: describe4("upsert_blog_taxonomy", "Create or edit one blog category or author. Create: POST /blogs/categories {label, urlSlug, locationId} or POST /blogs/authors {name, locationId}. Edit (with id + expectedName): PUT /blogs/{kind}/{id} with the stored row plus the changes; canonicalLink goes through POST /blogs/{kind}/update-canonical with asset as a one-row array \u2014 risk: write. Preview unless confirm. Reads the list back on a separate request."),
+      inputSchema: schema2({ locationId: external_exports.string(), kind: kindEnum, id: external_exports.string().optional(), expectedName: external_exports.string().optional(), name: external_exports.string().min(1).max(200).optional(), urlSlug: external_exports.string().regex(SLUG).optional(), description: external_exports.string().max(2e3).optional(), canonicalLink: external_exports.string().url().optional(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/categories", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/authors", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/categories", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/authors", origin: SERVICES5 },
+        { method: "PUT", path: "/blogs/categories/{id}", origin: SERVICES5 },
+        { method: "PUT", path: "/blogs/authors/{id}", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/categories/update-canonical", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/authors/update-canonical", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "id");
+        if (bad) return bad;
+        const K = KINDS2[args.kind];
+        const nameOf2 = (r) => r[K.nameKey];
+        const gw = gwFor(args, h);
+        const pre = await listTax(gw, args.locationId, args.kind);
+        if (pre.error) return pre.error;
+        if (!args.id) {
+          if (!args.name) return fail(CODES.VALIDATION_FAILED, "name is required to create", "Pass name (the label for a category).");
+          if (pre.rows.some((r) => nameOf2(r) === args.name)) return fail(CODES.VALIDATION_FAILED, "a row with that name already exists", "Pass its id and expectedName to edit it.");
+          const body2 = args.kind === "category" ? { label: args.name, urlSlug: args.urlSlug ?? slugOf(args.name), locationId: args.locationId } : { name: args.name, locationId: args.locationId };
+          if (!args.confirm) return ok({ preview: true, body: body2, note: "Preview only, nothing sent. Confirm to create and read back." });
+          const c = await gw.call("POST", `/blogs/${K.path}`, body2);
+          if (!c.ok) return fromHttp(c.status, c.json);
+          const post2 = await listTax(gw, args.locationId, args.kind);
+          if (post2.error) return post2.error;
+          const hits = post2.rows.filter((r) => nameOf2(r) === args.name);
+          return ok({ outcome: hits.length === 1 ? "created" : "unconfirmed", row: hits.length === 1 ? taxRow(args.kind, hits[0]) : null, httpStatus: c.status });
+        }
+        if (args.expectedName === void 0) return fail(CODES.VALIDATION_FAILED, "expectedName is required to edit", "Pass the stored name from list_blog_taxonomy.");
+        const why = proveTarget2(pre.rows, args.id, args.expectedName, nameOf2);
+        if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, "Nothing was sent. Check with list_blog_taxonomy.");
+        const before = pre.rows.find((r) => idOf(r) === args.id);
+        const changes = {};
+        if (args.name !== void 0) changes[K.nameKey] = args.name;
+        if (args.urlSlug !== void 0) changes.urlSlug = args.urlSlug;
+        if (args.description !== void 0) changes.description = args.description;
+        if (!Object.keys(changes).length && args.canonicalLink === void 0) return fail(CODES.VALIDATION_FAILED, "nothing to change", "Pass name, urlSlug, description or canonicalLink.");
+        const { _id, createdAt, updatedAt, ...row } = before;
+        const putBody = { ...row, ...changes, locationId: args.locationId };
+        const canonBody = { asset: [{ ...before, ...changes, canonicalLink: args.canonicalLink }], locationId: args.locationId };
+        if (!args.confirm) return ok({ preview: true, before: taxRow(args.kind, before), put: Object.keys(changes).length ? putBody : null, canonical: args.canonicalLink !== void 0 ? canonBody : null, note: "Preview only: one read, no write." });
+        if (Object.keys(changes).length) {
+          const p2 = await gw.call("PUT", `/blogs/${K.path}/${args.id}`, putBody);
+          if (!p2.ok) return fromHttp(p2.status, p2.json);
+        }
+        if (args.canonicalLink !== void 0) {
+          const c = await gw.call("POST", `/blogs/${K.path}/update-canonical`, canonBody);
+          if (!c.ok) return fromHttp(c.status, c.json);
+        }
+        const post = await listTax(gw, args.locationId, args.kind);
+        if (post.error) return post.error;
+        const after = post.rows.find((r) => idOf(r) === args.id);
+        const applied = !!after && Object.entries(changes).every(([k, v]) => after[k] === v) && (args.canonicalLink === void 0 || after.canonicalLink === args.canonicalLink);
+        return ok({ outcome: applied ? "applied" : "not-applied", before: taxRow(args.kind, before), after: after ? taxRow(args.kind, after) : null, applied });
+      }, args)
+    },
+    {
+      name: "delete_blog_taxonomy",
+      description: describe4("delete_blog_taxonomy", "Delete one blog category or author (DELETE /blogs/{kind}/{id}) \u2014 risk: destructive. Refuses unless a fresh paged list shows exactly that id with expectedName, and that name once. Needs confirm. Re-lists after: the id must be gone."),
+      inputSchema: schema2({ locationId: external_exports.string(), kind: kindEnum, id: external_exports.string(), expectedName: external_exports.string(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/categories", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/authors", origin: SERVICES5 },
+        { method: "DELETE", path: "/blogs/categories/{id}", origin: SERVICES5 },
+        { method: "DELETE", path: "/blogs/authors/{id}", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "id");
+        if (bad) return bad;
+        const K = KINDS2[args.kind];
+        const nameOf2 = (r) => r[K.nameKey];
+        const gw = gwFor(args, h);
+        const pre = await listTax(gw, args.locationId, args.kind);
+        if (pre.error) return pre.error;
+        const why = proveTarget2(pre.rows, args.id, args.expectedName, nameOf2);
+        if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, "Nothing was sent. Check with list_blog_taxonomy.");
+        if (!args.confirm) return ok({ preview: true, target: taxRow(args.kind, pre.rows.find((r) => idOf(r) === args.id)), note: "Preview only. Confirm to delete." });
+        const d = await gw.call("DELETE", `/blogs/${K.path}/${args.id}?locationId=${args.locationId}`);
+        if (!d.ok) return fromHttp(d.status, d.json);
+        const post = await listTax(gw, args.locationId, args.kind);
+        if (post.error) return post.error;
+        const gone = !post.rows.some((r) => idOf(r) === args.id);
+        return ok({ outcome: gone ? "deleted" : "still-listed", gone, httpStatus: d.status });
+      }, args)
+    },
+    {
+      name: "delete_blog_post",
+      description: describe4("delete_blog_post", "Delete one blog post (DELETE /blogs/posts/{locationId}/{id}; it goes to the trash) \u2014 risk: destructive. Refuses unless a fresh read by id carries expectedName and the site's paged list holds that title at most once. Needs confirm. Reads back: the id must be gone from the list and the read by id 404."),
+      inputSchema: schema2({ locationId: external_exports.string(), postId: external_exports.string(), expectedName: external_exports.string(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/{postId}", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/posts/all", origin: SERVICES5 },
+        { method: "DELETE", path: "/blogs/posts/{locationId}/{postId}", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "postId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await readPost(gw, args.locationId, args.postId);
+        if (pre.error) return pre.error;
+        if (pre.missing) return fail(CODES.VALIDATION_FAILED, "refused: no post with that id", "Nothing was sent.");
+        if (pre.post.title !== args.expectedName) return fail(CODES.VALIDATION_FAILED, "refused: the stored title does not match expectedName", "Nothing was sent.");
+        const list2 = await listPosts(gw, args.locationId, pre.post.blogId);
+        if (list2.error) return list2.error;
+        const others = list2.rows.filter((r) => r.title === args.expectedName && idOf(r) !== args.postId);
+        if (others.length) return fail(CODES.VALIDATION_FAILED, "refused: that title is on another post too", "Nothing was sent.");
+        if (!args.confirm) return ok({ preview: true, target: postRow(pre.post), note: "Preview only. Confirm to delete." });
+        const d = await gw.call("DELETE", `/blogs/posts/${args.locationId}/${args.postId}`);
+        if (!d.ok) return fromHttp(d.status, d.json);
+        const post = await listPosts(gw, args.locationId, pre.post.blogId);
+        if (post.error) return post.error;
+        const again = await readPost(gw, args.locationId, args.postId);
+        if (again.error) return again.error;
+        const gone = !post.rows.some((r) => idOf(r) === args.postId) && !!again.missing;
+        return ok({ outcome: gone ? "deleted" : "still-present", gone, httpStatus: d.status });
+      }, args)
+    },
+    {
+      name: "create_blog_post",
+      description: describe4("create_blog_post", 'Create one DRAFT blog post on a blog site (POST /blogs/posts {title, locationId, blogId, status: "DRAFT", rawHTML, urlSlug}) \u2014 risk: write. Preview unless confirm. Takes the id from an exact-title re-list on a separate request.'),
+      inputSchema: schema2({ locationId: external_exports.string(), blogId: external_exports.string(), title: external_exports.string().min(1).max(300), rawHTML: external_exports.string().max(5e5).default(""), urlSlug: external_exports.string().regex(SLUG).optional(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/all", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/posts", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "blogId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await listPosts(gw, args.locationId, args.blogId);
+        if (pre.error) return pre.error;
+        if (pre.rows.some((r) => r.title === args.title)) return fail(CODES.VALIDATION_FAILED, "a post with that title already exists on this site", "Pick a unique title, or edit that post.");
+        const body2 = { title: args.title, locationId: args.locationId, blogId: args.blogId, status: "DRAFT", rawHTML: args.rawHTML ?? "", urlSlug: args.urlSlug ?? slugOf(args.title) };
+        if (!args.confirm) return ok({ preview: true, body: { ...body2, rawHTML: `${body2.rawHTML.length} chars` }, note: "Preview only, nothing sent. Confirm to create and read back." });
+        const c = await gw.call("POST", "/blogs/posts", body2);
+        if (!c.ok) return fromHttp(c.status, c.json);
+        const post = await listPosts(gw, args.locationId, args.blogId);
+        if (post.error) return post.error;
+        const hits = post.rows.filter((r) => r.title === args.title);
+        return ok({ outcome: hits.length === 1 ? "created" : "unconfirmed", post: hits.length === 1 ? postRow(hits[0]) : null, httpStatus: c.status });
+      }, args)
+    },
+    {
+      name: "update_blog_post",
+      description: describe4("update_blog_post", "Edit a blog post's title, body or slug (PUT /blogs/posts/{id} with the editor's whole body: the read minus server keys, isAutoSave false) \u2014 risk: write. Refuses unless the read by id carries expectedName. Preview unless confirm. Reads back by id: before, after and applied. SEO, custom code, cover image and category/author assignment are not offered (uncited keys answered 422)."),
+      inputSchema: schema2({ locationId: external_exports.string(), postId: external_exports.string(), expectedName: external_exports.string(), title: external_exports.string().min(1).max(300).optional(), rawHTML: external_exports.string().max(5e5).optional(), urlSlug: external_exports.string().regex(SLUG).optional(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/{postId}", origin: SERVICES5 },
+        { method: "PUT", path: "/blogs/posts/{postId}", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "postId");
+        if (bad) return bad;
+        const changes = {};
+        for (const k of ["title", "rawHTML", "urlSlug"]) if (args[k] !== void 0) changes[k] = args[k];
+        if (!Object.keys(changes).length) return fail(CODES.VALIDATION_FAILED, "nothing to change", "Pass title, rawHTML or urlSlug.");
+        return putPost(gwFor(args, h), args, changes);
+      }, args)
+    },
+    {
+      name: "publish_blog_post",
+      description: describe4("publish_blog_post", "Publish, schedule or unpublish one blog post (the editor PUT /blogs/posts/{id} with status PUBLISHED, SCHEDULED + publishedAt, or DRAFT) \u2014 risk: write; publishing makes the post public, and any published workflow with a blog-post trigger on the sub-account can fire. Refuses unless the read by id carries expectedName. Preview unless confirm. Reads back by id. The public page itself is not checked."),
+      inputSchema: schema2({ locationId: external_exports.string(), postId: external_exports.string(), expectedName: external_exports.string(), action: external_exports.enum(["publish", "schedule", "unpublish"]), publishedAt: external_exports.string().datetime().optional(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/{postId}", origin: SERVICES5 },
+        { method: "PUT", path: "/blogs/posts/{postId}", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "postId");
+        if (bad) return bad;
+        if (args.action === "schedule" && !args.publishedAt) return fail(CODES.VALIDATION_FAILED, "publishedAt is required to schedule", "Pass an ISO time in the future.");
+        if (args.action === "schedule" && Date.parse(args.publishedAt) <= Date.now()) return fail(CODES.VALIDATION_FAILED, "publishedAt must be in the future", "Use publish to go live now.");
+        const status = { publish: "PUBLISHED", schedule: "SCHEDULED", unpublish: "DRAFT" }[args.action];
+        const changes = args.action === "schedule" ? { status, publishedAt: args.publishedAt } : { status };
+        return putPost(gwFor(args, h), args, changes);
+      }, args)
+    },
+    {
+      name: "duplicate_blog_post",
+      description: describe4("duplicate_blog_post", 'Duplicate one blog post (POST /blogs/posts/duplicate {postId, locationId}; the copy is titled "<title> - Copy") \u2014 risk: write. Refuses unless the read by id carries expectedName. Preview unless confirm. Re-lists the site after and returns the new copy.'),
+      inputSchema: schema2({ locationId: external_exports.string(), postId: external_exports.string(), expectedName: external_exports.string(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/{postId}", origin: SERVICES5 },
+        { method: "GET", path: "/blogs/posts/all", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/posts/duplicate", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "postId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await provePost(gw, args);
+        if (pre.refusal) return pre.refusal;
+        const before = await listPosts(gw, args.locationId, pre.post.blogId);
+        if (before.error) return before.error;
+        if (!args.confirm) return ok({ preview: true, source: postRow(pre.post), note: "Preview only. Confirm to duplicate." });
+        const d = await gw.call("POST", "/blogs/posts/duplicate", { postId: args.postId, locationId: args.locationId });
+        if (!d.ok) return fromHttp(d.status, d.json);
+        const after = await listPosts(gw, args.locationId, pre.post.blogId);
+        if (after.error) return after.error;
+        const seen = new Set(before.rows.map(idOf));
+        const fresh = after.rows.filter((r) => !seen.has(idOf(r)));
+        return ok({ outcome: fresh.length === 1 ? "duplicated" : "unconfirmed", copy: fresh.length === 1 ? postRow(fresh[0]) : null, httpStatus: d.status });
+      }, args)
+    },
+    {
+      name: "archive_blog_post",
+      description: describe4("archive_blog_post", "Archive one blog post (POST /blogs/posts/archive {postId, locationId, status}; sets archived, keeps status; an archived post can drop out of the list) \u2014 risk: write. Refuses unless the read by id carries expectedName. Preview unless confirm. Reads back by id: archived must be true."),
+      inputSchema: schema2({ locationId: external_exports.string(), postId: external_exports.string(), expectedName: external_exports.string(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/blogs/posts/{postId}", origin: SERVICES5 },
+        { method: "POST", path: "/blogs/posts/archive", origin: SERVICES5 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds2(args, "postId");
+        if (bad) return bad;
+        const gw = gwFor(args, h);
+        const pre = await provePost(gw, args);
+        if (pre.refusal) return pre.refusal;
+        if (pre.post.archived === true) return ok({ outcome: "no-change", post: postRow(pre.post) });
+        const body2 = { postId: args.postId, locationId: args.locationId, status: pre.post.status };
+        if (!args.confirm) return ok({ preview: true, before: postRow(pre.post), body: body2, note: "Preview only. Confirm to archive." });
+        const a = await gw.call("POST", "/blogs/posts/archive", body2);
+        if (!a.ok) return fromHttp(a.status, a.json);
+        const again = await readPost(gw, args.locationId, args.postId);
+        if (again.error) return again.error;
+        const applied = !!again.post && again.post.archived === true;
+        return ok({ outcome: applied ? "archived" : "not-applied", before: postRow(pre.post), after: again.post ? postRow(again.post) : null, applied });
+      }, args)
+    }
+  ];
+}
+
+// core/platform-tools.mjs
+init_define_BUILDER_VALIDATORS();
+init_define_CONTACT_FILTER_FIELDS();
+init_define_ENDPOINT_CATALOG();
+init_define_ENDPOINT_OVERLAY();
+init_define_FUNNEL_ELEMENTS();
+init_define_TOOL_CATALOG();
+var SERVICES6 = "https://services.leadconnectorhq.com";
+var BACKEND5 = "https://backend.leadconnectorhq.com";
+var SAFE_ID5 = /^[A-Za-z0-9_-]{1,64}$/;
+var idOf2 = (r) => r?.id ?? r?._id;
+var READS = 3;
+var LAG_MS = 5e3;
+function checkIds3(args, ...names) {
+  if (!SAFE_ID5.test(String(args.locationId ?? ""))) return fail(CODES.VALIDATION_FAILED, "locationId must be a plain id", "Pass the sub-account id.");
+  for (const n of names) if (args[n] !== void 0 && !SAFE_ID5.test(String(args[n]))) return fail(CODES.VALIDATION_FAILED, `${n} must be a plain id`, "Take it from the matching list.");
+  return null;
+}
+var needName = (v, what) => typeof v === "string" && v.trim() !== "" ? null : fail(CODES.VALIDATION_FAILED, `${what} must be a non-empty string`, `Pass ${what}.`);
+var preview = (msg, data2) => ({ ...fail(CODES.CONFIRM_REQUIRED, `${msg} preview is ready; no write was sent.`, "Review data.preview, then repeat with confirm:true."), data: { preview: data2 } });
+var failWith = (f, data2) => ({ ...f, data: data2 });
+function proveTarget3(rows, id, expectedName, nameOf2 = (r) => r?.name) {
+  const byId = rows.filter((r) => idOf2(r) === id);
+  if (byId.length !== 1) return `${byId.length} rows carry that id`;
+  if (nameOf2(byId[0]) !== expectedName) return "the stored name does not match expectedName";
+  if (rows.filter((r) => nameOf2(r) === expectedName).length !== 1) return "that name is on more than one row";
+  return null;
+}
+async function settle(read, done, sleep) {
+  let last = null;
+  for (let n = 0; n < READS; n++) {
+    if (n) await sleep(LAG_MS);
+    last = await read();
+    if (last.error) return { ...last, reads: n + 1 };
+    if (done(last.rows)) return { ...last, reads: n + 1, settled: true };
+  }
+  return { ...last, reads: READS, settled: false };
+}
+var SERVER_MANAGED = ["reseller", "wordpressDetails", "yextDetails"];
+var stable2 = (v) => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map((key) => [key, x[key]])) : x);
+var dropKey = (v, key) => {
+  if (Array.isArray(v)) return v.map((x) => dropKey(x, key));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).filter(([k]) => k !== key).map(([k, x]) => [k, dropKey(x, key)]));
+  return v;
+};
+function unexpectedLocationChanges(pre, post) {
+  const keys = /* @__PURE__ */ new Set([...Object.keys(pre ?? {}), ...Object.keys(post ?? {})]);
+  const out = [];
+  for (const k of keys) {
+    if (k === "facebookUrl") continue;
+    let a = pre?.[k], b = post?.[k];
+    if (k === "social") {
+      a = dropKey(a, "facebookUrl");
+      b = dropKey(b, "facebookUrl");
+    }
+    if (SERVER_MANAGED.includes(k)) {
+      a = dropKey(a, "dateUpdated");
+      b = dropKey(b, "dateUpdated");
+    }
+    if (k === "dateUpdated" || k === "updatedAt") continue;
+    if (stable2(a) !== stable2(b)) out.push(k);
+  }
+  return out.sort();
+}
+var KINDS3 = {
+  field: { path: "customFields", one: "customField", label: "custom field" },
+  value: { path: "customValues", one: "customValue", label: "custom value" },
+  tag: { path: "tags", one: "tag", label: "tag" }
+};
+function makePlatformTools(deps) {
+  const { describe: describe4, schema: schema2, guard: guard2 } = deps;
+  const svc = (args, h) => h.makeGw({ loc: args.locationId, rail: "ai", state: h.state });
+  const be = (args, h) => h.makeGw({ loc: args.locationId, state: h.state });
+  const sleepOf = (h) => h.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const confirm = external_exports.boolean().default(false);
+  const listKind = async (gw, loc, kind) => {
+    const r = await gw.call("GET", `/locations/${loc}/${KINDS3[kind].path}`);
+    if (!r.ok) return { error: fromHttp(r.status, r.json) };
+    const rows = r.json?.[KINDS3[kind].path];
+    if (!Array.isArray(rows)) return { error: fail(CODES.ENGINE_ABORT, `the ${KINDS3[kind].label} list answered with no ${KINDS3[kind].path} array.`, "Nothing was concluded; retry.") };
+    return { rows };
+  };
+  const manage = (kind, bodyOf, normalize = (s) => s) => async (args, h) => {
+    const K = KINDS3[kind];
+    const bad = checkIds3(args, "id");
+    if (bad) return bad;
+    const gw = svc(args, h);
+    const loc = args.locationId;
+    const sleep = sleepOf(h);
+    const list2 = await listKind(gw, loc, kind);
+    if (list2.error) return list2.error;
+    if (args.action === "create") {
+      const nb2 = needName(args.name, "name");
+      if (nb2) return nb2;
+      const name = normalize(args.name);
+      const body2 = bodyOf(args, name);
+      if (body2.error) return body2.error;
+      const clash = list2.rows.find((r) => r?.name === name);
+      const pv2 = { action: "create", body: body2, ...clash ? { alreadyExists: { id: idOf2(clash), name } } : {} };
+      if (clash) return failWith(fail(CODES.VALIDATION_FAILED, `a ${K.label} named '${name}' already exists (id ${idOf2(clash)})`, "Reuse it or pick another name. Nothing was written."), { preview: pv2 });
+      if (args.confirm !== true) return preview(`${K.label} create`, pv2);
+      const cr = await gw.call("POST", `/locations/${loc}/${K.path}`, body2);
+      if (!cr.ok) return fromHttp(cr.status, cr.json);
+      const ent = cr.json?.[K.one] ?? cr.json;
+      const id = idOf2(ent);
+      if (!id) return failWith(fail(CODES.ENGINE_ABORT, "the create answered without an id.", "Check the list before retrying; do not re-send blindly."), { response: cr.json });
+      const back2 = await settle(() => listKind(gw, loc, kind), (rows) => rows.some((r) => idOf2(r) === id && r?.name === name), sleep);
+      if (back2.error) return back2.error;
+      if (!back2.settled) return failWith(fail(CODES.ENGINE_ABORT, `created ${id} but it is not in the list after ${back2.reads} reads (accepted is not applied).`, "Read the list again before acting on it."), { id, name });
+      return ok({ action: "create", id, name, readBacks: back2.reads });
+    }
+    const nb = needName(args.expectedName, "expectedName");
+    if (nb) return nb;
+    if (!args.id) return fail(CODES.VALIDATION_FAILED, "id is required for update and delete", "Take it from the list.");
+    const why = proveTarget3(list2.rows, args.id, args.expectedName);
+    if (why) return fail(CODES.VALIDATION_FAILED, `target not proven: ${why}`, "Pass the exact id and current name from the list. Nothing was written.");
+    if (args.action === "update") {
+      const set2 = bodyOf(args, args.name === void 0 ? void 0 : normalize(args.name), true);
+      if (set2.error) return set2.error;
+      if (!Object.keys(set2).length) return fail(CODES.VALIDATION_FAILED, "nothing to change", "Pass name (and value for a custom value).");
+      if (set2.name !== void 0 && set2.name !== args.expectedName && list2.rows.some((r) => r?.name === set2.name)) return fail(CODES.VALIDATION_FAILED, `a ${K.label} named '${set2.name}' already exists`, "Pick another name. Nothing was written.");
+      const pv2 = { action: "update", id: args.id, from: Object.fromEntries(Object.keys(set2).map((k) => [k, list2.rows.find((r) => idOf2(r) === args.id)?.[k]])), to: set2 };
+      if (args.confirm !== true) return preview(`${K.label} update`, pv2);
+      const put = await gw.call("PUT", `/locations/${loc}/${K.path}/${args.id}`, set2);
+      if (!put.ok) return fromHttp(put.status, put.json);
+      const back2 = await settle(() => listKind(gw, loc, kind), (rows) => {
+        const row = rows.find((r) => idOf2(r) === args.id);
+        return !!row && Object.entries(set2).every(([k, v]) => row[k] === v);
+      }, sleep);
+      if (back2.error) return back2.error;
+      if (!back2.settled) return failWith(fail(CODES.ENGINE_ABORT, `the update answered ${put.status} but the list does not show it after ${back2.reads} reads (accepted is not applied).`, "Read the row again before retrying."), { id: args.id, set: set2 });
+      return ok({ action: "update", id: args.id, applied: set2, readBacks: back2.reads });
+    }
+    if (args.action !== "delete") return fail(CODES.VALIDATION_FAILED, "action must be create, update or delete", "Pick one.");
+    const pv = { action: "delete", id: args.id, name: args.expectedName };
+    if (args.confirm !== true) return preview(`${K.label} delete`, pv);
+    const del = await gw.call("DELETE", `/locations/${loc}/${K.path}/${args.id}`);
+    if (!del.ok) return fromHttp(del.status, del.json);
+    const back = await settle(() => listKind(gw, loc, kind), (rows) => !rows.some((r) => idOf2(r) === args.id), sleep);
+    if (back.error) return back.error;
+    if (!back.settled) return failWith(fail(CODES.ENGINE_ABORT, `the delete answered ${del.status} but the row is still listed after ${back.reads} reads.`, "Read the list later; never re-send the DELETE blindly."), { id: args.id });
+    return ok({ action: "delete", id: args.id, gone: true, readBacks: back.reads });
+  };
+  const manageSchema = (extra = {}) => schema2({
+    locationId: external_exports.string(),
+    action: external_exports.enum(["create", "update", "delete"]),
+    id: external_exports.string().optional(),
+    expectedName: external_exports.string().optional(),
+    name: external_exports.string().optional(),
+    ...extra,
+    confirm
+  });
+  const crud = (kind) => [
+    { method: "GET", path: `/locations/{loc}/${KINDS3[kind].path}`, origin: SERVICES6 },
+    { method: "POST", path: `/locations/{loc}/${KINDS3[kind].path}`, origin: SERVICES6 },
+    { method: "PUT", path: `/locations/{loc}/${KINDS3[kind].path}/{id}`, origin: SERVICES6 },
+    { method: "DELETE", path: `/locations/{loc}/${KINDS3[kind].path}/{id}`, origin: SERVICES6 }
+  ];
+  const listFolders2 = async (gw, loc) => {
+    const r = await gw.call("GET", `/locations/${loc}/customValues/search?documentType=folder`, void 0, { base: BACKEND5 });
+    if (!r.ok) return { error: fromHttp(r.status, r.json) };
+    if (!Array.isArray(r.json?.customValueFolders)) return { error: fail(CODES.ENGINE_ABORT, "the folder search answered with no customValueFolders array.", "Nothing was concluded; retry.") };
+    return { rows: r.json.customValueFolders };
+  };
+  const valueFolder = async (args, h) => {
+    const bad = checkIds3(args, "id");
+    if (bad) return bad;
+    const gw = be(args, h);
+    const loc = args.locationId;
+    const sleep = sleepOf(h);
+    const list2 = await listFolders2(gw, loc);
+    if (list2.error) return list2.error;
+    if (args.action === "create") {
+      const nb2 = needName(args.name, "name");
+      if (nb2) return nb2;
+      const body2 = { name: args.name, documentType: "folder" };
+      const clash = list2.rows.find((r) => r?.name === args.name);
+      if (clash) return failWith(fail(CODES.VALIDATION_FAILED, `a value folder named '${args.name}' already exists (id ${idOf2(clash)})`, "Reuse it. Nothing was written."), { preview: { action: "create", body: body2 } });
+      if (args.confirm !== true) return preview("value folder create", { action: "create", body: body2 });
+      const cr = await gw.call("POST", `/locations/${loc}/customValues`, body2, { base: BACKEND5 });
+      if (!cr.ok) return fromHttp(cr.status, cr.json);
+      const id = idOf2(cr.json?.customValue ?? cr.json);
+      if (!id) return failWith(fail(CODES.ENGINE_ABORT, "the folder create answered without an id.", "Check the folder list before retrying."), { response: cr.json });
+      const back2 = await settle(() => listFolders2(gw, loc), (rows) => rows.some((r) => idOf2(r) === id && r?.name === args.name), sleep);
+      if (back2.error) return back2.error;
+      if (!back2.settled) return failWith(fail(CODES.ENGINE_ABORT, `created folder ${id} but the folder search does not list it after ${back2.reads} reads.`, "Read it again before acting."), { id });
+      return ok({ action: "create", kind: "folder", id, name: args.name, readBacks: back2.reads });
+    }
+    if (args.action !== "delete") return fail(CODES.VALIDATION_FAILED, "a value folder takes create or delete", "Rename is not proven.");
+    const nb = needName(args.expectedName, "expectedName");
+    if (nb) return nb;
+    if (!args.id) return fail(CODES.VALIDATION_FAILED, "id is required for delete", "Take it from the folder search.");
+    const why = proveTarget3(list2.rows, args.id, args.expectedName);
+    if (why) return fail(CODES.VALIDATION_FAILED, `target not proven: ${why}`, "Nothing was written.");
+    if (args.confirm !== true) return preview("value folder delete", { action: "delete", id: args.id, name: args.expectedName });
+    const del = await gw.call("DELETE", `/locations/${loc}/customValues/${args.id}`, void 0, { base: BACKEND5 });
+    if (!del.ok) return fromHttp(del.status, del.json);
+    const back = await settle(() => listFolders2(gw, loc), (rows) => !rows.some((r) => idOf2(r) === args.id), sleep);
+    if (back.error) return back.error;
+    if (!back.settled) return failWith(fail(CODES.ENGINE_ABORT, `the folder delete answered ${del.status} but it is still listed after ${back.reads} reads.`, "Read later; never re-send the DELETE blindly."), { id: args.id });
+    return ok({ action: "delete", kind: "folder", id: args.id, gone: true, readBacks: back.reads });
+  };
+  return [
+    {
+      name: "list_tasks",
+      description: describe4("list_tasks", "Search the sub-account's tasks (POST /locations/{id}/tasks/search {limit, skip} on backend; a search, not a write) \u2014 risk: read."),
+      inputSchema: schema2({ locationId: external_exports.string(), limit: external_exports.number().int().min(1).max(100).default(10), skip: external_exports.number().int().min(0).default(0) }),
+      // a search, not a write (TSR/CRF): cleared read-only by reading this handler — its one route is the search
+      readOnly: true,
+      capabilities: [{ method: "POST", path: "/locations/{loc}/tasks/search", origin: BACKEND5 }],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds3(args);
+        if (bad) return bad;
+        const r = await be(args, h).call("POST", `/locations/${args.locationId}/tasks/search`, { limit: args.limit ?? 10, skip: args.skip ?? 0 }, { base: BACKEND5 });
+        if (!r.ok) return fromHttp(r.status, r.json);
+        const rows = r.json?.tasks;
+        if (!Array.isArray(rows)) return fail(CODES.ENGINE_ABORT, "the task search answered with no tasks array.", "Nothing was concluded; retry.");
+        return ok({ count: rows.length, skip: args.skip ?? 0, tasks: rows.map((t) => ({ id: idOf2(t), title: t.title, status: t.status, completed: t.completed, dueDate: t.dueDate, assignedTo: t.assignedTo, contactId: t.contactId })) });
+      }, args)
+    },
+    {
+      name: "get_location",
+      description: describe4("get_location", "Read the sub-account's location record (GET /locations/{id}), optionally its timezone list (GET /locations/{id}/timezones) and Labs feature flags (GET /labs/feature-flags/location/{id}) \u2014 risk: read."),
+      inputSchema: schema2({ locationId: external_exports.string(), timezones: external_exports.boolean().default(false), labs: external_exports.boolean().default(false) }),
+      capabilities: [
+        { method: "GET", path: "/locations/{loc}", origin: SERVICES6 },
+        { method: "GET", path: "/locations/{loc}/timezones", origin: SERVICES6 },
+        { method: "GET", path: "/labs/feature-flags/location/{loc}", origin: SERVICES6 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds3(args);
+        if (bad) return bad;
+        const gw = svc(args, h);
+        const loc = args.locationId;
+        const r = await gw.call("GET", `/locations/${loc}`);
+        if (!r.ok) return fromHttp(r.status, r.json);
+        const location = r.json?.location;
+        if (!location || typeof location !== "object") return fail(CODES.ENGINE_ABORT, "the location read carried no location.", "Nothing was concluded; retry.");
+        const out = { location };
+        if (args.timezones) {
+          const t = await gw.call("GET", `/locations/${loc}/timezones`);
+          out.timezones = t.ok ? t.json?.timeZones ?? null : { status: t.status };
+        }
+        if (args.labs) {
+          const l = await gw.call("GET", `/labs/feature-flags/location/${loc}`);
+          out.labs = l.ok ? l.json?.featureFlags?.location ?? null : { status: l.status };
+        }
+        return ok(out);
+      }, args)
+    },
+    {
+      name: "update_location",
+      description: describe4("update_location", "Set the sub-account's facebookUrl \u2014 the ONLY location key this tool writes (PUT /locations/{id} with {facebookUrl}), read back on a separate GET \u2014 risk: write. Preview unless confirm. Refuses if the read-back shows any change beyond facebookUrl, its social mirror and the nested dateUpdated stamps. Never re-sends server-managed objects. Other keys (timezone, business info, consent/compliance, messaging, settings, reseller) are not supported; calendar language is set_location_calendar_language."),
+      inputSchema: schema2({ locationId: external_exports.string(), facebookUrl: external_exports.string(), confirm }),
+      capabilities: [
+        { method: "GET", path: "/locations/{loc}", origin: SERVICES6 },
+        { method: "PUT", path: "/locations/{loc}", origin: SERVICES6 }
+      ],
+      handler: async (args, h) => guard2(async () => {
+        const bad = checkIds3(args);
+        if (bad) return bad;
+        const extra = Object.keys(args).filter((k) => !["locationId", "facebookUrl", "confirm"].includes(k));
+        if (extra.length) return fail(CODES.VALIDATION_FAILED, `update_location writes facebookUrl only (got ${extra.join(", ")})`, "Other location keys need their own set-restore record first.");
+        if (typeof args.facebookUrl !== "string") return fail(CODES.VALIDATION_FAILED, 'facebookUrl must be a string ("" clears it)', "Pass facebookUrl.");
+        if (args.facebookUrl !== "" && !/^https:\/\/[^\s]+$/.test(args.facebookUrl)) return fail(CODES.VALIDATION_FAILED, 'facebookUrl must be an https URL or ""', "Pass a full https URL.");
+        const gw = svc(args, h);
+        const path = `/locations/${args.locationId}`;
+        const r0 = await gw.call("GET", path);
+        if (!r0.ok) return fromHttp(r0.status, r0.json);
+        const pre = r0.json?.location;
+        if (!pre || !Object.prototype.hasOwnProperty.call(pre, "facebookUrl")) return fail(CODES.ENGINE_ABORT, "the location read has no facebookUrl key; a set would ADD a key.", "Nothing was written.");
+        const pv = { from: pre.facebookUrl, to: args.facebookUrl };
+        if (pre.facebookUrl === args.facebookUrl) return ok({ unchanged: true, facebookUrl: pre.facebookUrl });
+        if (args.confirm !== true) return preview("location facebookUrl", pv);
+        const put = await gw.call("PUT", path, { facebookUrl: args.facebookUrl });
+        if (!put.ok) return fromHttp(put.status, put.json);
+        const r1 = await gw.call("GET", path);
+        if (!r1.ok) return fromHttp(r1.status, r1.json);
+        const post = r1.json?.location;
+        if (post?.facebookUrl !== args.facebookUrl) return failWith(fail(CODES.ENGINE_ABORT, `the PUT answered ${put.status} but facebookUrl did not change (accepted is not applied).`, "Read the location again before retrying."), { preview: pv });
+        const other = unexpectedLocationChanges(pre, post);
+        if (other.length) return failWith(fail(CODES.ENGINE_ABORT, `facebookUrl changed, and so did: ${other.join(", ")}.`, "Those keys are named residue: check them in Settings \u2192 Business Profile. Do not re-send."), { preview: pv, unexpectedKeys: other });
+        return ok({ facebookUrl: post.facebookUrl, from: pre.facebookUrl, expectedSideEffects: ["social.facebookUrl", "nested dateUpdated"] });
+      }, args)
+    },
+    {
+      name: "manage_custom_field",
+      description: describe4("manage_custom_field", "Create, rename or delete one custom field (POST/PUT/DELETE /locations/{id}/customFields), read back on the list (re-reads for lag; never re-sends) \u2014 risk: write. Update and delete need the exact id AND current name. dataType is set at create and cannot change."),
+      inputSchema: manageSchema({ dataType: external_exports.string().optional() }),
+      capabilities: crud("field"),
+      handler: async (args, h) => guard2(() => manage("field", (a, name, upd) => {
+        if (upd) {
+          if (a.dataType !== void 0) return { error: fail(CODES.VALIDATION_FAILED, "dataType cannot change after create", "Create a new field instead.") };
+          return name === void 0 ? {} : { name };
+        }
+        if (a.dataType !== "TEXT") return { error: fail(CODES.VALIDATION_FAILED, "dataType must be TEXT (the only type proven live)", "Create other types in the app.") };
+        return { name, dataType: a.dataType };
+      })(args, h), args)
+    },
+    {
+      name: "manage_custom_value",
+      description: describe4("manage_custom_value", "Create, update or delete one custom value (POST/PUT/DELETE /locations/{id}/customValues), or create/delete a value FOLDER (folder:true; backend, read back on the folder search) \u2014 risk: write. Update and delete need the exact id AND current name."),
+      inputSchema: manageSchema({ value: external_exports.string().optional(), folder: external_exports.boolean().default(false) }),
+      capabilities: [
+        ...crud("value"),
+        { method: "GET", path: "/locations/{loc}/customValues/search", origin: BACKEND5 },
+        { method: "POST", path: "/locations/{loc}/customValues", origin: BACKEND5 },
+        { method: "DELETE", path: "/locations/{loc}/customValues/{id}", origin: BACKEND5 }
+      ],
+      handler: async (args, h) => guard2(() => args.folder ? valueFolder(args, h) : manage("value", (a, name, upd) => {
+        if (upd) {
+          const s = {};
+          if (name !== void 0) s.name = name;
+          if (a.value !== void 0) s.value = a.value;
+          return s;
+        }
+        if (typeof a.value !== "string") return { error: fail(CODES.VALIDATION_FAILED, "value is required", "Pass the value text.") };
+        return { name, value: a.value };
+      })(args, h), args)
+    },
+    {
+      name: "manage_tag",
+      description: describe4("manage_tag", "Create, rename or delete one tag (POST/PUT/DELETE /locations/{id}/tags), read back on the list \u2014 risk: write. Tags are stored lower-case: names are lower-cased before the write and matched lower-case. Update and delete need the exact id AND current name."),
+      inputSchema: manageSchema(),
+      capabilities: crud("tag"),
+      handler: async (args, h) => guard2(() => manage("tag", (a, name) => name === void 0 ? {} : { name }, (s) => s.toLowerCase())({ ...args, expectedName: args.expectedName?.toLowerCase() }, h), args)
+    }
+  ];
+}
+
 // core/page-seo.mjs
 init_define_BUILDER_VALIDATORS();
 init_define_CONTACT_FILTER_FIELDS();
@@ -144557,13 +149207,13 @@ function resolveRuntimeWindowDescriptors(capabilityIds, descriptors = AUDIT_CAPA
 }
 var runtimeWindowDescriptors = resolveRuntimeWindowDescriptors(RUNTIME_WINDOW_CAPABILITY_IDS);
 var AUDIT_CAPABILITY_VERSION = `sha256:${sha256Canonical(runtimeWindowDescriptors)}`;
-var rowsOf2 = (json2, ...keys) => {
+var rowsOf3 = (json2, ...keys) => {
   if (Array.isArray(json2)) return json2;
   if (!json2 || typeof json2 !== "object") return null;
   for (const key of keys) if (Array.isArray(json2[key])) return json2[key];
   return null;
 };
-var idOf = (row) => {
+var idOf3 = (row) => {
   const raw = row?._id ?? row?.id;
   if (raw === void 0 || raw === null || String(raw) === "") return null;
   return String(raw);
@@ -144571,7 +149221,7 @@ var idOf = (row) => {
 var makeRowKeyer = () => {
   const idlessOccurrences = /* @__PURE__ */ new Map();
   return (row) => {
-    const id = idOf(row);
+    const id = idOf3(row);
     if (id !== null) return `id:${id}`;
     const hash2 = contentHashOf(row);
     const occurrence = idlessOccurrences.get(hash2) ?? 0;
@@ -144902,8 +149552,8 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
     const notesResponse = await read("workflow_sticky_notes", entityBindings, { workflowId, locationId: boundLocationId });
     if (!notesResponse.ok) warnForFailure(notesResponse, "workflow_definition");
     const workflow = detail.ok ? detail.json : null;
-    const triggers = triggersResponse.ok ? rowsOf2(triggersResponse.json, "triggers", "data") : null;
-    const stickyNotes = notesResponse.ok ? rowsOf2(notesResponse.json, "data", "notes") : null;
+    const triggers = triggersResponse.ok ? rowsOf3(triggersResponse.json, "triggers", "data") : null;
+    const stickyNotes = notesResponse.ok ? rowsOf3(notesResponse.json, "data", "notes") : null;
     const definitionComplete = workflow !== null && triggers !== null && stickyNotes !== null;
     progress.definitionComplete = definitionComplete;
     if (detail.ok && workflow === null) warnForFailure(detail, "workflow_definition");
@@ -144981,7 +149631,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
     let logWalkStopped = false;
     let idlessWarned = false;
     const retainEvent = (row, contentHash, occurrence, timestamp, timestampField, unreadableTimestampFields) => {
-      const id = idOf(row);
+      const id = idOf3(row);
       const key = id === null ? `noid:${contentHash}#${occurrence}` : `content:${contentHash}`;
       if (eventKeys.has(key)) return;
       eventKeys.add(key);
@@ -145061,7 +149711,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
           logWalkStopped = true;
           return;
         }
-        const rows = rowsOf2(response.json, "logs", "data", "rows");
+        const rows = rowsOf3(response.json, "logs", "data", "rows");
         if (rows === null) {
           warn(RUNTIME_WINDOW_WARNINGS.COMPONENT_READ_FAILED, "runtime_events", "the execution-log response carried no readable row list");
           logWalkStopped = true;
@@ -145074,7 +149724,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
           const { timestamp, timestampField, unreadableTimestampFields } = readEventTime(row);
           const contentHash = contentHashOf(row);
           let occurrence = 0;
-          if (idOf(row) === null) {
+          if (idOf3(row) === null) {
             occurrence = idlessOccurrences.get(contentHash) ?? 0;
             idlessOccurrences.set(contentHash, occurrence + 1);
           }
@@ -145085,7 +149735,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
         }
         if (rows.length === 0 || eventKeys.size === before) break;
         const last = rows[rows.length - 1];
-        const nextId = idOf(last);
+        const nextId = idOf3(last);
         const nextCreatedAt = last?.createdAt ?? null;
         if (nextId === null || nextCreatedAt === null || String(nextCreatedAt) === "") {
           warn(
@@ -145121,7 +149771,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
     if (!countsResponse.ok) {
       warnForFailure(countsResponse, "per_step_counts");
     } else {
-      progress.perStepCounts = rowsOf2(countsResponse.json, "counts", "data", "rows");
+      progress.perStepCounts = rowsOf3(countsResponse.json, "counts", "data", "rows");
       if (progress.perStepCounts === null) {
         warn(RUNTIME_WINDOW_WARNINGS.COMPONENT_READ_FAILED, "per_step_counts", "the count-per-step response carried no readable count list");
       }
@@ -145152,7 +149802,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
         enrollmentsComplete = false;
         break;
       }
-      const batch = rowsOf2(response.json, "rows", "statuses", "data");
+      const batch = rowsOf3(response.json, "rows", "statuses", "data");
       if (batch === null) {
         warn(RUNTIME_WINDOW_WARNINGS.COMPONENT_READ_FAILED, "enrollments", "the enrollment response carried no readable row list");
         enrollmentsComplete = false;
@@ -145167,7 +149817,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
         enrollmentKeys.add(key);
         enrollmentRows.push(row);
         added += 1;
-        if (idOf(row) === null && !enrollmentIdlessWarned) {
+        if (idOf3(row) === null && !enrollmentIdlessWarned) {
           enrollmentIdlessWarned = true;
           warn(
             RUNTIME_WINDOW_WARNINGS.ENROLLMENT_ROW_ID_MISSING,
@@ -145252,7 +149902,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
           roster.complete = false;
           break;
         }
-        const rows = rowsOf2(response.json, "rows", "data");
+        const rows = rowsOf3(response.json, "rows", "data");
         if (rows === null) {
           warn(RUNTIME_WINDOW_WARNINGS.COMPONENT_READ_FAILED, "step_rosters", "a step-roster response carried no readable row list");
           roster.complete = false;
@@ -145268,7 +149918,7 @@ async function collectWorkflowRuntimeWindow({ auditGateway, input } = {}) {
           if (rosterKeys.has(key)) continue;
           rosterKeys.add(key);
           roster.contacts.push(row);
-          if (idOf(row) === null && !rosterIdlessWarned) {
+          if (idOf3(row) === null && !rosterIdlessWarned) {
             rosterIdlessWarned = true;
             warn(
               RUNTIME_WINDOW_WARNINGS.STEP_ROSTER_ROW_ID_MISSING,
@@ -217519,7 +222169,7 @@ var unwrapId = (raw) => {
   }
   return null;
 };
-var idOf2 = (row) => {
+var idOf4 = (row) => {
   if (row === null || row === void 0) return null;
   for (const key of ["_id", "id"]) {
     const raw = unwrapId(row[key]);
@@ -217542,7 +222192,7 @@ var contentHashOf2 = (row) => {
 var makeRowKeyer2 = () => {
   const idlessOccurrences = /* @__PURE__ */ new Map();
   return (row) => {
-    const id = idOf2(row);
+    const id = idOf4(row);
     if (id !== null) return `id:${id}`;
     const hash2 = contentHashOf2(row);
     const occurrence = idlessOccurrences.get(hash2) ?? 0;
@@ -217808,7 +222458,7 @@ async function listWorkflowsComplete({ auditGateway, input } = {}) {
           );
           continue;
         }
-        const id = idOf2(row);
+        const id = idOf4(row);
         if (id === null) {
           warnAggregated(
             ROSTER_WARNINGS.ROSTER_ROW_ID_MISSING,
@@ -217918,9 +222568,9 @@ var readAgentRecord = (json2) => {
   if (!json2 || typeof json2 !== "object" || Array.isArray(json2)) return null;
   for (const key of ["agent", "employee", "data"]) {
     const nested = json2[key];
-    if (nested && typeof nested === "object" && !Array.isArray(nested) && idOf2(nested) !== null) return nested;
+    if (nested && typeof nested === "object" && !Array.isArray(nested) && idOf4(nested) !== null) return nested;
   }
-  return idOf2(json2) === null ? null : json2;
+  return idOf4(json2) === null ? null : json2;
 };
 async function getAiConfigurationBundle({ auditGateway, input } = {}) {
   const config2 = validateAiBundleInput(input);
@@ -218262,7 +222912,7 @@ async function getAiConfigurationBundle({ auditGateway, input } = {}) {
       let reServed = 0;
       for (const row of rows) {
         const key = keyer(row);
-        const id = idOf2(row);
+        const id = idOf4(row);
         if (seen.has(key)) {
           if (seenBeforePage !== null && seenBeforePage.has(key)) reServed += 1;
           if (id === null) continue;
@@ -218420,7 +223070,7 @@ async function getAiConfigurationBundle({ auditGateway, input } = {}) {
           reconcileTotal();
           break;
         }
-        const next = idOf2(rows[rows.length - 1]);
+        const next = idOf4(rows[rows.length - 1]);
         if (next === null || cursorsUsed.has(next)) {
           stuck("the next cursor is missing or was already sent");
           break;
@@ -218505,7 +223155,7 @@ async function getAiConfigurationBundle({ auditGateway, input } = {}) {
         );
         continue;
       }
-      const recordId = idOf2(record2);
+      const recordId = idOf4(record2);
       if (recordId !== item.id) {
         recordError(
           name,
@@ -219403,6 +224053,15 @@ var ENTITY_REGISTRY = [
     pick: (j) => recordsFrom(j?.data, j?.dispositions, j),
     project: (x) => ({ id: x.id || x._id, name: x.name ?? x.title }),
     resolver: { name: "callDisposition", match: (r) => [r.name], value: (r) => r.name }
+  },
+  // Businesses (Contacts → Companies). Listed for naming only, no resolver kind. The read was proven live on the
+  // services host (W9 P2 R run, 2026-11-30); the sweep reads backend like every row, and the plat-gaps E run proves
+  // that leg through this tool. A failed leg lands in `unreadable`, never as an empty account.
+  {
+    key: "businesses",
+    path: (loc) => `/businesses/?${q(loc)}`,
+    pick: (j) => recordsFrom(j?.businesses, j),
+    project: (x) => ({ id: x.id || x._id, name: x.name })
   }
 ];
 function registryResolvers(raw = {}) {
@@ -223265,14 +227924,14 @@ async function fetchEntities(gw) {
     }
     return null;
   };
-  const MAX_PAGES2 = 60;
+  const MAX_PAGES3 = 60;
   const readRow = async (e) => {
     if (!e.page) {
       const json2 = await read(e.key, e.path(loc));
       return json2 ? e.pick(json2).map(e.project) : [];
     }
     const rows = [], seen = /* @__PURE__ */ new Set();
-    for (let i = 0; i < MAX_PAGES2; i++) {
+    for (let i = 0; i < MAX_PAGES3; i++) {
       const json2 = await read(e.key, e.path(loc, { offset: i * e.page.limit, limit: e.page.limit }));
       if (!json2) break;
       const got = e.pick(json2).map(e.project);
@@ -224547,17 +229206,17 @@ function opsUseMarketplace(ops) {
 }
 function resolveTrigger(op, existing) {
   const list2 = existing ?? [];
-  const idOf3 = (t) => t.id ?? t._id;
+  const idOf5 = (t) => t.id ?? t._id;
   if (op.triggerId) {
-    const hit = list2.find((t) => idOf3(t) === op.triggerId);
-    if (!hit) throw new Error(`${op.op}: no trigger ${op.triggerId} on this workflow (have: ${list2.map(idOf3).join(", ") || "none"})`);
+    const hit = list2.find((t) => idOf5(t) === op.triggerId);
+    if (!hit) throw new Error(`${op.op}: no trigger ${op.triggerId} on this workflow (have: ${list2.map(idOf5).join(", ") || "none"})`);
     return hit;
   }
   if (!op.name && !op.type) throw new Error(`${op.op} needs a triggerId, or a name/type to match on`);
   const hits = list2.filter((t) => (op.name == null || t.name === op.name) && (op.type == null || t.type === op.type));
   const what = [op.name && `name '${op.name}'`, op.type && `type '${op.type}'`].filter(Boolean).join(" + ");
   if (!hits.length) throw new Error(`${op.op}: no trigger matching ${what} (have: ${list2.map((t) => `${t.name}/${t.type}`).join(", ") || "none"})`);
-  if (hits.length > 1) throw new Error(`${op.op}: ${hits.length} triggers match ${what} \u2014 pass an explicit triggerId (${hits.map(idOf3).join(", ")})`);
+  if (hits.length > 1) throw new Error(`${op.op}: ${hits.length} triggers match ${what} \u2014 pass an explicit triggerId (${hits.map(idOf5).join(", ")})`);
   return hits[0];
 }
 var isFlowEntry = (t) => t?.type === "conv_ai_trigger";
@@ -225517,7 +230176,7 @@ var TOP_LEVEL = ["name", "showInFunnel", "showInPieChart", "useOpportunityProbab
 var DERIVED = ["showInFunnel", "showInPieChart"];
 var NEW_STAGE_COLOR = "#64748B";
 var STAGE_PROPS = ["name", "stageWinProbability", "color", "showInFunnel", "showInPieChart"];
-var HEX = /^#[0-9A-Fa-f]{6}$/;
+var HEX2 = /^#[0-9A-Fa-f]{6}$/;
 var trimName = (s) => typeof s === "string" ? s.trim() : s;
 function planPipelineEdit(row, edit = {}) {
   const errors = [];
@@ -225582,7 +230241,7 @@ function planPipelineEdit(row, edit = {}) {
     if (typeof p2 !== "number" || !Number.isFinite(p2) || p2 < 0 || p2 > 100) {
       errors.push(`stage "${s.name}" needs stageWinProbability 0\u2013100 \u2014 GHL rewrites EVERY stage's probability to an even ramp when one is missing`);
     }
-    if (s.color !== void 0 && !HEX.test(String(s.color))) errors.push(`stage "${s.name}": color must be #RRGGBB (got ${s.color})`);
+    if (s.color !== void 0 && !HEX2.test(String(s.color))) errors.push(`stage "${s.name}": color must be #RRGGBB (got ${s.color})`);
   }
   for (const k of DERIVED) if (edit[k] !== void 0) {
     errors.push(`${k} at pipeline level is derived from the stages (true when any stage has it on, as the GHL UI sends it); set it per stage in updateStages / addStages instead`);
@@ -225913,11 +230572,11 @@ function resolveTargets(ids, locations) {
 }
 function manifestIndex(prefetch) {
   const out = {};
-  const idOf3 = (row) => typeof row === "string" ? row : row?.id ?? row?._id ?? row?.value ?? null;
+  const idOf5 = (row) => typeof row === "string" ? row : row?.id ?? row?._id ?? row?.value ?? null;
   const walk4 = (node, category) => {
     if (Array.isArray(node)) {
       for (const row of node) {
-        const id = idOf3(row);
+        const id = idOf5(row);
         if (id) (out[category] ??= /* @__PURE__ */ new Set()).add(String(id));
         if (row && typeof row === "object") {
           for (const [k, v] of Object.entries(row)) if (Array.isArray(v)) walk4(v, category);
@@ -226945,12 +231604,12 @@ init_define_ENDPOINT_CATALOG();
 init_define_ENDPOINT_OVERLAY();
 init_define_FUNNEL_ELEMENTS();
 init_define_TOOL_CATALOG();
-var BACKEND5 = "https://backend.leadconnectorhq.com";
+var BACKEND6 = "https://backend.leadconnectorhq.com";
 var Credentials = class {
   constructor(api) {
     this.api = api;
     this.loc = api.loc;
-    this.C = `${BACKEND5}/certificates/locations/${api.loc}`;
+    this.C = `${BACKEND6}/certificates/locations/${api.loc}`;
   }
   req(...a) {
     return this.api.req(...a);
@@ -227322,13 +231981,13 @@ async function buildCourse({
   },
   requireAbsoluteMediaPaths = false
 }) {
-  const preview = previewCourseSpec(spec, { requireAbsoluteMediaPaths });
+  const preview2 = previewCourseSpec(spec, { requireAbsoluteMediaPaths });
   const built = { locationId: gw?.loc ?? null, chapters: [] };
   const verification = { problems: 0, checks: [] };
-  if (!preview.valid) {
+  if (!preview2.valid) {
     return {
       ok: false,
-      preview,
+      preview: preview2,
       built,
       verification,
       failurePhase: "validation",
@@ -227601,7 +232260,7 @@ async function buildCourse({
     }
     return {
       ok: verification.problems === 0,
-      preview,
+      preview: preview2,
       built,
       verification,
       failurePhase: verification.problems ? "verification" : null,
@@ -227611,7 +232270,7 @@ async function buildCourse({
   } catch (error51) {
     return {
       ok: false,
-      preview,
+      preview: preview2,
       built,
       verification,
       failurePhase,
@@ -230789,20 +235448,20 @@ async function executeDeployment({ gw, locationId, intent, confirm }) {
   } catch (e) {
     return { ok: false, code: "ENGINE_ABORT", detail: e.message };
   }
-  const preview = plan2;
-  if (plan2.refuse) return { ok: false, code: "VALIDATION_FAILED", detail: plan2.refuse, preview };
-  if (!confirm || plan2.action === "noop") return { ok: true, preview, confirmed: false };
+  const preview2 = plan2;
+  if (plan2.refuse) return { ok: false, code: "VALIDATION_FAILED", detail: plan2.refuse, preview: preview2 };
+  if (!confirm || plan2.action === "noop") return { ok: true, preview: preview2, confirmed: false };
   const w = await gw.call(plan2.method, plan2.path, plan2.body);
   if (!w?.ok) {
     const r12 = await gw.call("GET", list2);
     const verification2 = r12?.ok ? verifyDeployment(before, r12.json, intent, plan2.rowId) : null;
-    return { ok: false, http: w, preview, verification: verification2 };
+    return { ok: false, http: w, preview: preview2, verification: verification2 };
   }
   const createdId2 = plan2.action === "create" ? w.json?.id ?? w.json?._id ?? w.json?.data?.id : plan2.rowId;
   const r1 = await gw.call("GET", list2);
-  if (!r1?.ok) return { ok: false, code: "VERIFY_FAILED", detail: "the write was acknowledged but the table could not be re-read", preview, written: plan2.action };
+  if (!r1?.ok) return { ok: false, code: "VERIFY_FAILED", detail: "the write was acknowledged but the table could not be re-read", preview: preview2, written: plan2.action };
   const verification = verifyDeployment(before, r1.json, intent, createdId2);
-  return { ok: verification.verified, code: verification.verified ? void 0 : "VERIFY_FAILED", preview, written: plan2.action, verification };
+  return { ok: verification.verified, code: verification.verified ? void 0 : "VERIFY_FAILED", preview: preview2, written: plan2.action, verification };
 }
 
 // core/submit-action.mjs
@@ -232661,7 +237320,7 @@ var brandVoiceRow = (v) => ({
   updatedAt: v?.updatedAt ?? null,
   ...v && "isDefault" in v ? { isDefault: v.isDefault } : {}
 });
-var outwardTokenRefusal = (args, { kind, targetId, digest, preview, what }) => {
+var outwardTokenRefusal = (args, { kind, targetId, digest, preview: preview2, what }) => {
   if (args.confirm === true) return null;
   return withFailureData(
     fail(
@@ -232669,7 +237328,7 @@ var outwardTokenRefusal = (args, { kind, targetId, digest, preview, what }) => {
       `${what} preview is ready; no write was sent.`,
       "Call again with confirm:true to write. No token and no wait are needed."
     ),
-    { preview }
+    { preview: preview2 }
   );
 };
 function fromThrown(error51, { beforeWrite = false } = {}) {
@@ -233191,7 +237850,7 @@ async function editPage(args, deps, composeSection, { composeLeaf, popupIds, fon
   const appendedScope = { sectionIds: appendedIds, popupIds: new Set(report.filter((r) => r.op === "append-popup").map((r) => r.popupId)) };
   const stepType = (funnel?.steps ?? []).find((st) => st.id === args.stepId)?.type;
   const problems = auditPageData(pageData, { stepType });
-  const preview = {
+  const preview2 = {
     mode: "edit",
     target: target.step,
     pageId: args.pageId,
@@ -233209,7 +237868,7 @@ async function editPage(args, deps, composeSection, { composeLeaf, popupIds, fon
     note: args.publish === true ? "Writes a draft through autosave AND PUBLISHES it: the public page changes. Nothing outside the named ops changes." : "Writes a DRAFT through autosave. Nothing outside the named ops changes. A published page shows neither content nor SEO changes until it is published again (publish:true)."
   };
   if (args.confirm !== true) {
-    return withFailureData(fail(CODES.CONFIRM_REQUIRED, "Funnel page edit preview is ready; no write was sent.", "Repeat with confirm:true to autosave the edited draft."), decoratePageResult({ preview }, pageData));
+    return withFailureData(fail(CODES.CONFIRM_REQUIRED, "Funnel page edit preview is ready; no write was sent.", "Repeat with confirm:true to autosave the edited draft."), decoratePageResult({ preview: preview2 }, pageData));
   }
   let seoCheck = null;
   let recordWrite = null;
@@ -233246,7 +237905,7 @@ async function editPage(args, deps, composeSection, { composeLeaf, popupIds, fon
           `the SEO was written but the page record's ${drift.map((d) => d.key).join(" and ")} did not read back as sent`,
           "The page was probably renamed or moved between this call's read and its write (the SEO route writes name and url too). Re-read the page record and the step; restore the name/url if ours overwrote a concurrent change."
         ),
-        { ...preview, autosave: saved.status, readBack: { seo: seoCheck } }
+        { ...preview2, autosave: saved.status, readBack: { seo: seoCheck } }
       );
     }
   }
@@ -233260,7 +237919,7 @@ async function editPage(args, deps, composeSection, { composeLeaf, popupIds, fon
   );
   const checks = verifyEdits(settled.value ?? {}, report);
   const allApplied = checks.every((v) => v.applied ?? v.present ?? v.absent) && (seoCheck?.applied ?? true);
-  const out = { ...preview, autosave: saved.status, readBack: { checks, ...seoCheck ? { seo: seoCheck } : {}, attempts: settled.attempts }, stored: allApplied };
+  const out = { ...preview2, autosave: saved.status, readBack: { checks, ...seoCheck ? { seo: seoCheck } : {}, attempts: settled.attempts }, stored: allApplied };
   if (!allApplied) return withFailureData(fail(CODES.VERIFY_FAILED, "the autosave was accepted but at least one edit did not read back with its value", "data.readBack.checks names each op; the page-data read can lag, so re-read before re-writing."), out);
   if (args.publish === true) {
     if (typeof gw.uid !== "string" || gw.uid.trim() === "") return withFailureData(fail(CODES.VALIDATION_FAILED, "the edit is saved, but this credential carries no user id and publish-version requires one", "Publish from the builder."), out);
@@ -233357,7 +238016,7 @@ async function resolveRoute(args, deps) {
   };
 }
 var BLOG_SLUG_OK = (v) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(v ?? ""));
-async function listSites(args, deps) {
+async function listSites2(args, deps) {
   const walked = await walkFunnelList(deps, args.locationId);
   if (!walked.rows) return { locationId: args.locationId, funnelsChecked: false, warning: `The funnels list failed on BOTH rails (last status ${walked.res?.status ?? "unknown"}). Nothing is known about this location's documents \u2014 this is NOT an empty location.` };
   const q3 = String(args.search ?? "").toLowerCase();
@@ -233457,7 +238116,7 @@ async function createWorkflowFromVersion(args, deps, gw, wf) {
   if (taken.length)
     return withFailureData(fail(CODES.VALIDATION_FAILED, `a workflow named "${newName}" already exists on this location. Nothing was written.`, "Pick a name no workflow carries."), { existing: taken });
   const templates = version2.workflowData.templates ?? [];
-  const preview = {
+  const preview2 = {
     mode: "createFromVersion",
     source: { workflowId: args.workflowId, name: wf.name, status: wf.status ?? null, currentVersion: wf.version ?? null },
     restoreVersion: version2.version ?? args.version,
@@ -233469,7 +238128,7 @@ async function createWorkflowFromVersion(args, deps, gw, wf) {
     note: "The source workflow is not written. Trigger ids are new; an inbound webhook trigger gets a NEW URL."
   };
   if (args.confirm !== true)
-    return withFailureData(fail(CODES.CONFIRM_REQUIRED, "Create-from-version preview is ready; no write was sent.", "Review data.preview, then repeat with confirm:true."), { preview });
+    return withFailureData(fail(CODES.CONFIRM_REQUIRED, "Create-from-version preview is ready; no write was sent.", "Review data.preview, then repeat with confirm:true."), { preview: preview2 });
   const progress = { workflowCreated: null, triggersCreated: [], documentSaved: false };
   const build = await (deps.orchestrate ?? orchestrate)({ name: newName, triggers: [], graph: [] }, gw, {});
   progress.workflowCreated = build?.wid ?? null;
@@ -233842,7 +238501,7 @@ async function setConvaiOutbound(args, deps) {
     class: "send",
     consequence: outboundConsequence(planned, sendCalls)
   } : null;
-  const preview = {
+  const preview2 = {
     calls: planned.calls,
     armedAfter: planned.armedAfter,
     arms: planned.arms,
@@ -233852,7 +238511,7 @@ async function setConvaiOutbound(args, deps) {
     ...numberCheck ? { numberCheck } : {},
     ...sendClass ? { sendClass: sendClassWithToken(sendClass, ackCtx) } : {}
   };
-  if (!planned.calls.length) return ok({ preview, written: [], note: "Outbound already matches what was asked; nothing was written." });
+  if (!planned.calls.length) return ok({ preview: preview2, written: [], note: "Outbound already matches what was asked; nothing was written." });
   if (args.confirm !== true) {
     return withFailureData(
       fail(
@@ -233860,11 +238519,11 @@ async function setConvaiOutbound(args, deps) {
         "Outbound preview is ready; only reads were made.",
         "Review data.preview.calls, armedAfter and consequence, then repeat with confirm:true." + (sendClass ? " This plan switches outbound ON (send-class): tell the human what data.preview.sendClass.consequence says and get their yes, then repeat with confirm:true AND acknowledge set to data.preview.sendClass.ackToken (bound to these exact calls)." : "")
       ),
-      { preview }
+      { preview: preview2 }
     );
   }
   const ackRefusal = requireSendAck(args, sendClass, ackCtx);
-  if (ackRefusal) return { ...ackRefusal, data: { ...ackRefusal.data, preview } };
+  if (ackRefusal) return { ...ackRefusal, data: { ...ackRefusal.data, preview: preview2 } };
   const landed = [];
   const brief = (c) => ({ method: c.method, path: c.path, effect: c.effect, ...c.type ? { type: c.type } : {} });
   const failedMidway = async (failure2, partial2) => {
@@ -233895,7 +238554,7 @@ async function setConvaiOutbound(args, deps) {
     const said = armState.armedAfter === true ? " After the calls that landed the agent IS ARMED (data.partialProgress.arms): it can start conversations on its own \u2014 switch it off (activate:false / the trigger enabled:false) if that is not wanted." : armState.armedAfter === null ? " Whether the agent is left armed is NOT KNOWN (data.partialProgress.armedAfter null): read it before anything else." : " The read-back shows the agent is not armed.";
     return withFailureData(
       { ...failure2, remediation: `${failure2.remediation ?? ""}${said}`.trim() },
-      { preview, partialProgress: { ...partial2, ...armState } }
+      { preview: preview2, partialProgress: { ...partial2, ...armState } }
     );
   };
   for (const [i, c] of planned.calls.entries()) {
@@ -233928,7 +238587,7 @@ async function setConvaiOutbound(args, deps) {
         `Every write answered 2xx, but the read-back failed: ${[back.configs.error, back.triggers.error].filter(Boolean).join("; ")}. The writes are NOT verified.`,
         "Re-read with a preview of the same request before anything else."
       ),
-      { preview, written: landed, mismatches: [{ object: "read-back", field: "readable", expected: true, actual: false }] }
+      { preview: preview2, written: landed, mismatches: [{ object: "read-back", field: "readable", expected: true, actual: false }] }
     );
   }
   const after = { configs: back.configs.rows, triggers: back.triggers.rows };
@@ -233997,14 +238656,14 @@ var TOOLS2 = [
     handler: async (args, deps) => guard(async () => {
       const { plan: plan2, refusal } = aiPlanOrRefusal("convai", args);
       if (refusal) return refusal;
-      const preview = aiPlanPreview(plan2);
+      const preview2 = aiPlanPreview(plan2);
       if (args.confirm !== true) return withFailureData(fail(
         CODES.CONFIRM_REQUIRED,
         "Conversation AI agent preview is ready; no gateway call or write was made.",
         "Review data.preview, then repeat the same locationId and spec with confirm:true to create."
-      ), { preview });
+      ), { preview: preview2 });
       const report = await executeAgentPlan({ plan: plan2, gw: deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state }) });
-      const data2 = { preview, created: { agentId: report.agentId, actionIds: report.actionIds }, followUps: report.followUps, actions: report.actions, verification: report.verification };
+      const data2 = { preview: preview2, created: { agentId: report.agentId, actionIds: report.actionIds }, followUps: report.followUps, actions: report.actions, verification: report.verification };
       if (report.partialBuild) {
         data2.partialBuild = report.partialBuild;
         return withFailureData(fail(
@@ -234093,21 +238752,21 @@ var TOOLS2 = [
         );
       }
       const changingKeys = Object.keys(plan2.body).filter((k) => !plan2.collateralKeys.includes(k));
-      const preview = { body: plan2.body, changingKeys, collateralKeys: plan2.collateralKeys };
+      const preview2 = { body: plan2.body, changingKeys, collateralKeys: plan2.collateralKeys };
       const arming = await outboundArming({ gw, record: record2, spec: args.spec, locationId: args.locationId, agentId: args.agentId, path, body: plan2.body });
       if (arming) {
-        preview.arms = arming.arms;
-        if (arming.sendClass) preview.sendClass = sendClassWithToken(arming.sendClass, { method: "PUT", path, wireBody: plan2.body });
+        preview2.arms = arming.arms;
+        if (arming.sendClass) preview2.sendClass = sendClassWithToken(arming.sendClass, { method: "PUT", path, wireBody: plan2.body });
       }
       if (args.confirm !== true) {
         return withFailureData(fail(
           CODES.CONFIRM_REQUIRED,
           "Agent update preview is ready; no write was made.",
-          "Review data.preview.changingKeys and data.preview.collateralKeys, then repeat with confirm:true." + (preview.sendClass ? " This mode change can make the agent start conversations on its own (data.preview.arms): tell the human what data.preview.sendClass.consequence says and get their yes, then repeat with confirm:true AND acknowledge set to data.preview.sendClass.ackToken (required; it is bound to this exact PUT body)." : "")
-        ), { preview });
+          "Review data.preview.changingKeys and data.preview.collateralKeys, then repeat with confirm:true." + (preview2.sendClass ? " This mode change can make the agent start conversations on its own (data.preview.arms): tell the human what data.preview.sendClass.consequence says and get their yes, then repeat with confirm:true AND acknowledge set to data.preview.sendClass.ackToken (required; it is bound to this exact PUT body)." : "")
+        ), { preview: preview2 });
       }
       const ackRefusal = requireSendAck(args, arming?.sendClass ?? null, { method: "PUT", path, wireBody: plan2.body });
-      if (ackRefusal) return { ...ackRefusal, data: { ...ackRefusal.data, preview } };
+      if (ackRefusal) return { ...ackRefusal, data: { ...ackRefusal.data, preview: preview2 } };
       const writeOnly = new Set(plan2.writeOnlyKeys ?? []);
       const expected = {};
       for (const k of changingKeys) if (!writeOnly.has(k)) expected[k] = plan2.body[k];
@@ -234115,7 +238774,7 @@ var TOOLS2 = [
         plan: { update: { method: "PUT", path, body: plan2.body }, collateralKeys: plan2.collateralKeys, before: record2, expected },
         gw
       });
-      const data2 = { preview, verification: report.verification, collateral: report.collateral, promptOwner: plan2.promptOwner };
+      const data2 = { preview: preview2, verification: report.verification, collateral: report.collateral, promptOwner: plan2.promptOwner };
       return report.ok ? ok(data2) : withFailureData(fail(
         report.code ?? CODES.ENGINE_ABORT,
         report.detail ?? "The agent update did not verify.",
@@ -234136,14 +238795,14 @@ var TOOLS2 = [
     handler: async (args, deps) => guard(async () => {
       const { plan: plan2, refusal } = aiPlanOrRefusal("voiceai", args);
       if (refusal) return refusal;
-      const preview = { ...aiPlanPreview(plan2), defaults: voiceDefaultsNote(args.spec) };
+      const preview2 = { ...aiPlanPreview(plan2), defaults: voiceDefaultsNote(args.spec) };
       if (args.confirm !== true) return withFailureData(fail(
         CODES.CONFIRM_REQUIRED,
         "Voice AI agent preview is ready; no gateway call or write was made.",
         "Review data.preview, then repeat the same locationId and spec with confirm:true for a throwaway validation run."
-      ), { preview });
+      ), { preview: preview2 });
       const report = await executeAgentPlan({ plan: plan2, gw: deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state }) });
-      const data2 = { preview, created: { agentId: report.agentId, actionIds: report.actionIds }, followUps: report.followUps, actions: report.actions, verification: report.verification };
+      const data2 = { preview: preview2, created: { agentId: report.agentId, actionIds: report.actionIds }, followUps: report.followUps, actions: report.actions, verification: report.verification };
       return report.ok ? ok(data2) : withFailureData(fail(
         report.code,
         "Voice AI creation did not complete and verify.",
@@ -234182,17 +238841,17 @@ var TOOLS2 = [
           "The spec was rejected before any request was sent \u2014 nothing was written."
         );
       }
-      const preview = { agent: { id: args.agentId, name: before.agentName }, body: plan2.body };
+      const preview2 = { agent: { id: args.agentId, name: before.agentName }, body: plan2.body };
       if (args.confirm !== true) {
         return withFailureData(fail(
           CODES.CONFIRM_REQUIRED,
           "Voice AI update preview is ready; no write was made.",
           "Review data.preview.body, then repeat with confirm:true."
-        ), { preview });
+        ), { preview: preview2 });
       }
       const report = await executeVoiceAiUpdate({ plan: plan2, before, gw, serverMessage });
       const data2 = {
-        preview,
+        preview: preview2,
         verification: report.verification,
         collateral: report.collateral,
         ...report.written ? { written: report.written, restored: report.restored, values: report.values } : {},
@@ -234327,12 +238986,12 @@ var TOOLS2 = [
     handler: async (args, deps) => guard(async () => {
       const { plan: plan2, refusal } = aiPlanOrRefusal("studio", args);
       if (refusal) return refusal;
-      const preview = { ...aiPlanPreview(plan2), defaults: studioDefaultsNote(args.spec) };
+      const preview2 = { ...aiPlanPreview(plan2), defaults: studioDefaultsNote(args.spec) };
       if (args.confirm !== true) return withFailureData(fail(
         CODES.CONFIRM_REQUIRED,
         "Agent Studio preview is ready; no gateway call or write was made.",
         "Review data.preview (and data.preview.defaults), then repeat the same locationId, companyId, and spec with confirm:true for a throwaway validation run."
-      ), { preview });
+      ), { preview: preview2 });
       const gw = deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state });
       const labelled = scheduleTimezones(args.spec);
       if (labelled.length) {
@@ -234342,16 +239001,16 @@ var TOOLS2 = [
           "SCHEDULE_TIMEZONE_UNKNOWN",
           "This spec has a schedule trigger, and the location timezone could not be read \u2014 nothing was created.",
           "GHL runs a schedule in the location's own timezone. Read the location, then retry."
-        ), { preview });
+        ), { preview: preview2 });
         const bad = [...new Set(labelled.filter((z2) => z2 !== zone))];
         if (bad.length) return withFailureData(fail(
           "SCHEDULE_TIMEZONE_MISMATCH",
           `GHL runs a Managed Agent schedule in the LOCATION's timezone (${zone}) and ignores the trigger's timezone field (live 2026-09-28: a once-schedule labelled 17:30 "UTC" fired at 17:30 ${zone}). This spec labels a schedule ${bad.join(", ")} \u2014 nothing was created.`,
           `Write startDate/startTime as ${zone} wall-clock time and set timezone to "${zone}".`
-        ), { preview, locationTimezone: zone });
+        ), { preview: preview2, locationTimezone: zone });
       }
       const report = await executeAgentPlan({ plan: plan2, gw });
-      const data2 = { preview, created: { agentId: report.agentId, actionIds: report.actionIds }, followUps: report.followUps, actions: report.actions, verification: report.verification };
+      const data2 = { preview: preview2, created: { agentId: report.agentId, actionIds: report.actionIds }, followUps: report.followUps, actions: report.actions, verification: report.verification };
       if (report.awaitingInput) {
         const q3 = report.awaitingInput.questions;
         data2.awaitingInput = report.awaitingInput;
@@ -234431,7 +239090,7 @@ var TOOLS2 = [
     handler: async (args, deps) => guard(async () => {
       const intent = compileContactAiIntent(args);
       if (intent.error) return intent.error;
-      const preview = {
+      const preview2 = {
         method: "PUT",
         path: `${CONTACT_AI_CONFIGS_PATH}/{configId}`,
         configIdResolvedBy: `GET ${contactAiConfigQuery(args)}`,
@@ -234443,7 +239102,7 @@ var TOOLS2 = [
           CODES.CONFIRM_REQUIRED,
           "Per-contact Conversation AI toggle preview is ready; no gateway call and no write were made.",
           "Review data.preview, then repeat the same arguments with confirm:true to apply it."
-        ), { preview });
+        ), { preview: preview2 });
       }
       const gw = deps.makeGw({ loc: args.locationId, rail: "ai", state: deps.state });
       const configQuery = contactAiConfigQuery(args);
@@ -234458,7 +239117,7 @@ var TOOLS2 = [
             "the employeeConfigs read returned no config id, so there is no write route to take",
             "There is exactly one write route and it needs the id. Inspect data.before; nothing was written."
           ),
-          { preview, before }
+          { preview: preview2, before }
         );
       }
       partialProgress.write.attempted = true;
@@ -234473,16 +239132,16 @@ var TOOLS2 = [
         return withFailureData({
           ...write.failure,
           remediation: "URGENT: the toggle was attempted but not acknowledged, so this contact's bot may be in either state. Re-read with get_contact_ai_status before retrying."
-        }, { preview, before, partialProgress });
+        }, { preview: preview2, before, partialProgress });
       }
       if (!write.value.ok) {
-        return withFailureData(fromHttp(write.value.status, write.value.json), { preview, before, partialProgress });
+        return withFailureData(fromHttp(write.value.status, write.value.json), { preview: preview2, before, partialProgress });
       }
       partialProgress.write.acknowledged = true;
       const readAfter = await gw.call("GET", configQuery, void 0, { base: AI_BASE3 });
       if (!readAfter.ok) {
         return withFailureData(fromHttp(readAfter.status, readAfter.json), {
-          preview,
+          preview: preview2,
           before,
           partialProgress,
           note: "The write was acknowledged but could not be verified \u2014 the observed state is unknown."
@@ -234500,7 +239159,7 @@ var TOOLS2 = [
       if (!intent.expectSleeping && sleeping) {
         mismatches.push(`no reactivation was requested but sleepingTill came back as ${after.sleepingTill}`);
       }
-      const data2 = { preview, before, after, partialProgress, applied: mismatches.length === 0, mismatches };
+      const data2 = { preview: preview2, before, after, partialProgress, applied: mismatches.length === 0, mismatches };
       return data2.applied ? ok(data2) : withFailureData(
         fail(
           CODES.ENGINE_ABORT,
@@ -236078,9 +240737,9 @@ var TOOLS2 = [
           { versionSteps: targetSteps, currentSteps }
         );
       const diff = diffVersion(wf, version2, before.triggers);
-      const preview = { workflowId: args.workflowId, name: wf.name, restoreVersion: version2.version ?? args.version, versionStatus: version2.status ?? null, currentVersion: wf.version ?? null, steps: { target: targetSteps, current: currentSteps }, landsAs: "draft", diff };
+      const preview2 = { workflowId: args.workflowId, name: wf.name, restoreVersion: version2.version ?? args.version, versionStatus: version2.status ?? null, currentVersion: wf.version ?? null, steps: { target: targetSteps, current: currentSteps }, landsAs: "draft", diff };
       if (args.confirm !== true)
-        return withFailureData(fail(CODES.CONFIRM_REQUIRED, "Restore preview is ready; no write was sent.", "Review data.preview (steps added/removed/changed, triggers, settings), then repeat with confirm:true."), { preview });
+        return withFailureData(fail(CODES.CONFIRM_REQUIRED, "Restore preview is ready; no write was sent.", "Review data.preview (steps added/removed/changed, triggers, settings), then repeat with confirm:true."), { preview: preview2 });
       const userId = wf.updatedBy ?? null;
       const progress = { triggersDeleted: [], triggersCreated: [], documentSaved: false };
       for (const t of before.triggers) {
@@ -237045,7 +241704,7 @@ var TOOLS2 = [
     name: "list_account_entities",
     description: describe3(
       "list_account_entities",
-      "Sweep the account objects a workflow spec may name: pipelines (+stages), calendars, users, forms, custom fields (all models), AI agents, workflows, custom values, trigger links, membership offers + products, SMS/WhatsApp templates, email-builder templates, store products, coupons, phone numbers, funnels, Facebook pages, document templates, custom-object schemas, EVENTS and event tickets, opportunity LOST REASONS and call DISPOSITIONS \u2014 the same entity kinds the build resolver uses. One row per kind in engine/entities.mjs, so the list here cannot drift from what the sweep actually returns. A leg that FAILED is listed in `unreadable` as {key, status}: a key that is [] AND listed there was not read; a key that is [] and not listed is genuinely empty."
+      "Sweep the account objects a workflow spec may name: pipelines (+stages), calendars, users, forms, custom fields (all models), AI agents, workflows, custom values, trigger links, membership offers + products, SMS/WhatsApp templates, email-builder templates, store products, coupons, phone numbers, funnels, Facebook pages, document templates, custom-object schemas, EVENTS and event tickets, opportunity LOST REASONS, BUSINESSES and call DISPOSITIONS \u2014 the same entity kinds the build resolver uses. One row per kind in engine/entities.mjs, so the list here cannot drift from what the sweep actually returns. A leg that FAILED is listed in `unreadable` as {key, status}: a key that is [] AND listed there was not read; a key that is [] and not listed is genuinely empty."
     ),
     inputSchema: schema({ locationId: external_exports.string() }),
     capabilities: [
@@ -237081,7 +241740,8 @@ var TOOLS2 = [
       { method: "GET", path: "/phone-system/numbers" },
       { method: "GET", path: "/products/" },
       { method: "GET", path: "/proposals/templates" },
-      { method: "GET", path: "/workflow/{loc}/list" }
+      { method: "GET", path: "/workflow/{loc}/list" },
+      { method: "GET", path: "/businesses/" }
     ],
     handler: async (args, deps) => guard(async () => {
       const gw = deps.makeGw({ loc: args.locationId, state: deps.state });
@@ -237238,19 +241898,19 @@ var TOOLS2 = [
     handler: async (args, deps) => guard(async () => {
       const { award, ...specRest } = args.spec;
       const courseSpec = { ...specRest, ...award !== void 0 ? { credential: award } : {}, locationId: args.locationId };
-      const preview = previewCourseSpec(courseSpec, { requireAbsoluteMediaPaths: true });
-      if (award !== void 0 && preview.wouldCreate && "credential" in preview.wouldCreate) {
-        preview.wouldCreate.award = preview.wouldCreate.credential;
-        delete preview.wouldCreate.credential;
+      const preview2 = previewCourseSpec(courseSpec, { requireAbsoluteMediaPaths: true });
+      if (award !== void 0 && preview2.wouldCreate && "credential" in preview2.wouldCreate) {
+        preview2.wouldCreate.award = preview2.wouldCreate.credential;
+        delete preview2.wouldCreate.credential;
       }
-      if (!preview.valid) {
+      if (!preview2.valid) {
         return withFailureData(
           fail(
             CODES.VALIDATION_FAILED,
-            `Course spec invalid: ${preview.errors.join("; ")}`,
+            `Course spec invalid: ${preview2.errors.join("; ")}`,
             "Correct the spec using skills/ghl-memberships/references/course-spec.md, then request a fresh preview."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       if (args.confirm !== true) {
@@ -237260,7 +241920,7 @@ var TOOLS2 = [
             "Course build preview is ready; no account call or write was made.",
             "Review data.preview, then repeat the same locationId and spec with confirm:true to build."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const gw = deps.makeGw({ loc: args.locationId, state: deps.state });
@@ -237270,7 +241930,7 @@ var TOOLS2 = [
         requireAbsoluteMediaPaths: true
       });
       const data2 = {
-        preview,
+        preview: preview2,
         ...award !== void 0 ? { award } : {},
         created: report.built,
         verification: report.verification,
@@ -237901,7 +242561,7 @@ var TOOLS2 = [
           const existingNames = recordsFrom2(tagResponse.json, "tags").map((tag) => tag.name);
           tagsToCreate = missingTags(neededTags, existingNames);
         }
-        const preview = editPreview(
+        const preview2 = editPreview(
           args.ops,
           beforeTemplates,
           templates,
@@ -237912,23 +242572,23 @@ var TOOLS2 = [
           fresh.status,
           opResults
         );
-        preview.previewToken = freshToken;
+        preview2.previewToken = freshToken;
         if (settingsPatch) {
-          preview.settings = Object.fromEntries(Object.keys(settingsPatch).map((k) => [k, k === "statsView" ? commitBody.meta?.statsView ?? false : commitBody[k]]));
+          preview2.settings = Object.fromEntries(Object.keys(settingsPatch).map((k) => [k, k === "statsView" ? commitBody.meta?.statsView ?? false : commitBody[k]]));
         }
-        if (stickyPlan.length) preview.stickyNotes = stickyPlan.map(({ op, method, path, body: body2 }) => ({ op, method, path, color: body2.color, chars: body2.content?.length }));
-        if (notePlan) preview.workflowNote = { method: notePlan.method, path: notePlan.path, chars: notePlan.body.content.length, clears: notePlan.body.content === "", bumpsVersion: true };
-        if (parkedOnDeletedSteps.length) preview.parkedOnDeletedSteps = parkedOnDeletedSteps;
-        if (parkedOnTouchedSteps.length) preview.parkedOnTouchedSteps = parkedOnTouchedSteps;
-        if (assetPreflight) preview.assetPreflight = assetPreflight;
-        preview.validation = validation.report;
-        if (customCodeTests.length) preview.customCodeTests = customCodeTests;
-        if (readiness.length) preview.readiness = readiness;
+        if (stickyPlan.length) preview2.stickyNotes = stickyPlan.map(({ op, method, path, body: body2 }) => ({ op, method, path, color: body2.color, chars: body2.content?.length }));
+        if (notePlan) preview2.workflowNote = { method: notePlan.method, path: notePlan.path, chars: notePlan.body.content.length, clears: notePlan.body.content === "", bumpsVersion: true };
+        if (parkedOnDeletedSteps.length) preview2.parkedOnDeletedSteps = parkedOnDeletedSteps;
+        if (parkedOnTouchedSteps.length) preview2.parkedOnTouchedSteps = parkedOnTouchedSteps;
+        if (assetPreflight) preview2.assetPreflight = assetPreflight;
+        preview2.validation = validation.report;
+        if (customCodeTests.length) preview2.customCodeTests = customCodeTests;
+        if (readiness.length) preview2.readiness = readiness;
         if (schemaViolations.length) {
-          preview.schemaViolations = schemaViolations;
-          preview.schemaViolationsNote = `GHL's own action schema would show "Resolve ${schemaViolations.length} Errors" on this document. These are not refused by the server \u2014 it stores an over-cap or malformed value verbatim \u2014 so they will not stop the write; the builder will show them to whoever opens the workflow.`;
+          preview2.schemaViolations = schemaViolations;
+          preview2.schemaViolationsNote = `GHL's own action schema would show "Resolve ${schemaViolations.length} Errors" on this document. These are not refused by the server \u2014 it stores an over-cap or malformed value verbatim \u2014 so they will not stop the write; the builder will show them to whoever opens the workflow.`;
         }
-        if (wouldRefuse.length) preview.wouldRefuse = wouldRefuse;
+        if (wouldRefuse.length) preview2.wouldRefuse = wouldRefuse;
         if (args.confirm !== true) {
           return withFailureData(
             fail(
@@ -237936,7 +242596,7 @@ var TOOLS2 = [
               wouldRefuse.length ? `Edit preview is ready; no writes were sent. On confirm this edit WOULD BE REFUSED by: ${wouldRefuse.map((w) => w.gate).join(", ")} (see data.preview.wouldRefuse).` : "Edit preview is ready; no writes were sent.",
               wouldRefuse.length ? "Fix what data.preview.wouldRefuse names (or use the hatch it names, if the finding is one you intend), then preview again." : "Review data.preview, then repeat the same request with confirm:true to commit."
             ),
-            { preview, warnings }
+            { preview: preview2, warnings }
           );
         }
         const partialProgress = {
@@ -237978,7 +242638,7 @@ var TOOLS2 = [
         const partialFailure = (failure2, failurePhase, note, extraData = {}) => {
           partialProgress.failurePhase = failurePhase;
           return editWriteFailure(failure2, {
-            preview,
+            preview: preview2,
             createdTags: partialProgress.tags.created,
             triggerChangesApplied: partialProgress.triggerWrites.applied,
             warnings,
@@ -238161,8 +242821,8 @@ var TOOLS2 = [
           workflowId: args.workflowId,
           status: roundTripResponse.json?.status,
           stepCount: { before: beforeTemplates.length, after: gotTemplates.length },
-          idsAdded: preview.idsAdded,
-          idsRemoved: preview.idsRemoved,
+          idsAdded: preview2.idsAdded,
+          idsRemoved: preview2.idsRemoved,
           diff,
           createdTags: partialProgress.tags.created,
           triggerChangesApplied: partialProgress.triggerWrites.applied,
@@ -238531,7 +243191,7 @@ var TOOLS2 = [
       if (validation.refusal) return validation.refusal;
       const triggerDifferences = specTriggers ? specTriggerDifferences(specTriggers, gateTriggers) : null;
       if (triggerDifferences?.length) warnings.push(`TRIGGERS_NOT_WRITTEN: ${triggerDifferences.length} trigger difference(s) between the spec and the workflow; see preview.triggerDifferences.`);
-      const preview = {
+      const preview2 = {
         validation: validation.report,
         diff,
         ...triggerDifferences ? { triggerDifferences } : {},
@@ -238546,15 +243206,15 @@ var TOOLS2 = [
         ...readiness.length ? { readiness } : {}
       };
       if (schemaViolations.length) {
-        preview.schemaViolations = schemaViolations;
-        preview.schemaViolationsNote = `GHL's own action schema would show "Resolve ${schemaViolations.length} Errors" on this document. These are not refused by the server \u2014 it stores an over-cap or malformed value verbatim \u2014 so they will not stop the write; the builder will show them to whoever opens the workflow.`;
+        preview2.schemaViolations = schemaViolations;
+        preview2.schemaViolationsNote = `GHL's own action schema would show "Resolve ${schemaViolations.length} Errors" on this document. These are not refused by the server \u2014 it stores an over-cap or malformed value verbatim \u2014 so they will not stop the write; the builder will show them to whoever opens the workflow.`;
       }
       if (args.confirm !== true) {
         return withFailureData(fail(
           CODES.CONFIRM_REQUIRED,
           "Repair preview is ready; no write was made.",
           "Review data.preview.diff and data.preview.warnings, then repeat with confirm:true to write."
-        ), { preview });
+        ), { preview: preview2 });
       }
       const putResponse = await gw.call("PUT", workflowPath(args.locationId, args.workflowId), commitBody);
       if (!putResponse.ok) return fromHttp(putResponse.status, putResponse.json);
@@ -238564,7 +243224,7 @@ var TOOLS2 = [
           CODES.ENGINE_ABORT,
           "The repair PUT succeeded but the verification GET did not.",
           "Re-read the workflow and inspect the canvas before editing further."
-        ), { preview });
+        ), { preview: preview2 });
       }
       const gotTemplates = recordsFrom2(roundTripResponse.json?.workflowData?.templates);
       readCache(deps.state).write(args.locationId, args.workflowId, {
@@ -238777,7 +243437,7 @@ var TOOLS2 = [
         webhookReference
       });
       if (validation.refusal) return validation.refusal;
-      const preview = {
+      const preview2 = {
         validation: validation.report,
         ...publishWarnings.length ? { warnings: publishWarnings } : {},
         current: { status: current?.status ?? null, version: current?.version ?? null },
@@ -238800,7 +243460,7 @@ var TOOLS2 = [
             "Publish preview is ready; no write was sent.",
             "Call publish_workflow again with confirm:true to publish. The steps that send are in data.preview.outwardSteps."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const partialProgress = {
@@ -238820,7 +243480,7 @@ var TOOLS2 = [
       const publishPartialFailure = (failure2, failurePhase, note) => {
         partialProgress.failurePhase = failurePhase;
         const data3 = {
-          preview,
+          preview: preview2,
           partialProgress,
           publishedWithVersion,
           note
@@ -238995,11 +243655,11 @@ var TOOLS2 = [
       partialProgress.verification.inactiveTriggers = inactiveTriggers;
       const data2 = {
         workflowId: args.workflowId,
-        previous: preview.current,
+        previous: preview2.current,
         publishedWithVersion: body2.version,
         // What this publish turned on, in the result itself now that there is no separate preview call (2026-11-18).
-        outwardSteps: preview.outwardSteps,
-        triggerChanges: preview.changes.triggers,
+        outwardSteps: preview2.outwardSteps,
+        triggerChanges: preview2.changes.triggers,
         verify,
         // Carried onto the RESULT, not only the preview: someone who publishes with
         // allowValidationFailure skipped the preview, and the one place they will read is this.
@@ -239715,7 +244375,7 @@ var TOOLS2 = [
           ...found2.hit ? {} : { note: `The rename answered ${put.status}, but the folder list still shows the old name after ${found2.attempts} read-backs.` }
         });
       }
-      const preview = { creates: { name: args.name, parentId: args.parentId ?? null } };
+      const preview2 = { creates: { name: args.name, parentId: args.parentId ?? null } };
       if (args.confirm !== true) {
         return withFailureData(
           fail(
@@ -239723,7 +244383,7 @@ var TOOLS2 = [
             "Folder create preview is ready; no write was sent.",
             "Repeat the request with confirm:true to create it."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const created = await gw.call("POST", `/workflow/${loc}/directory`, {
@@ -239741,7 +244401,7 @@ var TOOLS2 = [
             "Folder create returned 2xx but no folder id.",
             "Run list_workflow_folders to see whether the folder was created before retrying \u2014 a retry would create a second one."
           ),
-          { preview, response: created.json ?? null }
+          { preview: preview2, response: created.json ?? null }
         );
       }
       const found = await gw.readBackUntil(async () => {
@@ -239788,7 +244448,7 @@ var TOOLS2 = [
       const source = sourceResponse.json;
       const sourceTriggers = await listWorkflowTriggers(gw, args.locationId, args.workflowId);
       const sourceTriggerCount = sourceTriggers.response.ok ? sourceTriggers.triggers.length : null;
-      const preview = {
+      const preview2 = {
         source: {
           id: args.workflowId,
           name: source?.name ?? null,
@@ -239806,7 +244466,7 @@ var TOOLS2 = [
             "Duplicate preview is ready; no write was sent.",
             "Review data.preview, then repeat the request with confirm:true to duplicate."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const created = await gw.call("POST", `/workflow/${loc}`, {
@@ -239823,7 +244483,7 @@ var TOOLS2 = [
             "Duplicate returned 2xx but no workflow id.",
             "Run list_workflows to see whether a copy was created before retrying \u2014 a retry would create a second one. Nothing is ever deleted for you."
           ),
-          { preview, response: created.json ?? null }
+          { preview: preview2, response: created.json ?? null }
         );
       }
       const cloneResponse = await getWorkflow(gw, args.locationId, newId);
@@ -239832,7 +244492,7 @@ var TOOLS2 = [
       const cloneTriggerList = cloneTriggers.response.ok ? cloneTriggers.triggers : [];
       return ok({
         workflowId: newId,
-        preview,
+        preview: preview2,
         workflow: clone5 ? {
           id: newId,
           name: clone5.name,
@@ -239920,7 +244580,7 @@ var TOOLS2 = [
         });
       }
       const published = subjects.filter((subject) => subject.status === "published");
-      const preview = { destination, moves: subjects, publishedCount: published.length };
+      const preview2 = { destination, moves: subjects, publishedCount: published.length };
       if (published.length && args.allowPublished !== true) {
         return withFailureData(
           fail(
@@ -239928,7 +244588,7 @@ var TOOLS2 = [
             `${published.length} of ${subjects.length} workflow(s) are PUBLISHED: ${published.map((subject) => `'${subject.name ?? subject.id}'`).join(", ")}. Nothing was moved.`,
             "Moving a live workflow reorganises production. Drop them from workflowIds, or pass allowPublished:true with confirm:true if the move is intended."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       if (args.confirm !== true) {
@@ -239938,7 +244598,7 @@ var TOOLS2 = [
             "Move preview is ready; no write was sent.",
             "Review data.preview \u2014 especially destination.name \u2014 then repeat the request with confirm:true."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const writes = [];
@@ -240051,7 +244711,7 @@ var TOOLS2 = [
           unchanged: nameBefore === r.name.trim()
         });
       }
-      const preview = { renames: plan2, toSend: plan2.filter((p2) => !p2.unchanged).length };
+      const preview2 = { renames: plan2, toSend: plan2.filter((p2) => !p2.unchanged).length };
       if (args.confirm !== true) {
         return withFailureData(
           fail(
@@ -240059,7 +244719,7 @@ var TOOLS2 = [
             "Rename preview is ready; no write was sent.",
             "Review data.preview.renames (old -> new), then repeat the request with confirm:true."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const results = [];
@@ -240204,7 +244864,7 @@ var TOOLS2 = [
       const before = await sameName();
       if (!before) return fail(CODES.ENGINE_ABORT, `the target's workflow list could not be read`, "Nothing was sent.");
       const templates = src.json?.workflowData?.templates ?? [];
-      const preview = {
+      const preview2 = {
         source: {
           locationId: args.locationId,
           workflowId: args.workflowId,
@@ -240224,7 +244884,7 @@ var TOOLS2 = [
         kind: "workflow_copy",
         targetId: args.workflowId,
         digest: digestOf({ target, version: src.json?.version ?? null, name }),
-        preview,
+        preview: preview2,
         what: "Copy"
       });
       if (copyGate) return copyGate;
@@ -240270,7 +244930,7 @@ var TOOLS2 = [
             `GHL's copy log marks this copy FAILED at step '${log.currentStep}'`,
             "Read data.copyLog.steps for GHL's own per-step messages. Nothing appeared in the target; fix the cause before sending again."
           ),
-          { preview, copyLog: { ...copyLog, steps: stepLog }, httpStatus: write.status, response: write.json ?? null }
+          { preview: preview2, copyLog: { ...copyLog, steps: stepLog }, httpStatus: write.status, response: write.json ?? null }
         );
       }
       if (!copyId) {
@@ -240280,7 +244940,7 @@ var TOOLS2 = [
             `GHL queued the copy, but no new workflow of that name appeared in the target within ${Math.round(poll.attempts * poll.intervalMs / 1e3)} s${copyLog ? ` (GHL's copy log: ${copyLog.result} at '${copyLog.currentStep}')` : ""}`,
             "It may still land: list the target's workflows by this name later. Do not re-send, or you may get two copies."
           ),
-          { preview, copyLog, httpStatus: write.status, response: write.json ?? null }
+          { preview: preview2, copyLog, httpStatus: write.status, response: write.json ?? null }
         );
       }
       const back = await getWorkflow(tgw, target, copyId);
@@ -240290,7 +244950,7 @@ var TOOLS2 = [
         status: back.json?.status ?? null,
         steps: (back.json?.workflowData?.templates ?? []).length
       } : { workflowId: copyId, readBack: back.status };
-      return ok({ preview, copied, stepsMatch: copied.steps === preview.source.steps, copyLog, response: write.json ?? null });
+      return ok({ preview: preview2, copied, stepsMatch: copied.steps === preview2.source.steps, copyLog, response: write.json ?? null });
     }, args)
   },
   // Custom-field FOLDERS. A different surface from everything above: the write lives on the
@@ -240356,7 +245016,7 @@ var TOOLS2 = [
       const existingList = await listFolders2(model);
       if (!existingList.response.ok) return fromHttp(existingList.response.status, existingList.response.json);
       const clash = existingList.folders.find((folder2) => folder2.name === args.name);
-      const preview = {
+      const preview2 = {
         creates: { name: args.name, model, documentType: "folder" },
         existingFolders: existingList.folders.map((folder2) => ({ id: folder2.id, name: folder2.name, model: folder2.model })),
         ...clash ? { alreadyExists: { id: clash.id, name: clash.name, model: clash.model } } : {}
@@ -240368,7 +245028,7 @@ var TOOLS2 = [
             `a ${model} custom-field folder named '${args.name}' already exists (id ${clash.id})`,
             "Folder names are unique per location. Reuse that id, or create the folder under a different name. Nothing was written."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       if (args.confirm !== true) {
@@ -240378,7 +245038,7 @@ var TOOLS2 = [
             "Custom-field folder preview is ready; no write was sent.",
             "Review data.preview, then repeat the request with confirm:true to create it."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const created = await gw.call(
@@ -240396,7 +245056,7 @@ var TOOLS2 = [
               `a custom-field folder named '${args.name}' already exists (id ${existingId})`,
               "Folder names are unique per location. Reuse that id, or pick a different name."
             ),
-            { preview, existingId }
+            { preview: preview2, existingId }
           );
         }
         return fromHttp(created.status, created.json);
@@ -240410,7 +245070,7 @@ var TOOLS2 = [
             "Folder create returned 2xx but no folder record.",
             "Re-read the custom-field folders before retrying \u2014 a retry would attempt a second folder of the same name."
           ),
-          { preview, response: created.json ?? null }
+          { preview: preview2, response: created.json ?? null }
         );
       }
       const after = await listFolders2(model);
@@ -240585,10 +245245,10 @@ var TOOLS2 = [
           "No preview or write was produced. Re-read the parked roster after the upstream response is repaired."
         );
       }
-      const preview = fastForwardPreview(selectedRows, selector, args);
+      const preview2 = fastForwardPreview(selectedRows, selector, args);
       const workflowStatus = await readWorkflowStatus(gw, args.locationId, args.workflowId);
       if (workflowStatus && workflowStatus !== "published") {
-        preview.warning = `The workflow is '${workflowStatus}', not published: GHL accepts a requeue on a draft and moves nobody. Publish it first if the move must happen; the result reports what actually left the step.`;
+        preview2.warning = `The workflow is '${workflowStatus}', not published: GHL accepts a requeue on a draft and moves nobody. Publish it first if the move must happen; the result reports what actually left the step.`;
       }
       if (args.confirm !== true) {
         return withFailureData(
@@ -240597,28 +245257,28 @@ var TOOLS2 = [
             "Fast-forward preview is ready; no write was sent.",
             "Review data.preview, then repeat the same selector with confirm:true to move these enrollments."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const ffGate = outwardTokenRefusal(args, {
         kind: "fast_forward",
         targetId: args.workflowId,
-        digest: digestOf({ stepId: args.stepId, previewToken: preview.previewToken }),
-        preview,
+        digest: digestOf({ stepId: args.stepId, previewToken: preview2.previewToken }),
+        preview: preview2,
         what: "Fast-forward"
       });
       if (ffGate) return ffGate;
-      if (typeof args.previewToken !== "string" || args.previewToken !== preview.previewToken) {
+      if (typeof args.previewToken !== "string" || args.previewToken !== preview2.previewToken) {
         return withFailureData(
           fail(
             CODES.PREVIEW_STALE,
             "Fast-forward confirmation was refused because its preview token is missing or no longer matches the current parked roster.",
             "Review data.preview, then reconfirm with its fresh previewToken. No write was sent."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
-      const statusIds = preview.statusIds;
+      const statusIds = preview2.statusIds;
       const partialProgress = {
         write: {
           phase: "requeue",
@@ -240672,7 +245332,7 @@ var TOOLS2 = [
         statusIdsStillParked: readBack.stillParked,
         verified: readBack.verified,
         ...workflowStatus ? { workflowStatus } : {},
-        ...preview.warning ? { warning: preview.warning } : {},
+        ...preview2.warning ? { warning: preview2.warning } : {},
         ...readBack.verified && readBack.stillParked.length ? { note: `GHL accepted ${statusIds.length} but ${readBack.stillParked.length} still sit at this step after ${readBack.polls} reads.` } : {},
         ...readBack.verified ? {} : { note: `The requeue was accepted but the step could not be re-read (${readBack.error}); moved is unverified.` },
         partialProgress,
@@ -240969,7 +245629,7 @@ var TOOLS2 = [
       if (args.route) return ok(await resolveRoute(args, deps));
       if (args.countdownTimers === true || args.countdownTimerId) return ok(await countdownTimerAssets(args, deps));
       if (args.list !== true && !args.site) return fail(CODES.VALIDATION_FAILED, "site is required unless list:true (or route)", "Pass site (a domain, slug or name) to resolve one, list:true to list every document, or route {domain, path} for the owner of one public URL.");
-      if (args.list === true) return ok(await listSites(args, deps));
+      if (args.list === true) return ok(await listSites2(args, deps));
       const { api } = studioDeps(args, deps);
       const studio = (await api.listProjects()).json;
       const walked = await walkFunnelList(deps, args.locationId);
@@ -241815,7 +246475,7 @@ var TOOLS2 = [
           ...args.style ? { style: args.style } : {}
         }
       };
-      const preview = {
+      const preview2 = {
         creates: { name: args.name, productType: "form", source: args.source ?? "landing_page", parentId: args.parentId ?? null },
         document,
         fieldTags: grouped.fields.map((f) => f.tag),
@@ -241831,7 +246491,7 @@ var TOOLS2 = [
             "Form create preview is ready; no write was sent.",
             "Repeat with confirm:true to create it."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const created = await gw.call("POST", "/forms/", {
@@ -241850,7 +246510,7 @@ var TOOLS2 = [
             "Form create returned 2xx but no form id.",
             "Run list_forms before retrying \u2014 a retry would create a second form."
           ),
-          { preview, response: created.json ?? null }
+          { preview: preview2, response: created.json ?? null }
         );
       }
       const saved = await gw.readBackUntil(async () => {
@@ -241864,7 +246524,7 @@ var TOOLS2 = [
             `The form was created (${formId}) but every save attempt failed.`,
             "The form exists and is EMPTY. Do not create another \u2014 call update_form_data on this id."
           ),
-          { formId, preview, attempts: saved.attempts }
+          { formId, preview: preview2, attempts: saved.attempts }
         );
       }
       const want = grouped.fields.map((f) => f.tag).filter(Boolean);
@@ -241954,7 +246614,7 @@ var TOOLS2 = [
       for (const k of patch) after[k] = args[k];
       if (grouped?.address) after.address = grouped.address;
       const name = args.name ?? form.name;
-      const preview = {
+      const preview2 = {
         formId: args.formId,
         name,
         changes: patch.map((k) => ({
@@ -241976,7 +246636,7 @@ var TOOLS2 = [
             "Form update preview is ready; no write was sent.",
             "Repeat with confirm:true to apply it."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const flatMirror = Object.fromEntries(["fields", "formAction", "style"].filter((k) => form.formData?.[k] !== void 0 && after[k] !== void 0).map((k) => [k, after[k]]));
@@ -241998,9 +246658,9 @@ var TOOLS2 = [
         verified: Boolean(back.hit),
         readBackAttempts: back.attempts,
         fieldTags: back.hit?.tags ?? wantTags,
-        preservedKeys: preview.preservedKeys,
-        ...preview.completed ? { completed: preview.completed } : {},
-        ...preview.builderShape ? { builderShape: preview.builderShape } : {},
+        preservedKeys: preview2.preservedKeys,
+        ...preview2.completed ? { completed: preview2.completed } : {},
+        ...preview2.builderShape ? { builderShape: preview2.builderShape } : {},
         ...blank ? { blankSubmit: blank } : {},
         ...back.hit ? {} : { note: `Saved, but the change had not appeared after ${back.attempts} read-backs. Reads lag writes by seconds \u2014 read it again with get_form before re-sending.` }
       });
@@ -242457,7 +247117,7 @@ var TOOLS2 = [
         selectedAssets: args.selectedAssets,
         exemptClone: []
       };
-      const preview = {
+      const preview2 = {
         endpoint: "POST /snapshots-appengine/v2/snapshots (NOT /snapshots/create)",
         creates: body2,
         requestedAssets: check2.requested,
@@ -242468,7 +247128,7 @@ var TOOLS2 = [
       if (args.confirm !== true) {
         return withFailureData(
           fail(CODES.CONFIRM_REQUIRED, "Snapshot create preview is ready; no write was sent.", "Repeat with confirm:true to create it."),
-          { preview }
+          { preview: preview2 }
         );
       }
       const created = await gw.call("POST", `/snapshots-appengine/v2/snapshots?companyId=${encodeURIComponent(companyId)}`, body2);
@@ -242481,7 +247141,7 @@ var TOOLS2 = [
             "the create returned 2xx but no snapshot id.",
             "Run list_snapshots before retrying \u2014 a retry would create a second snapshot on the agency."
           ),
-          { preview, response: created.json ?? null }
+          { preview: preview2, response: created.json ?? null }
         );
       }
       const back = await gw.readBackUntil(async () => {
@@ -242529,7 +247189,7 @@ var TOOLS2 = [
       const companyId = await resolveCompanyId(gw, args.locationId);
       if (!companyId) return fail(CODES.VALIDATION_FAILED, "could not resolve the agency id for this sub-account", "See list_snapshots.");
       const body2 = { extras: { selectedAssets: args.selectedAssets, exemptClone: args.exemptClone ?? [] } };
-      const preview = {
+      const preview2 = {
         resends: body2,
         categories: Object.keys(args.selectedAssets),
         warning: "A refresh REPLACES the snapshot's contents. Anything not in the selection above will not be in it afterwards.",
@@ -242538,7 +247198,7 @@ var TOOLS2 = [
       if (args.confirm !== true) {
         return withFailureData(
           fail(CODES.CONFIRM_REQUIRED, "Snapshot refresh preview is ready; no write was sent.", "Repeat with confirm:true to refresh it."),
-          { preview }
+          { preview: preview2 }
         );
       }
       const r = await gw.call("POST", `/snapshots-appengine/v2/snapshots/${encodeURIComponent(args.snapshotId)}/refresh?companyId=${encodeURIComponent(companyId)}`, body2);
@@ -242650,7 +247310,7 @@ var TOOLS2 = [
           "Move them first with the board's bulk edit (Stage), then remove the empty stage here. Nothing was written."
         ), { affected });
       }
-      const preview = {
+      const preview2 = {
         pipeline: { id: row.id, name: row.name },
         changes: plan2.diff,
         cardsToMove: affected.filter((a) => a.cards > 0),
@@ -242661,7 +247321,7 @@ var TOOLS2 = [
           CODES.CONFIRM_REQUIRED,
           "Pipeline edit preview is ready; nothing was written.",
           "Review data.preview (changes, cards that will move), then repeat with confirm:true."
-        ), { preview });
+        ), { preview: preview2 });
       }
       const moved = [];
       for (const a of affected) {
@@ -242967,7 +247627,7 @@ var TOOLS2 = [
         ...matched == null ? { note: "the search preflight did not answer, so the match count is unknown. The create is unaffected." } : {}
       };
       const body2 = { locationId: args.locationId, listName: args.listName, filterSpecs, columns };
-      const preview = {
+      const preview2 = {
         creates: body2,
         nesting: "TWO levels \u2014 outer group whose children are groups. This is the whole point of the tool.",
         fieldStatus: graded,
@@ -242983,7 +247643,7 @@ var TOOLS2 = [
             "Smart list create preview is ready; no write was sent.",
             "Repeat with confirm:true to create it."
           ),
-          { preview }
+          { preview: preview2 }
         );
       }
       const created = await gw.call("POST", "/contacts/smartlist/", body2);
@@ -242996,7 +247656,7 @@ var TOOLS2 = [
             "the create returned 2xx but no smart list id.",
             "Run check_smart_lists before retrying \u2014 a retry would create a second list, and there is no delete on this rail."
           ),
-          { preview, response: created.json ?? null }
+          { preview: preview2, response: created.json ?? null }
         );
       }
       const back = await gw.readBackUntil(async () => {
@@ -243621,7 +248281,7 @@ var TOOLS2 = [
       }
       const nodeCount = pageData.sections.reduce((n, s) => n + s.elements.length + 1, 0);
       const cssBytes = pageData.sections.reduce((n, s) => n + s.general.sectionStyles.length, 0);
-      const preview = {
+      const preview2 = {
         sections: pageData.sections.length,
         nodes: nodeCount,
         compiledCssBytes: cssBytes,
@@ -243641,7 +248301,7 @@ var TOOLS2 = [
           if (pr.ok || pr.status === 404) {
             const stored = pr.ok ? pr.json : null;
             const k = keepStoredPageFields(structuredClone(pageData), stored, { popupsGiven: args.popups !== void 0, givenTypography: args.typography ?? {} });
-            Object.assign(preview, {
+            Object.assign(preview2, {
               kept: k.kept,
               ...k.kept.length ? { keptNote: keptNoteOf(k.kept) } : {},
               ...k.refused ? { wouldRefuse: k.refused } : {},
@@ -243657,7 +248317,7 @@ var TOOLS2 = [
             "Repeat with confirm:true to autosave the draft."
           ),
           // The compose preview names what a builder save would undo in this page (w7-2, bl-517), before any write.
-          decoratePageResult({ preview }, pageData, { customCss: args.pageStyles })
+          decoratePageResult({ preview: preview2 }, pageData, { customCss: args.pageStyles })
         );
       }
       if (args.publish === true) {
@@ -243665,7 +248325,7 @@ var TOOLS2 = [
           kind: "funnel_page_publish",
           targetId: args.pageId,
           digest: digestOf(pageData),
-          preview,
+          preview: preview2,
           what: "Funnel page publish"
         });
         if (pageGate) return pageGate;
@@ -243828,7 +248488,7 @@ var TOOLS2 = [
       return ok(decoratePageResult({
         pageId: args.pageId,
         autosave: saved.status,
-        ...preview,
+        ...preview2,
         readBack: { sections: storedIds.length, missingSections: missing, attempts: settledRead.attempts },
         stored: missing.length === 0,
         // fn-7: what this full build kept from the stored page (only fields with content), and the popups it replaced.
@@ -243942,8 +248602,8 @@ var TOOLS2 = [
         }
         const plan2 = planCreateFunnel({ kind: args.kind, name, locationId: args.locationId, companyId, description: args.description, webinar: args.webinar, formName, video, now: deps.nowMs?.(), folderId: args.folderId, blog: args.blog ? { urlSlug: args.blog.urlSlug, domainId: blogDomain?.id ?? blogDomain?._id } : void 0 });
         if (plan2.refuse) return fail(CODES.VALIDATION_FAILED, plan2.refuse, "Nothing was sent.");
-        const preview = { kind: args.kind, request: { method: plan2.method, path: plan2.path, body: plan2.body } };
-        if (args.confirm !== true) return withFailureData(fail(CODES.CONFIRM_REQUIRED, `create_funnel ${args.kind} preview is ready; no write was sent.`, "Repeat with confirm:true to send exactly this request."), { preview });
+        const preview2 = { kind: args.kind, request: { method: plan2.method, path: plan2.path, body: plan2.body } };
+        if (args.confirm !== true) return withFailureData(fail(CODES.CONFIRM_REQUIRED, `create_funnel ${args.kind} preview is ready; no write was sent.`, "Repeat with confirm:true to send exactly this request."), { preview: preview2 });
         const w = await gw.call(plan2.method, plan2.path, plan2.body);
         if (!w.ok) return fromHttp(w.status, w.json);
         let id = createdId(args.kind, w.json);
@@ -244742,7 +249402,7 @@ var TOOLS2 = [
             plan2 = { refuse: `unknown op ${args.op}` };
         }
         if (plan2.refuse) return fail(CODES.VALIDATION_FAILED, plan2.refuse, "Nothing was sent. Read the funnel with get_funnel and adjust the arguments.");
-        const preview = {
+        const preview2 = {
           op: args.op,
           ...plan2.steps ? { requests: plan2.steps } : { request: { method: plan2.method, path: plan2.path, ...plan2.body ? { body: plan2.body } : {} } },
           ...plan2.target ? { target: plan2.target } : {},
@@ -244751,14 +249411,14 @@ var TOOLS2 = [
           ...plan2.notes ? { notes: plan2.notes } : args.op === "clone-funnel" ? { notes: [CLONE_FUNNEL_NOTE] } : args.op === "import-page" ? { notes: [IMPORT_PAGE_NOTE] } : args.op === "archive-page" ? { notes: ["GHL's modal calls this a permanent delete; the page is ARCHIVED and restore-page brings it back (on a new path)."] } : {}
         };
         if (args.confirm !== true) {
-          return withFailureData(fail(CODES.CONFIRM_REQUIRED, `edit_funnel ${args.op} preview is ready; no write was sent.`, args.op === "create-step" && !args.step?.id ? "Repeat with confirm:true (pass step.id from this preview to send the identical id)." : "Repeat with confirm:true to send exactly this request."), { preview });
+          return withFailureData(fail(CODES.CONFIRM_REQUIRED, `edit_funnel ${args.op} preview is ready; no write was sent.`, args.op === "create-step" && !args.step?.id ? "Repeat with confirm:true (pass step.id from this preview to send the identical id)." : "Repeat with confirm:true to send exactly this request."), { preview: preview2 });
         }
         if (args.op === "publish-page") {
           const pubGate = outwardTokenRefusal(args, {
             kind: "funnel_publish",
             targetId: args.pageId,
             digest: digestOf({ path: plan2.path ?? null, body: plan2.body ?? null, steps: plan2.steps ?? null }),
-            preview,
+            preview: preview2,
             what: "Funnel page publish"
           });
           if (pubGate) return pubGate;
@@ -245556,7 +250216,10 @@ var TOOLS2 = [
   ...makeW6cTools({ describe: describe3, schema, guard }),
   ...makeFunnelRenderTools({ describe: describe3, schema, guard }),
   ...makeCourseTools({ describe: describe3, schema, guard }),
-  ...makeCalendarTools({ describe: describe3, schema, guard })
+  ...makeCalendarTools({ describe: describe3, schema, guard }),
+  ...makeBrandKitTools({ describe: describe3, schema, guard }),
+  ...makeBlogTools({ describe: describe3, schema, guard }),
+  ...makePlatformTools({ describe: describe3, schema, guard })
 ];
 function registerTools(server2, deps, tools = TOOLS2) {
   for (const t of tools) {
@@ -245648,7 +250311,7 @@ init_define_FUNNEL_ELEMENTS();
 init_define_TOOL_CATALOG();
 import { renameSync, writeFileSync as writeFileSync3, chmodSync, existsSync as existsSync5, readFileSync as readFileSync5 } from "node:fs";
 import { dirname as dirname4, join as join5 } from "node:path";
-var BACKEND6 = "https://backend.leadconnectorhq.com";
+var BACKEND7 = "https://backend.leadconnectorhq.com";
 var REFRESH_PATH = "/oauth/2/login/current";
 var EXCHANGE_PATH = "/oauth/2/login/token";
 var FIREBASE_KEY_ENV = "GHL_INTERNAL_FIREBASE_KEY";
@@ -245692,14 +250355,14 @@ function formatTokenFile({ bearer, tokenId, firebaseKey, refreshToken }) {
   return `${lines.join("\n")}
 `;
 }
-async function fetchLoginCurrent({ jwt: jwt2, fetchImpl = fetch, base = BACKEND6 }) {
+async function fetchLoginCurrent({ jwt: jwt2, fetchImpl = fetch, base = BACKEND7 }) {
   const res = await fetchImpl(`${base}${REFRESH_PATH}`, { method: "GET", headers: { ...STD_HEADERS, authorization: `Bearer ${jwt2}` } });
   if (res.status !== 200) throw fail2(`refresh endpoint returned ${res.status}`);
   const body2 = await res.json().catch(() => null);
   if (!looksJwt(body2?.authToken)) throw fail2("refresh response carried no usable authToken");
   return body2;
 }
-async function renewCredentials({ jwt: jwt2, fetchImpl = fetch, firebaseKey = null, base = BACKEND6 }) {
+async function renewCredentials({ jwt: jwt2, fetchImpl = fetch, firebaseKey = null, base = BACKEND7 }) {
   const body2 = await fetchLoginCurrent({ jwt: jwt2, fetchImpl, base });
   const warnings = [];
   let tokenId = null;
@@ -245733,7 +250396,7 @@ async function renewCredentials({ jwt: jwt2, fetchImpl = fetch, firebaseKey = nu
     warnings
   };
 }
-async function exchangeRefreshToken({ refreshToken, fetchImpl = fetch, base = BACKEND6 }) {
+async function exchangeRefreshToken({ refreshToken, fetchImpl = fetch, base = BACKEND7 }) {
   const res = await fetchImpl(`${base}${EXCHANGE_PATH}`, {
     method: "POST",
     headers: { ...STD_HEADERS, "content-type": "application/json", "refresh-token": refreshToken },

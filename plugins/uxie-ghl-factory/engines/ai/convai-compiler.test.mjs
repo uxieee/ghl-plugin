@@ -772,7 +772,7 @@ test('T4: an unconfigured summary ({}) merges onto the create default, never par
 
 test('T4: enabling the summary without a workflow id is refused before any request', () => {
   assert.throws(() => compileConvaiUpdateFromRecord(T4_RECORD, { summary: { enabled: true } }, { agentId: 'a', locationId: 'L' }), (e) => e instanceof IRError);
-  const ok = compileConvaiUpdateFromRecord(T4_RECORD, { summary: { enabled: true, workflowIds: ['00000000-0000-4000-8000-000000000001'] } }, { agentId: 'a', locationId: 'L' });
+  const ok = compileConvaiUpdateFromRecord(T4_RECORD, { summary: { enabled: true, workflowIds: ['00000000-0000-4000-8000-0000000000f1'] } }, { agentId: 'a', locationId: 'L' });
   assert.equal(ok.body.summary.enabled, true);
 });
 

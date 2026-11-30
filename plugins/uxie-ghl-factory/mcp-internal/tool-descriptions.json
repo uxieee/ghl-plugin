@@ -2996,5 +2996,629 @@
       "funnels--stats-count-get",
       "funnels--graph-data-get"
     ]
+  },
+  "list_custom_colors": {
+    "description": "List the sub-account's global custom colors — proof: live-runtime (2026-11-30); risk: read",
+    "risk": "read",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "brand-kit--get-brand-boards-custom-colors"
+    ],
+    "proofFloorRows": [
+      "brand-kit--get-brand-boards-custom-colors"
+    ],
+    "riskRows": [
+      "brand-kit--get-brand-boards-custom-colors"
+    ],
+    "rows": [
+      "brand-kit--get-brand-boards-custom-colors"
+    ]
+  },
+  "create_custom_color": {
+    "description": "Create one global custom color, then read it back — proof: live-runtime (2026-11-30); risk: write",
+    "risk": "write",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--create_custom_color--brand-boards-custom-colors"
+    ],
+    "proofFloorRows": [
+      "typed--create_custom_color--brand-boards-custom-colors"
+    ],
+    "riskRows": [
+      "typed--create_custom_color--brand-boards-custom-colors"
+    ],
+    "rows": [
+      "typed--create_custom_color--brand-boards-custom-colors"
+    ]
+  },
+  "update_custom_color": {
+    "description": "Update one global custom color by id and name, then read it back — proof: live-runtime (2026-11-30); risk: write",
+    "risk": "write",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--update_custom_color--brand-boards-custom-colors"
+    ],
+    "proofFloorRows": [
+      "typed--update_custom_color--brand-boards-custom-colors"
+    ],
+    "riskRows": [
+      "typed--update_custom_color--brand-boards-custom-colors"
+    ],
+    "rows": [
+      "typed--update_custom_color--brand-boards-custom-colors"
+    ]
+  },
+  "delete_custom_color": {
+    "description": "Delete one global custom color by id and name, then prove it gone — proof: live-runtime (2026-11-30); risk: destructive",
+    "risk": "destructive",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--delete_custom_color--brand-boards-custom-colors"
+    ],
+    "proofFloorRows": [
+      "typed--delete_custom_color--brand-boards-custom-colors"
+    ],
+    "riskRows": [
+      "typed--delete_custom_color--brand-boards-custom-colors"
+    ],
+    "rows": [
+      "typed--delete_custom_color--brand-boards-custom-colors"
+    ]
+  },
+  "import_custom_colors": {
+    "description": "Import global custom colors as new rows, found by id diff — proof: live-runtime (2026-11-30); risk: write",
+    "risk": "write",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--import_custom_colors--custom-colors-import"
+    ],
+    "proofFloorRows": [
+      "typed--import_custom_colors--custom-colors-import"
+    ],
+    "riskRows": [
+      "typed--import_custom_colors--custom-colors-import"
+    ],
+    "rows": [
+      "typed--import_custom_colors--custom-colors-import"
+    ]
+  },
+  "list_custom_fonts": {
+    "description": "List the sub-account's uploaded custom fonts — proof: live-runtime (2026-11-30); risk: read",
+    "risk": "read",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "brand-kit--get-brand-boards-custom-fonts"
+    ],
+    "proofFloorRows": [
+      "brand-kit--get-brand-boards-custom-fonts"
+    ],
+    "riskRows": [
+      "brand-kit--get-brand-boards-custom-fonts"
+    ],
+    "rows": [
+      "brand-kit--get-brand-boards-custom-fonts"
+    ]
+  },
+  "set_custom_font_fallback": {
+    "description": "Set one custom font's fallback, then read it back — proof: live-runtime (2026-11-30); risk: write",
+    "risk": "write",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+    ],
+    "proofFloorRows": [
+      "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+    ],
+    "riskRows": [
+      "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+    ],
+    "rows": [
+      "typed--set_custom_font_fallback--brand-boards-custom-fonts"
+    ]
+  },
+  "delete_custom_font": {
+    "description": "Delete one custom font by id and label, then prove it gone — proof: live-runtime (2026-11-30); risk: destructive",
+    "risk": "destructive",
+    "proof": "live-runtime (2026-11-30)",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--delete_custom_font--brand-boards-custom-fonts"
+    ],
+    "proofFloorRows": [
+      "typed--delete_custom_font--brand-boards-custom-fonts"
+    ],
+    "riskRows": [
+      "typed--delete_custom_font--brand-boards-custom-fonts"
+    ],
+    "rows": [
+      "typed--delete_custom_font--brand-boards-custom-fonts"
+    ]
+  },
+  "list_blogs": {
+    "description": "List the blog sites with the post totals — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "funnels--blog-list",
+      "funnels--posts-metrics"
+    ],
+    "proofFloorRows": [
+      "funnels--blog-list",
+      "funnels--posts-metrics"
+    ],
+    "riskRows": [
+      "funnels--blog-list",
+      "funnels--posts-metrics"
+    ],
+    "rows": [
+      "funnels--blog-list",
+      "funnels--posts-metrics"
+    ]
+  },
+  "list_blog_posts": {
+    "description": "List every post of one blog site, paged to the count — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--list_blog_posts--posts-all"
+    ],
+    "proofFloorRows": [
+      "typed--list_blog_posts--posts-all"
+    ],
+    "riskRows": [
+      "typed--list_blog_posts--posts-all"
+    ],
+    "rows": [
+      "typed--list_blog_posts--posts-all"
+    ]
+  },
+  "get_blog_post": {
+    "description": "Read one blog post, optionally with its versions — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--get_blog_post--blogs-posts",
+      "typed--get_blog_post--posts-versions"
+    ],
+    "proofFloorRows": [
+      "typed--get_blog_post--blogs-posts",
+      "typed--get_blog_post--posts-versions"
+    ],
+    "riskRows": [
+      "typed--get_blog_post--blogs-posts",
+      "typed--get_blog_post--posts-versions"
+    ],
+    "rows": [
+      "typed--get_blog_post--blogs-posts",
+      "typed--get_blog_post--posts-versions"
+    ]
+  },
+  "list_blog_taxonomy": {
+    "description": "List the blog categories or authors, paged to the count — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--list_blog_taxonomy--blogs-categories",
+      "typed--list_blog_taxonomy--blogs-authors"
+    ],
+    "proofFloorRows": [
+      "typed--list_blog_taxonomy--blogs-categories",
+      "typed--list_blog_taxonomy--blogs-authors"
+    ],
+    "riskRows": [
+      "typed--list_blog_taxonomy--blogs-categories",
+      "typed--list_blog_taxonomy--blogs-authors"
+    ],
+    "rows": [
+      "typed--list_blog_taxonomy--blogs-categories",
+      "typed--list_blog_taxonomy--blogs-authors"
+    ]
+  },
+  "upsert_blog_taxonomy": {
+    "description": "Create or edit one blog category or author, then read it back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--upsert_blog_taxonomy--blogs-categories",
+      "funnels--blogs-authors",
+      "typed--upsert_blog_taxonomy--blogs-categories-2",
+      "typed--upsert_blog_taxonomy--blogs-authors",
+      "typed--upsert_blog_taxonomy--categories-update-canonical",
+      "typed--upsert_blog_taxonomy--authors-update-canonical"
+    ],
+    "proofFloorRows": [
+      "typed--upsert_blog_taxonomy--blogs-categories",
+      "funnels--blogs-authors",
+      "typed--upsert_blog_taxonomy--blogs-categories-2",
+      "typed--upsert_blog_taxonomy--blogs-authors",
+      "typed--upsert_blog_taxonomy--categories-update-canonical",
+      "typed--upsert_blog_taxonomy--authors-update-canonical"
+    ],
+    "riskRows": [
+      "typed--upsert_blog_taxonomy--blogs-categories",
+      "funnels--blogs-authors",
+      "typed--upsert_blog_taxonomy--blogs-categories-2",
+      "typed--upsert_blog_taxonomy--blogs-authors",
+      "typed--upsert_blog_taxonomy--categories-update-canonical",
+      "typed--upsert_blog_taxonomy--authors-update-canonical"
+    ],
+    "rows": [
+      "typed--upsert_blog_taxonomy--blogs-categories",
+      "funnels--blogs-authors",
+      "typed--upsert_blog_taxonomy--blogs-categories-2",
+      "typed--upsert_blog_taxonomy--blogs-authors",
+      "typed--upsert_blog_taxonomy--categories-update-canonical",
+      "typed--upsert_blog_taxonomy--authors-update-canonical"
+    ]
+  },
+  "delete_blog_taxonomy": {
+    "description": "Delete one blog category or author, then read it gone — proof: external-receipt-required; risk: destructive",
+    "risk": "destructive",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--delete_blog_taxonomy--blogs-categories",
+      "typed--delete_blog_taxonomy--blogs-authors"
+    ],
+    "proofFloorRows": [
+      "typed--delete_blog_taxonomy--blogs-categories",
+      "typed--delete_blog_taxonomy--blogs-authors"
+    ],
+    "riskRows": [
+      "typed--delete_blog_taxonomy--blogs-categories",
+      "typed--delete_blog_taxonomy--blogs-authors"
+    ],
+    "rows": [
+      "typed--delete_blog_taxonomy--blogs-categories",
+      "typed--delete_blog_taxonomy--blogs-authors"
+    ]
+  },
+  "delete_blog_post": {
+    "description": "Delete one blog post, then read it gone — proof: external-receipt-required; risk: destructive",
+    "risk": "destructive",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--delete_blog_post--blogs-posts"
+    ],
+    "proofFloorRows": [
+      "typed--delete_blog_post--blogs-posts"
+    ],
+    "riskRows": [
+      "typed--delete_blog_post--blogs-posts"
+    ],
+    "rows": [
+      "typed--delete_blog_post--blogs-posts"
+    ]
+  },
+  "create_blog_post": {
+    "description": "Create one DRAFT blog post, then read it back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "funnels--blogs-posts",
+      "typed--list_blog_posts--posts-all"
+    ],
+    "proofFloorRows": [
+      "funnels--blogs-posts",
+      "typed--list_blog_posts--posts-all"
+    ],
+    "riskRows": [
+      "funnels--blogs-posts",
+      "typed--list_blog_posts--posts-all"
+    ],
+    "rows": [
+      "funnels--blogs-posts",
+      "typed--list_blog_posts--posts-all"
+    ]
+  },
+  "update_blog_post": {
+    "description": "Edit a blog post's title, body or slug, then read it back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "proofFloorRows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "riskRows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "rows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ]
+  },
+  "publish_blog_post": {
+    "description": "Publish, schedule or unpublish one blog post, then read it back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "proofFloorRows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "riskRows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "rows": [
+      "funnels--blogs-posts-put",
+      "typed--get_blog_post--blogs-posts"
+    ]
+  },
+  "duplicate_blog_post": {
+    "description": "Duplicate one blog post, then return the new copy — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--duplicate_blog_post--posts-duplicate",
+      "typed--list_blog_posts--posts-all"
+    ],
+    "proofFloorRows": [
+      "typed--duplicate_blog_post--posts-duplicate",
+      "typed--list_blog_posts--posts-all"
+    ],
+    "riskRows": [
+      "typed--duplicate_blog_post--posts-duplicate",
+      "typed--list_blog_posts--posts-all"
+    ],
+    "rows": [
+      "typed--duplicate_blog_post--posts-duplicate",
+      "typed--list_blog_posts--posts-all"
+    ]
+  },
+  "archive_blog_post": {
+    "description": "Archive one blog post, then read it back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "typed--archive_blog_post--posts-archive",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "proofFloorRows": [
+      "typed--archive_blog_post--posts-archive",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "riskRows": [
+      "typed--archive_blog_post--posts-archive",
+      "typed--get_blog_post--blogs-posts"
+    ],
+    "rows": [
+      "typed--archive_blog_post--posts-archive",
+      "typed--get_blog_post--blogs-posts"
+    ]
+  },
+  "list_tasks": {
+    "description": "Search the sub-account's tasks (POST tasks/search), read only — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "platform--tasks-search",
+      "services--search--post-tasks-search"
+    ],
+    "proofFloorRows": [
+      "platform--tasks-search",
+      "services--search--post-tasks-search"
+    ],
+    "riskRows": [
+      "platform--tasks-search",
+      "services--search--post-tasks-search"
+    ],
+    "rows": [
+      "platform--tasks-search",
+      "services--search--post-tasks-search"
+    ]
+  },
+  "get_location": {
+    "description": "Read the location record, optionally its timezones and Labs flags — proof: external-receipt-required; risk: read",
+    "risk": "read",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "locations-service--get-by-id",
+      "typed--get_location--locations-timezones",
+      "services--get-labs-feature-flags",
+      "pipelines-opportunities--feature-flags-location"
+    ],
+    "proofFloorRows": [
+      "locations-service--get-by-id",
+      "typed--get_location--locations-timezones",
+      "services--get-labs-feature-flags",
+      "pipelines-opportunities--feature-flags-location"
+    ],
+    "riskRows": [
+      "locations-service--get-by-id",
+      "typed--get_location--locations-timezones",
+      "services--get-labs-feature-flags",
+      "pipelines-opportunities--feature-flags-location"
+    ],
+    "rows": [
+      "locations-service--get-by-id",
+      "typed--get_location--locations-timezones",
+      "services--get-labs-feature-flags",
+      "pipelines-opportunities--feature-flags-location"
+    ]
+  },
+  "update_location": {
+    "description": "Set the location facebookUrl only, read back with a diff guard — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "locations-service--get-by-id",
+      "workflows--locations",
+      "pipelines-opportunities--locations-put"
+    ],
+    "proofFloorRows": [
+      "locations-service--get-by-id",
+      "workflows--locations",
+      "pipelines-opportunities--locations-put"
+    ],
+    "riskRows": [
+      "locations-service--get-by-id",
+      "workflows--locations",
+      "pipelines-opportunities--locations-put"
+    ],
+    "rows": [
+      "locations-service--get-by-id",
+      "workflows--locations",
+      "pipelines-opportunities--locations-put"
+    ]
+  },
+  "manage_custom_field": {
+    "description": "Create, rename or delete one custom field, read back on the list — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "opportunity-custom-field-service--get-custom-fields",
+      "platform--locations-custom-fields-post",
+      "platform--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-put",
+      "pipelines-opportunities--locations-custom-fields",
+      "platform--locations-custom-fields-delete"
+    ],
+    "proofFloorRows": [
+      "opportunity-custom-field-service--get-custom-fields",
+      "platform--locations-custom-fields-post",
+      "platform--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-put",
+      "pipelines-opportunities--locations-custom-fields",
+      "platform--locations-custom-fields-delete"
+    ],
+    "riskRows": [
+      "opportunity-custom-field-service--get-custom-fields",
+      "platform--locations-custom-fields-post",
+      "platform--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-put",
+      "pipelines-opportunities--locations-custom-fields",
+      "platform--locations-custom-fields-delete"
+    ],
+    "rows": [
+      "opportunity-custom-field-service--get-custom-fields",
+      "platform--locations-custom-fields-post",
+      "platform--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-post-post",
+      "forms--locations-custom-fields-put",
+      "pipelines-opportunities--locations-custom-fields",
+      "platform--locations-custom-fields-delete"
+    ]
+  },
+  "manage_custom_value": {
+    "description": "Create, update or delete one custom value or value folder, read back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "backend--custom-values",
+      "platform--locations-custom-values",
+      "platform--locations-custom-values-post",
+      "platform--locations-custom-values-put",
+      "platform--locations-custom-values-put-put",
+      "platform--locations-custom-values-delete",
+      "platform--locations-custom-values-delete-delete",
+      "platform--custom-values-search",
+      "services--search"
+    ],
+    "proofFloorRows": [
+      "backend--custom-values",
+      "platform--locations-custom-values",
+      "platform--locations-custom-values-post",
+      "platform--locations-custom-values-put",
+      "platform--locations-custom-values-put-put",
+      "platform--locations-custom-values-delete",
+      "platform--locations-custom-values-delete-delete",
+      "platform--custom-values-search",
+      "services--search"
+    ],
+    "riskRows": [
+      "backend--custom-values",
+      "platform--locations-custom-values",
+      "platform--locations-custom-values-post",
+      "platform--locations-custom-values-put",
+      "platform--locations-custom-values-put-put",
+      "platform--locations-custom-values-delete",
+      "platform--locations-custom-values-delete-delete",
+      "platform--custom-values-search",
+      "services--search"
+    ],
+    "rows": [
+      "backend--custom-values",
+      "platform--locations-custom-values",
+      "platform--locations-custom-values-post",
+      "platform--locations-custom-values-put",
+      "platform--locations-custom-values-put-put",
+      "platform--locations-custom-values-delete",
+      "platform--locations-custom-values-delete-delete",
+      "platform--custom-values-search",
+      "services--search"
+    ]
+  },
+  "manage_tag": {
+    "description": "Create, rename or delete one tag (stored lower-case), read back — proof: external-receipt-required; risk: write",
+    "risk": "write",
+    "proof": "external-receipt-required",
+    "proofFloor": "external-receipt-required",
+    "proofRows": [
+      "platform--locations-tags",
+      "workflows--locations-tags",
+      "platform--locations-tags-post",
+      "email-service--create-tag-marketplace",
+      "platform--locations-tags-put",
+      "platform--locations-tags-delete"
+    ],
+    "proofFloorRows": [
+      "platform--locations-tags",
+      "workflows--locations-tags",
+      "platform--locations-tags-post",
+      "email-service--create-tag-marketplace",
+      "platform--locations-tags-put",
+      "platform--locations-tags-delete"
+    ],
+    "riskRows": [
+      "platform--locations-tags",
+      "workflows--locations-tags",
+      "platform--locations-tags-post",
+      "email-service--create-tag-marketplace",
+      "platform--locations-tags-put",
+      "platform--locations-tags-delete"
+    ],
+    "rows": [
+      "platform--locations-tags",
+      "workflows--locations-tags",
+      "platform--locations-tags-post",
+      "email-service--create-tag-marketplace",
+      "platform--locations-tags-put",
+      "platform--locations-tags-delete"
+    ]
   }
 }

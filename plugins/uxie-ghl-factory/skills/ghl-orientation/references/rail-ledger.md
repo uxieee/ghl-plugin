@@ -31,6 +31,7 @@ not proven yet; `undecided-public-not-released` means GHL has not released the p
 | blogs | create, edit | none yet | none |
 | email-templates | read, create | none yet | public |
 | countdown-timers | read, use | none yet | internal |
+| brand-kit | read, create, delete | none yet | none |
 
 ## workflows
 
@@ -443,20 +444,34 @@ Evidence:
 
 - **read:** Public templates measured 2026-11-07 (knowledge c271e1da, countdown-public-templates-2026-11-07.md): the public op countdown-timer-v3__list-countdown-timer-templates returned 200 with 9 templates through the public runtime (public-api-mcp d98c92c). publicUnmeasured is KEPT: the saved-timer public op countdown-timer-v3__get-countdown-timer has a different route from the internal fetch, so the shared row cannot be cleared as it stands; the re-scope is backlog bl-868.
 
+## brand-kit
+
+| Job | Decision | Routed today | Internal | Public |
+|---|---|---|---|---|
+| read | undecided | none | `raw_request:GET /brand-boards/{locationId}` | `brand-boards-v3__getBrandBoardsByLocation`, `brand-boards__getBrandBoardsByLocation`, `brand-boards-v3__getBrandBoardById`, `brand-boards__getBrandBoardById` |
+| create | undecided | none | `raw_request:POST /brand-boards` | `brand-boards-v3__createBrandBoard`, `brand-boards__createBrandBoard` |
+| delete | undecided | none | `raw_request:DELETE /brand-boards/{locationId}/{brandBoardId}` | `brand-boards-v3__deleteBrandBoard`, `brand-boards__deleteBrandBoard` |
+
+- **read:** ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token).
+- **create:** ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token).
+- **delete:** ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token).
+
+Internal only: global custom colors (list, add, edit, delete, import from custom values); custom fonts (upload, fallback, delete); brand voice generate (paid AI); board import from a website URL.
+Public only: nothing recorded.
+
 ## Shared paths outside these products
 
-83 paths both rails serve belong to products outside the ledger; their rail choice is owned by:
+86 paths both rails serve belong to products outside the ledger; their rail choice is owned by:
 
 - W7 (funnel builder reads): 2
 - W9 (ad manager): 5
-- W9 (brand kit): 4
 - W9 (contacts records): 8
 - W9 (conversations): 4
 - W9 (custom objects): 10
 - W9 (invoices): 7
-- W9 (location settings): 5
+- W9 (location settings): 10
 - W9 (payments): 3
 - W9 (phone): 4
 - W9 (products, bl-479): 4
 - W9 (social planner): 1
-- W9: 26
+- W9: 28

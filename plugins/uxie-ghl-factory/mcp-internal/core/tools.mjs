@@ -46,6 +46,9 @@ import { makeW6cTools } from './workflow-w6c-tools.mjs';
 import { makeFunnelRenderTools } from './funnel-render-tools.mjs';
 import { makeCourseTools } from './course-tools.mjs';
 import { makeCalendarTools } from './calendar-tools.mjs';
+import { makeBrandKitTools } from './brand-kit-tools.mjs';
+import { makeBlogTools } from './blog-tools.mjs';
+import { makePlatformTools } from './platform-tools.mjs';
 import { normalizeStyles } from './style-values.mjs';
 import { fontRegistry, typographyValue, typographyFamily, setRootVars, typographyRule, TYPOGRAPHY_SLOTS, typographySlot, isCustomFont, upsertCustomFont, resolveCustomFont, setPageColors } from './page-fonts.mjs';
 import { checkRecord, metaPost, recordDrift } from './page-seo.mjs';
@@ -6390,7 +6393,7 @@ export const TOOLS = [
       'Sweep the account objects a workflow spec may name: pipelines (+stages), calendars, users, forms, '
       + 'custom fields (all models), AI agents, workflows, custom values, trigger links, membership offers '
       + '+ products, SMS/WhatsApp templates, email-builder templates, store products, coupons, phone numbers, '
-      + 'funnels, Facebook pages, document templates, custom-object schemas, EVENTS and event tickets, opportunity LOST REASONS '
+      + 'funnels, Facebook pages, document templates, custom-object schemas, EVENTS and event tickets, opportunity LOST REASONS, BUSINESSES '
       + 'and call DISPOSITIONS — the same entity kinds the build resolver uses. One row per kind in '
       + "engine/entities.mjs, so the list here cannot drift from what the sweep actually returns. "
       + 'A leg that FAILED is listed in `unreadable` as {key, status}: a key that is [] AND listed there was not read; a key that is [] and not listed is genuinely empty.',
@@ -6430,6 +6433,7 @@ export const TOOLS = [
       { method: 'GET', path: '/products/' },
       { method: 'GET', path: '/proposals/templates' },
       { method: 'GET', path: '/workflow/{loc}/list' },
+      { method: 'GET', path: '/businesses/' },
     ],
     handler: async (args, deps) => guard(async () => {
       const gw = deps.makeGw({ loc: args.locationId, state: deps.state });
@@ -15258,6 +15262,9 @@ export const TOOLS = [
   ...makeFunnelRenderTools({ describe, schema, guard }),
   ...makeCourseTools({ describe, schema, guard }),
   ...makeCalendarTools({ describe, schema, guard }),
+  ...makeBrandKitTools({ describe, schema, guard }),
+  ...makeBlogTools({ describe, schema, guard }),
+  ...makePlatformTools({ describe, schema, guard }),
 ];
 
 export function registerTools(server, deps, tools = TOOLS) {

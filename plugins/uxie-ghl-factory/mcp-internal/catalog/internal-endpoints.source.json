@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-11-30",
   "trees": [
     {
       "tree": "workflow-builder",
@@ -17,16 +17,16 @@
     },
     {
       "tree": "documented",
-      "capturedAt": "2026-10-29T21:07:50.337Z",
+      "capturedAt": "2026-11-30T19:05:40.859Z",
       "hash": "corpus",
-      "fileCount": 1490,
-      "endpoints": 1490
+      "fileCount": 1575,
+      "endpoints": 1575
     }
   ],
   "note": "SOURCE-DERIVED ONLY, merged from every mined front-end. `tree` on each row says which app calls it. The plugin owns kind/note/summary/reach/coveredBy and merges them at read time. A row proves a GHL front-end calls that path — not that your token reaches it, and not that calling it is safe.",
-  "discoveredCallSites": 2036,
-  "skippedCallSites": 861,
-  "count": 1787,
+  "discoveredCallSites": 2121,
+  "skippedCallSites": 968,
+  "count": 1857,
   "endpoints": [
     {
       "id": "facebook-service--get-ad-account-by-id",
@@ -1439,6 +1439,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "calendars--search-v2",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/audit/search/v2",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "ai-agents--auth-firebase-token",
       "method": "GET",
       "origin": "https://backend.leadconnectorhq.com",
@@ -1532,6 +1555,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "blogs--blogs-categories",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/blogs/categories/{id}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "funnels--blogs-posts",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -1578,6 +1624,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "blogs--posts-metrics",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/blogs/posts/metrics",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "funnels--blogs-site",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -1588,7 +1657,30 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-site",
+      "method": "DELETE",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/blogs/site/{locationId}/{id}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
       "query": [],
       "body": null,
       "returns": null,
@@ -1887,6 +1979,90 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "calendars--default-notification-configs",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/event-notifications/default/notification-configs",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [
+        {
+          "name": "altId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "altType",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "channel",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "notificationType",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--event-notifications-list-get",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/event-notifications/list",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [
+        {
+          "name": "altId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "altType",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "calendars--calendars-events",
       "method": "GET",
       "origin": "https://backend.leadconnectorhq.com",
@@ -2013,6 +2189,98 @@
       "serviceReason": "MOVED to its owning surface: calendar groups picker; calendars owns it"
     },
     {
+      "id": "calendars--calendars-groups",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/groups/{groupId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--calendars-resources",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/resources/{type}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--calendars-schedules-post",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/schedules",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--calendars-schedules-put-put",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/schedules/{id}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "funnels--schedules-event-calendar",
       "method": "PUT",
       "origin": "https://backend.leadconnectorhq.com",
@@ -2023,7 +2291,53 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--calendars-service-addons-post",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/service-addons",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--service-menus-status",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/service-menus/{id}/status",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
       "query": [],
       "body": null,
       "returns": null,
@@ -2066,6 +2380,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "calendars--calendars-services-put-put",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/services/{id}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "workflows--services-catalog",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -2077,6 +2414,29 @@
       "tree": "documented",
       "operation": null,
       "service": "workflows",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--calendars-statuses-get",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/calendars/statuses/{module}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
       "query": [],
       "body": null,
       "returns": null,
@@ -2210,6 +2570,52 @@
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
       "path": "/certificates/locations/{locationId}/templates",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--locations-templates-delete",
+      "method": "DELETE",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/certificates/locations/{locationId}/templates/{templateId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--locations-templates-patch",
+      "method": "PATCH",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/certificates/locations/{locationId}/templates/{templateId}",
       "authRail": "bearer",
       "transport": "json",
       "responseMode": "json",
@@ -2610,6 +3016,118 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "memberships-courses--users-invite",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientclub/{locationId}/users/invite",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--clientclub-notification-preferences",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientclub/notification-preferences/{locationId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [
+        {
+          "name": "category",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--clientclub-notification-preferences-post",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientclub/notification-preferences/{locationId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--default-email-template",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientclub/notification-preferences/default/email-template",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [
+        {
+          "name": "notificationKey",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "sourceApp",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "memberships-courses--clientclub-portal-settings",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -2660,6 +3178,144 @@
       "method": "PUT",
       "origin": "https://backend.leadconnectorhq.com",
       "path": "/clientclub/portal-settings/{locationId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--auth-check-email",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientportal-middleware/clientclub/auth/check-email",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--otps-send",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientportal-middleware/clientclub/otps/{locationId}/send",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--otps-validate",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientportal-middleware/clientclub/otps/{locationId}/validate",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--auth-signup",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientportal-middleware/clientclub/v2/{locationId}/auth/signup",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--groups-channels-get",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientportal-middleware/communities/{locationId}/groups/{gid}/channels",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--users-list",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/clientportal-middleware/communities/{locationId}/groups/{gid}/users/list",
       "authRail": "bearer",
       "transport": "json",
       "responseMode": "json",
@@ -3948,6 +4604,52 @@
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
       "path": "/courses/.../product-themes",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--locations-course-progress",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/courses/analytics/locations/{locationId}/course-progress/{name}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--dashboard-summary",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/courses/analytics/locations/{locationId}/dashboard/{name}/summary",
       "authRail": "bearer",
       "transport": "json",
       "responseMode": "json",
@@ -6364,6 +7066,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "forms--forms-upload-custom-files",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/forms/upload-custom-files",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "forms",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "funnels--funnel-ai-v2-copilot-messages",
       "method": "GET",
       "origin": "https://backend.leadconnectorhq.com",
@@ -8044,7 +8769,7 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "blogs",
       "query": [
         {
           "name": "searchTerm",
@@ -8057,7 +8782,7 @@
       "returns": null,
       "confidence": {
         "path": "documented",
-        "query": "documented",
+        "query": "none-observed",
         "body": "unresolved",
         "returns": "unresolved"
       },
@@ -8579,7 +9304,7 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "blogs",
       "query": [],
       "body": null,
       "returns": null,
@@ -8973,7 +9698,7 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "blogs",
       "query": [],
       "body": null,
       "returns": null,
@@ -11732,7 +12457,7 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "workflows",
+      "service": "platform",
       "query": [],
       "body": null,
       "returns": null,
@@ -11947,6 +12672,32 @@
         "returns": "unresolved"
       },
       "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-custom-values-delete",
+      "method": "DELETE",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customValues/{valueId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared",
+      "aka": [
+        "/locations/{locationId}/customValues/{id}"
+      ]
     },
     {
       "id": "platform--locations-custom-values-put",
@@ -12186,6 +12937,29 @@
       },
       "serviceClass": "FilterService",
       "serviceBasis": "unattributed"
+    },
+    {
+      "id": "platform--tasks-search",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/locations/{locationId}/tasks/search",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
     },
     {
       "id": "template-service--get-templates",
@@ -13390,6 +14164,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "memberships-courses--assessments-assignment-get",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/assessments/assignment/{POST_ID}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "memberships-courses--assessments-quiz-post",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -13413,10 +14210,75 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "memberships-courses--location-submission",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/assessments/quiz/assessmentStatus/location/submission",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [
+        {
+          "name": "pageNumber",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "pageSize",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "searchText",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "memberships-courses--quiz-questions",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
       "path": "/membership/locations/{locationId}/assessments/quiz/questions",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--locations-audios",
+      "method": "POST",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/audios",
       "authRail": "bearer",
       "transport": "json",
       "responseMode": "json",
@@ -13677,10 +14539,86 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "memberships-courses--locations-posts-get",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/posts",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [
+        {
+          "name": "category_id",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "memberships-courses--locations-posts",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
       "path": "/membership/locations/{locationId}/posts",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--locations-posts-get-get",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/posts/{postId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--locations-posts-put",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/posts/{postId}",
       "authRail": "bearer",
       "transport": "json",
       "responseMode": "json",
@@ -13822,6 +14760,75 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "memberships-courses--products-customizations-put-put",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/products/customizations/{id}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--settings-builder-settings",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/settings/builder-settings",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "memberships-courses--settings-builder-settings-put",
+      "method": "PUT",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/membership/locations/{locationId}/settings/builder-settings/{builderSettingsId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "memberships-courses",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "memberships-courses--settings-site-info",
       "method": "PUT",
       "origin": "https://backend.leadconnectorhq.com",
@@ -13937,7 +14944,6 @@
         "returns": "unresolved"
       },
       "serviceBasis": "reviewed",
-      "serviceClass": "workflows",
       "serviceReason": "MOVED to its owning surface: a memberships grant; its covering tool is build_course"
     },
     {
@@ -14000,7 +15006,10 @@
         "returns": "none-observed"
       },
       "serviceClass": "LocationMembership",
-      "serviceBasis": "inferred-from-path"
+      "serviceBasis": "inferred-from-path",
+      "aka": [
+        "/membership/smart-list/category/{id}/lessons"
+      ]
     },
     {
       "id": "location-membership--fetch-all-categories",
@@ -15492,36 +16501,6 @@
         },
         {
           "name": "type",
-          "type": "string",
-          "required": false,
-          "source": "documented"
-        }
-      ],
-      "body": null,
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "documented",
-        "body": "unresolved",
-        "returns": "unresolved"
-      },
-      "serviceBasis": "declared"
-    },
-    {
-      "id": "memberships-courses--integrations-stripe",
-      "method": "GET",
-      "origin": "https://backend.leadconnectorhq.com",
-      "path": "/payments/integrations/stripe/",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "extraHeaders": [],
-      "tree": "documented",
-      "operation": null,
-      "service": "memberships-courses",
-      "query": [
-        {
-          "name": "location_id",
           "type": "string",
           "required": false,
           "source": "documented"
@@ -19086,7 +20065,7 @@
         "body": "unresolved",
         "returns": "unresolved"
       },
-      "note": "not executed - nothing is deleted",
+      "note": "executed 2026-09-30; read back as 404",
       "proof": "observed",
       "serviceBasis": "declared"
     },
@@ -19161,7 +20140,7 @@
         "body": "unresolved",
         "returns": "unresolved"
       },
-      "note": "the generation endpoint; pay-per-use, deliberately not executed",
+      "note": "the generation endpoint; pay-per-use; executed 2026-09-04 and 2026-10-30 (usage read back)",
       "proof": "observed",
       "serviceBasis": "declared"
     },
@@ -19872,7 +20851,7 @@
         "body": "documented",
         "returns": "unresolved"
       },
-      "note": "outward-facing; not executed",
+      "note": "executed 2026-09-04 on a throwaway project; read back on a separate request",
       "proof": "observed",
       "serviceBasis": "declared"
     },
@@ -20397,7 +21376,7 @@
         "body": "unresolved",
         "returns": "unresolved"
       },
-      "note": "no body; outward-facing; not executed",
+      "note": "no body; executed 2026-09-04 on a throwaway project; read back",
       "proof": "observed",
       "serviceBasis": "declared"
     },
@@ -20587,6 +21566,29 @@
       },
       "trap": "keyed on message_id, NOT a version id",
       "proof": "executed",
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--widget-booking",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/widget/booking/{calendarId}",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
       "serviceBasis": "declared"
     },
     {
@@ -23093,6 +24095,29 @@
         "query": "none-observed",
         "body": "none-observed",
         "returns": "none-observed"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "marketplace-apps--facebook-linked-pages",
+      "method": "GET",
+      "origin": "https://backend.leadconnectorhq.com",
+      "path": "/workflow/{locationId}/facebook/linked-pages",
+      "authRail": "bearer",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "marketplace-apps",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
       },
       "serviceBasis": "declared"
     },
@@ -27766,7 +28791,7 @@
       "tree": "workflow-builder",
       "extraHeaders": [],
       "operation": "fetchBrandBoardById",
-      "service": "workflows",
+      "service": "brand-kit",
       "query": [],
       "body": null,
       "returns": {
@@ -27844,7 +28869,7 @@
       "tree": "workflow-builder",
       "extraHeaders": [],
       "operation": "fetchBrandVoiceById",
-      "service": "workflows",
+      "service": "brand-kit",
       "query": [],
       "body": null,
       "returns": {
@@ -35704,7 +36729,14 @@
       "tree": "documented",
       "operation": null,
       "service": "ai-agents",
-      "query": [],
+      "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
       "body": null,
       "returns": null,
       "confidence": {
@@ -36326,6 +37358,193 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "blogs--blogs",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/{kind}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "offset",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/{kind}/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-put",
+      "method": "PUT",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/{kind}/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-update-canonical",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/{kind}/update-canonical",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-authors",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/authors",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-categories-post",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/categories",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-categories-get",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/categories/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "funnels--comments-admin",
       "method": "GET",
       "origin": "https://services.leadconnectorhq.com",
@@ -36441,6 +37660,199 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "blogs--blogs-posts",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-posts-get",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-posts-put",
+      "method": "PUT",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--blogs-posts-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/{locationId}/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--posts-all",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/all",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "blogId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "limit",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
+        {
+          "name": "offset",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--posts-archive",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/archive",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--posts-duplicate",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/duplicate",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "funnels--posts-metrics",
       "method": "GET",
       "origin": "https://services.leadconnectorhq.com",
@@ -36451,8 +37863,97 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "blogs",
       "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--restore-blog-post",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/restore/blog-post",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [
+        {
+          "name": "locationId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        }
+      ],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "documented",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--posts-version-restore",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/version-restore",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "blogs--posts-versions",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/blogs/posts/versions",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "blogs",
+      "query": [
+        {
+          "name": "postId",
+          "type": "string",
+          "required": false,
+          "source": "documented"
+        },
         {
           "name": "locationId",
           "type": "string",
@@ -36474,7 +37975,7 @@
       "id": "funnels--blogs-site-delete",
       "method": "DELETE",
       "origin": "https://services.leadconnectorhq.com",
-      "path": "/blogs/site/{id}/{id2}",
+      "path": "/blogs/site/{locationId}/{siteId}",
       "authRail": "bearer+token-id",
       "transport": "json",
       "responseMode": "json",
@@ -36491,7 +37992,10 @@
         "body": "unresolved",
         "returns": "unresolved"
       },
-      "serviceBasis": "declared"
+      "serviceBasis": "declared",
+      "aka": [
+        "/blogs/site/{id}/{id2}"
+      ]
     },
     {
       "id": "funnels--site-blog-default",
@@ -37329,6 +38833,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "brand-kit--brand-boards-custom-colors",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/brand-boards/custom-colors/",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "brand-kit",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "brand-kit--get-brand-boards-custom-colors",
       "method": "GET",
       "origin": "https://services.leadconnectorhq.com",
@@ -37353,6 +38880,52 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "brand-kit--brand-boards-custom-colors-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/brand-boards/custom-colors/{locationId}/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "brand-kit",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "brand-kit--brand-boards-custom-colors-put",
+      "method": "PUT",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/brand-boards/custom-colors/{locationId}/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "brand-kit",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "forms--custom-colors-all",
       "method": "GET",
       "origin": "https://services.leadconnectorhq.com",
@@ -37364,6 +38937,29 @@
       "tree": "documented",
       "operation": null,
       "service": "forms",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "brand-kit--custom-colors-import",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/brand-boards/custom-colors/import",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "brand-kit",
       "query": [],
       "body": null,
       "returns": null,
@@ -37397,6 +38993,52 @@
         "returns": "documented"
       },
       "proof": "executed",
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "brand-kit--brand-boards-custom-fonts",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/brand-boards/custom-fonts/{locationId}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "brand-kit",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "brand-kit--brand-boards-custom-fonts-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/brand-boards/custom-fonts/{locationId}/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "brand-kit",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
       "serviceBasis": "declared"
     },
     {
@@ -37928,6 +39570,29 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "calendars--calendars-schedules-post-post",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/calendars/schedules",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "calendars--calendars-schedules-put",
       "method": "PUT",
       "origin": "https://services.leadconnectorhq.com",
@@ -38287,6 +39952,29 @@
       "method": "POST",
       "origin": "https://services.leadconnectorhq.com",
       "path": "/calendars/statuses/{module}/{state}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "calendars",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "calendars--statuses-rename",
+      "method": "PATCH",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/calendars/statuses/rename/{statusId}",
       "authRail": "bearer+token-id",
       "transport": "json",
       "responseMode": "json",
@@ -41230,7 +42918,7 @@
       "extraHeaders": [],
       "tree": "documented",
       "operation": null,
-      "service": "funnels",
+      "service": "blogs",
       "query": [
         {
           "name": "locationId",
@@ -43525,6 +45213,75 @@
       "serviceBasis": "declared"
     },
     {
+      "id": "platform--locations-custom-fields-post-post",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customFields",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-custom-fields-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customFields/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-custom-fields-get-get-get",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customFields/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
       "id": "pipelines-opportunities--locations-custom-fields",
       "method": "PUT",
       "origin": "https://services.leadconnectorhq.com",
@@ -43536,6 +45293,75 @@
       "tree": "documented",
       "operation": null,
       "service": "pipelines-opportunities",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-custom-values-post",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customValues",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-custom-values-delete-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customValues/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-custom-values-put-put",
+      "method": "PUT",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/customValues/{id}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
       "query": [],
       "body": null,
       "returns": null,
@@ -43574,6 +45400,123 @@
       },
       "serviceClass": null,
       "serviceBasis": "unattributed"
+    },
+    {
+      "id": "platform--locations-tags",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/tags",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "workflows",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "reviewed",
+      "serviceClass": "platform",
+      "serviceReason": "USES, covered by a workflows tool: build_workflow, edit_workflow (tag resolution)"
+    },
+    {
+      "id": "platform--locations-tags-post",
+      "method": "POST",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/tags",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-tags-delete",
+      "method": "DELETE",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/tags/{tagId}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-tags-get",
+      "method": "GET",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/tags/{tagId}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
+    },
+    {
+      "id": "platform--locations-tags-put",
+      "method": "PUT",
+      "origin": "https://services.leadconnectorhq.com",
+      "path": "/locations/{locationId}/tags/{tagId}",
+      "authRail": "bearer+token-id",
+      "transport": "json",
+      "responseMode": "json",
+      "extraHeaders": [],
+      "tree": "documented",
+      "operation": null,
+      "service": "platform",
+      "query": [],
+      "body": null,
+      "returns": null,
+      "confidence": {
+        "path": "documented",
+        "query": "none-observed",
+        "body": "unresolved",
+        "returns": "unresolved"
+      },
+      "serviceBasis": "declared"
     },
     {
       "id": "ai-agents--tags-search-get",
@@ -49503,29 +51446,6 @@
       "serviceBasis": "declared"
     },
     {
-      "id": "pipelines-opportunities--opportunities-user-preferences",
-      "method": "POST",
-      "origin": "https://services.leadconnectorhq.com",
-      "path": "/opportunities/user-preferences/{userId}",
-      "authRail": "bearer+token-id",
-      "transport": "json",
-      "responseMode": "json",
-      "extraHeaders": [],
-      "tree": "documented",
-      "operation": null,
-      "service": "pipelines-opportunities",
-      "query": [],
-      "body": null,
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "none-observed",
-        "body": "unresolved",
-        "returns": "unresolved"
-      },
-      "serviceBasis": "declared"
-    },
-    {
       "id": "forms--payments-currency",
       "method": "GET",
       "origin": "https://services.leadconnectorhq.com",
@@ -54706,34 +56626,6 @@
       "serviceBasis": "declared"
     },
     {
-      "id": "clientclub-users--invite",
-      "method": "POST",
-      "origin": "https://backend.leadconnectorhq.com",
-      "path": "/clientclub/{locationId}/users/invite",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "tree": "memberships",
-      "extraHeaders": [],
-      "operation": "create",
-      "service": "memberships-courses",
-      "query": [],
-      "body": {
-        "typeName": "{ locationId: string; email: string[]; }",
-        "properties": null,
-        "confidence": "open-map"
-      },
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "resolved",
-        "body": "open-map",
-        "returns": "none-observed"
-      },
-      "serviceClass": null,
-      "serviceBasis": "inferred-from-path"
-    },
-    {
       "id": "courses-analytics--dashboard-revenue-summary",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -54818,97 +56710,6 @@
       "serviceBasis": "inferred-from-path"
     },
     {
-      "id": "certificates-service--update-template",
-      "method": "PATCH",
-      "origin": "https://backend.leadconnectorhq.com",
-      "path": "/certificates/locations/{locationId}/templates/{templateId}",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "tree": "memberships",
-      "extraHeaders": [],
-      "operation": "update",
-      "service": "memberships-courses",
-      "query": [],
-      "body": {
-        "typeName": "{ locationId: string; title: string; templateJson: object; }",
-        "properties": null,
-        "confidence": "open-map"
-      },
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "resolved",
-        "body": "open-map",
-        "returns": "none-observed"
-      },
-      "serviceClass": null,
-      "serviceBasis": "inferred-from-path"
-    },
-    {
-      "id": "certificates-service--delete-template",
-      "method": "DELETE",
-      "origin": "https://backend.leadconnectorhq.com",
-      "path": "/certificates/locations/{locationId}/templates/{templateId}",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "tree": "memberships",
-      "extraHeaders": [],
-      "operation": "delete",
-      "service": "memberships-courses",
-      "query": [],
-      "body": null,
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "resolved",
-        "body": "none-observed",
-        "returns": "none-observed"
-      },
-      "serviceClass": null,
-      "serviceBasis": "inferred-from-path"
-    },
-    {
-      "id": "calendars--statuses-rename",
-      "method": "PATCH",
-      "origin": "https://services.leadconnectorhq.com",
-      "path": "/calendars/statuses/rename/{statusId}",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "extraHeaders": [],
-      "tree": "workflow-builder",
-      "operation": null,
-      "service": "calendars",
-      "query": [],
-      "body": {
-        "typeName": "{ locationId: string; status: string; }",
-        "properties": [
-          {
-            "name": "locationId",
-            "type": "string",
-            "optional": false
-          },
-          {
-            "name": "status",
-            "type": "string",
-            "optional": false
-          }
-        ],
-        "confidence": "resolved"
-      },
-      "returns": null,
-      "confidence": {
-        "path": "resolved",
-        "query": "none-observed",
-        "body": "resolved",
-        "returns": "none-observed"
-      },
-      "serviceClass": null,
-      "serviceBasis": "declared"
-    },
-    {
       "id": "courses-analytics--course-progress-summary",
       "method": "POST",
       "origin": "https://backend.leadconnectorhq.com",
@@ -54979,34 +56780,6 @@
       "query": [],
       "body": {
         "typeName": "{ filters: object; }",
-        "properties": null,
-        "confidence": "open-map"
-      },
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "resolved",
-        "body": "open-map",
-        "returns": "none-observed"
-      },
-      "serviceClass": null,
-      "serviceBasis": "inferred-from-path"
-    },
-    {
-      "id": "clientclub-notification-preferences--create",
-      "method": "POST",
-      "origin": "https://backend.leadconnectorhq.com",
-      "path": "/clientclub/notification-preferences/{locationId}",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "tree": "memberships",
-      "extraHeaders": [],
-      "operation": "create",
-      "service": "memberships-courses",
-      "query": [],
-      "body": {
-        "typeName": "{ [key: string]: any; }",
         "properties": null,
         "confidence": "open-map"
       },
@@ -55716,34 +57489,6 @@
       "query": [],
       "body": {
         "typeName": "{ isServiceMenuEnabled: boolean; isRoomEnabled: boolean; isEquipmentEnabled: boolean; }",
-        "properties": null,
-        "confidence": "proven-live"
-      },
-      "returns": null,
-      "confidence": {
-        "path": "documented",
-        "query": "none-observed",
-        "body": "proven-live",
-        "returns": "none-observed"
-      },
-      "proof": "executed",
-      "serviceBasis": "declared"
-    },
-    {
-      "id": "calendars--post-calendars-schedules",
-      "method": "POST",
-      "origin": "https://services.leadconnectorhq.com",
-      "path": "/calendars/schedules",
-      "authRail": "bearer",
-      "transport": "json",
-      "responseMode": "json",
-      "extraHeaders": [],
-      "tree": "documented",
-      "operation": null,
-      "service": "calendars",
-      "query": [],
-      "body": {
-        "typeName": "{ name: string; userId: string; calendarIds: string[]; timezone: string; isDefault: boolean; locationId: string; rules: Array<object>; }",
         "properties": null,
         "confidence": "proven-live"
       },

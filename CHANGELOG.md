@@ -13,6 +13,59 @@ commit bodies carry the detail.
 
 ## [Unreleased]
 
+## [1.45.0] — 2026-12-01
+
+**Twenty-six more typed tools for the brand kit, blogs and platform records, with skill routing for each.**
+
+### Added
+- Brand-kit tools for global colours and custom fonts: `list_custom_colors`, `create_custom_color`,
+  `update_custom_color`, `delete_custom_color`, `import_custom_colors`, `list_custom_fonts`,
+  `set_custom_font_fallback` and `delete_custom_font`. Each one has a live proof run (2026-11-30).
+- Blog tools: `list_blogs`, `list_blog_posts`, `get_blog_post`, `list_blog_taxonomy`, `upsert_blog_taxonomy`,
+  `delete_blog_taxonomy`, `create_blog_post` (always a draft), `update_blog_post` (title, body and slug),
+  `publish_blog_post` (publish, schedule or unpublish), `duplicate_blog_post`, `archive_blog_post` and
+  `delete_blog_post` (to the trash). All twelve are labelled `external-receipt-required`: the tools themselves are not
+  labelled as proven.
+- Platform tools: `manage_custom_field` (creates text fields; renames and deletes), `manage_custom_value` (values;
+  value folders can be created and deleted), `manage_tag`, `list_tasks`, `get_location` and `update_location` (the
+  Facebook URL only). All six are labelled `external-receipt-required`. `list_account_entities` now lists businesses.
+- Skills: `ghl-funnels-pages` covers the brand kit and blogs; `ghl-orientation` has a table of the platform tools and
+  their limits, and its description now triggers on questions about what an account holds or how it is configured;
+  `ghl-system-conventions` points to the field, value and tag tools. Each section lists what has no tool.
+- Skill evals: routing cases for the brand-kit, blog and platform tool families (one per family, not per tool), a
+  held-out paraphrase, and two behaviour cases (a timezone change that no tool can make; archive instead of delete).
+  `evals/RESULTS-2026-11-30.md` records the runs: 36 of 36 in the last one, one run per case, with no server
+  connected.
+
+### Changed
+- The internal endpoint catalogue and the rail ledger are updated.
+
+### Fixed
+- Test fixtures no longer use a placeholder id that also appears in recorded data, so the privacy check passes again.
+
+### Known issues
+- `publish_blog_post` does not check workflows. Publishing makes the post public, and a published workflow with a
+  blog-post trigger can fire. The skill tells the agent to look first and get a yes; the tool does not enforce it.
+- Blogs: no tool for SEO fields, custom code, cover image, category or author assignment, site settings or domain,
+  deleting a site, comments, imports, RSS, moving or unarchiving a post, restoring or permanently deleting a deleted
+  post, version restore or the AI writer. `list_blog_posts` has no filter.
+- Platform: only text custom fields can be created; `update_location` writes no other setting; value folders cannot be
+  renamed; `list_tasks` has no filter; there is no tool that writes a business.
+- Brand kit: no tool for font upload, board typography fonts and variants, import from a website, the missing-assets
+  check or brand voice generation.
+- For 17 routes the endpoint catalogue shows a different host from the one a tool calls (bl-1433). The typed tools
+  are not affected. `describe_endpoint`, or a `raw_request` built from these rows, may pick the wrong host.
+  - New in this release, 12 routes where the tool calls `services.leadconnectorhq.com` and the catalogue says
+    `backend.leadconnectorhq.com`: `GET /blogs/authors`, `PUT /blogs/authors/{id}`, `DELETE /blogs/authors/{id}`,
+    `POST /blogs/authors/update-canonical`, `GET /blogs/categories`, `PUT /blogs/categories/{id}`,
+    `DELETE /blogs/categories/{id}`, `POST /blogs/categories/update-canonical`,
+    `PATCH /brand-boards/custom-fonts/{locationId}/{fontId}`, `GET /locations/{locationId}/timezones`,
+    `GET /locations/{locationId}/customFields` and `GET /locations/{locationId}/customValues`.
+  - Already in 1.44.2, 5 routes: `GET /calendars/{calendarId}`, `GET /events-management/event/{eventId}`,
+    `PUT /events-management/event/{eventId}` and `GET /locations/{locationId}` (the tool calls `services`, the
+    catalogue says `backend`), and `GET /phone-system/numbers/v2/location/{locationId}` (the other way round).
+- The 1.44.2 known issues are unchanged.
+
 ## [1.44.2] — 2026-11-28
 
 **Twelve more typed tools, two course fixes and more proven recipes.**

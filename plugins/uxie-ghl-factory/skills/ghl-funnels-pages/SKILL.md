@@ -1,6 +1,6 @@
 ---
 name: ghl-funnels-pages
-description: Build GoHighLevel funnels, pages and websites via the internal API — create the funnel and its steps, author page content from native elements (not just custom HTML), art-direct it with the compiled stylesheet, bind calendars and products, set tracking and SEO, attach a domain, fix the public path, and audit a site for the references a template install leaves broken. Use when the user asks to build/create a GHL funnel, landing page, website, sales or booking funnel, to restyle one, to add custom HTML, to set tracking, SEO or routing, or when a GHL page renders wrong, 404s, says "Unable to find form", or shows different content in the builder than in public.
+description: Build GoHighLevel funnels, pages and websites via the internal API — create the funnel and its steps, author page content from native elements (not just custom HTML), art-direct it with the compiled stylesheet, bind calendars and products, set tracking and SEO, attach a domain, fix the public path, and audit a site for the references a template install leaves broken. Use when the user asks to build/create a GHL funnel, landing page, website, sales or booking funnel, to restyle one, to add custom HTML, to set tracking, SEO or routing, or when a GHL page renders wrong, 404s, says "Unable to find form", or shows different content in the builder than in public. Also use for the brand kit: brand boards, global (custom) colours, custom fonts and brand voices. Also use for blogs: blog sites, posts (write, publish, schedule), categories and authors.
 ---
 
 # GHL funnels, pages and websites
@@ -400,6 +400,85 @@ serving the old state for 90 s to ~3 min. Read `cf-cache-status` on every sample
 CASING gets a fresh key onto the same row — but it is **not the same request**: a case-varied path
 skips split-test routing and custom security headers. Use it to read page CONTENT only; measure
 routing and headers on the exact path, after the cache window.
+
+## Brand kit: global colours, custom fonts, boards and voices
+
+Global colours (Marketing → Brand Boards → Global settings → Custom colors; the tools' descriptions call them "Global colors") and custom fonts have internal tools. Writes
+preview until `confirm:true` and read back after:
+
+| Job | Tool |
+|---|---|
+| list global colours | `list_custom_colors` |
+| add one | `create_custom_color` (key defaults to the snake-cased name) |
+| edit one | `update_custom_color` (reports not-applied when the read-back differs) |
+| delete one | `delete_custom_color` (needs `expectedName`; proves it gone) |
+| import several | `import_custom_colors` (conflicts duplicate; new rows reported by id) |
+| list custom fonts | `list_custom_fonts` |
+| set a font's fallback | `set_custom_font_fallback` (no change sends nothing) |
+| delete a font | `delete_custom_font` (`expectedName` is the server's label) |
+
+Brand boards (design kits) and brand voices go through the **public** brand-boards actions on the
+ghl MCP server (`brand-boards-v3__*`): list, get, create, update (colours, logos, typography styles,
+renames and voice answers are body fields), set-default and delete. There is no clone action:
+clone = get, then create from the copy. `list_brand_voices` / `create_brand_voice` remain for the
+internal voice rail.
+
+**No tool, do it in the GHL UI:** uploading a font file, a board's typography fonts and variants,
+importing a board from a website URL, the missing-assets check, and generating a brand voice
+(paid AI; never trigger it without the operator's yes).
+
+<!-- rail-ledger:brand-kit -->
+_generated from the rail ledger (mcp-internal/catalog/rail-ledger.json) — do not edit; the whole ledger is `ghl-orientation/references/rail-ledger.md`._
+
+| Job | Decision | Routed today | Internal | Public |
+|---|---|---|---|---|
+| read | undecided | none | `raw_request:GET /brand-boards/{locationId}` | `brand-boards-v3__getBrandBoardsByLocation`, `brand-boards__getBrandBoardsByLocation`, `brand-boards-v3__getBrandBoardById`, `brand-boards__getBrandBoardById` |
+| create | undecided | none | `raw_request:POST /brand-boards` | `brand-boards-v3__createBrandBoard`, `brand-boards__createBrandBoard` |
+| delete | undecided | none | `raw_request:DELETE /brand-boards/{locationId}/{brandBoardId}` | `brand-boards-v3__deleteBrandBoard`, `brand-boards__deleteBrandBoard` |
+
+- **read:** ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token).
+- **create:** ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token).
+- **delete:** ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token).
+
+Internal only: global custom colors (list, add, edit, delete, import from custom values); custom fonts (upload, fallback, delete); brand voice generate (paid AI); board import from a website URL.
+Public only: nothing recorded.
+<!-- /rail-ledger:brand-kit -->
+
+## Blogs: sites, posts, categories and authors
+
+A blog is a funnel of `type:"blog"`; `create_funnel` `kind:"blog"` makes the site (with its Blog
+Home step) and reads it back. Everything else has its own tool:
+
+| Job | Tool |
+|---|---|
+| list blog sites (with post metrics) | `list_blogs` |
+| list one site's posts (every post, no filter) / read one, optionally with versions | `list_blog_posts` / `get_blog_post` |
+| new post (always a DRAFT) / change its title, body (`rawHTML`) or slug | `create_blog_post` / `update_blog_post` |
+| publish, schedule (`publishedAt`, in the future) or unpublish | `publish_blog_post` |
+| copy a post / archive it / delete it (to the trash) | `duplicate_blog_post` / `archive_blog_post` / `delete_blog_post` |
+| list categories or authors | `list_blog_taxonomy` |
+| add or edit a category or author, incl. canonical link | `upsert_blog_taxonomy` |
+| delete a category or author | `delete_blog_taxonomy` |
+
+- 🔴 **`publish_blog_post` does not check workflows.** Publishing makes the post public, and any
+  published workflow with a blog-post trigger on the sub-account can fire. Before publishing or
+  scheduling, look for such a workflow, tell the operator what you found, and get their yes.
+- **Archive is not delete, and not unpublish.** `archive_blog_post` sets the archived flag and keeps the
+  post's status; use `publish_blog_post` `unpublish` if it must stop being published. An archived post can
+  drop out of `list_blog_posts` (read it by id). When the operator wants to keep a post, archive it; never
+  delete it.
+- An edit sends the whole editor body, never a partial one: a partial PUT is refused with 422.
+  `update_blog_post` builds it from the post it reads first.
+- Categories and authors have no read-by-id route; the tools read back from the paged list.
+- A post's SEO fields, custom code, cover image and alt text, and its category or author assignment are
+  not offered by `update_blog_post`. Set them in the editor.
+
+Writes on an existing post, category or author need its current title or name as `expectedName`. Every
+write previews until `confirm:true` and reads back after.
+
+**No tool, do it in the GHL UI:** site settings, SEO and custom code, domain and advanced settings, deleting a blog
+site, migrating, the sitemap, previews, comments, imports (URL, CSV, RSS), RSS feeds, moving a
+post, unarchiving a post, restoring or permanently deleting a deleted post (`delete_blog_post` is a soft delete), restoring a post version, and the AI writer (paid; never without the operator's yes).
 
 ## Which rail, per job
 

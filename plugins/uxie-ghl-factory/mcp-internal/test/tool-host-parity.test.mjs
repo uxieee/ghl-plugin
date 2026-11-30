@@ -90,6 +90,10 @@ const KNOWN_HOST_DISAGREEMENTS = new Map([
   ['/objects/', 'BOTH hosts are live — differential 2026-09-21: GET /objects/?locationId= returns 200 from backend AND from services with byte-identical bodies (same three object ids, same labels, same addRecordConfiguration), differing only in traceId. The entity sweep dials backend and has done on every build; the catalogue row naming services follows the client, which pins its base URL there. Both are right'],
   ['/products/', 'BOTH hosts are live — differential 2026-09-21: GET /products/?locationId=&limit=1 returns 200 from backend AND from services, byte-identical down to the nested price row and the total, differing only in traceId. A POSITIVE CONTROL rather than an empty list: the body carries a real product and a real price, so this is the service answering and not a host swallowing the prefix. The entity sweep dials backend'],
   ['/integrations/facebook/', 'BOTH hosts are live — differential 2026-09-21: GET /integrations/facebook/{loc}/pages?getAll=true returns 200 from backend AND from services with an identical body. ⚠️ Weaker evidence than its two siblings above: this account has no connected pages, so both sides return pages:[]. It is not a NULL result — the envelope carries the service\'s own isConnected:true / isMappingsCompleted:true / total:0, which a host merely swallowing the prefix would not produce — but the strong positive controls are /objects/ and /products/, and this entry rides on the same measurement session rather than on a discriminating answer of its own. Re-measure on an account WITH a connected page before treating it as settled'],
+  // Added 2026-12-01 (bl-1429 plugin sync): the 2026-11-30 platform CRM wave documented these routes on services, so the
+  // catalogue rows moved there. Each host is live-proven by its own run, not by a same-hour differential.
+  ['/locations/{loc}/tags', 'BOTH hosts are live, each proven by a write read back on a separate request: backend on 2026-09-23 (create {name} 201, then a list read) and services on 2026-11-30 (rename 200, then delete 200, each confirmed by a separate list read). No same-hour differential has been run. The workflow tools dial backend, where they were live-fired; the catalogue rows naming services are also correct'],
+  ['/locations/{loc}/customFields', 'BOTH hosts are live, each proven by a write read back on a separate request: backend on 2026-08-31 (field filing into folders) and services on 2026-11-30 (field create, rename, GET-by-id and delete). No same-hour differential has been run. create_custom_field_folder and edit_workflow dial backend; the catalogue rows naming services are also correct'],
 ]);
 const knownReason = (path) => {
   for (const [needle, why] of KNOWN_HOST_DISAGREEMENTS) if (path.includes(needle)) return why;
@@ -147,6 +151,58 @@ const NAMED_TOOL_PATH_EXCEPTIONS = new Set([
   'update_schedule PUT /calendars/schedules/{}',
   'update_service_price PUT /calendars/services/{}',
   'set_location_calendar_language GET /locations/{}',
+  // W9 P2 brand-kit tools: every custom-color and custom-font write ran on services in the 2026-11-30 brand-kit B/D runs
+  // (proven live on TEST objects 2026-11-30, read back on separate GETs). The catalogue rows are source-mined and say backend.
+  'create_custom_color POST /brand-boards/custom-colors',
+  'update_custom_color PUT /brand-boards/custom-colors/{}/{}',
+  'delete_custom_color DELETE /brand-boards/custom-colors/{}/{}',
+  'import_custom_colors POST /brand-boards/custom-colors/import',
+  'set_custom_font_fallback PATCH /brand-boards/custom-fonts/{}/{}',
+  'delete_custom_font DELETE /brand-boards/custom-fonts/{}/{}',
+  // W9 P2 platform tools: each route ran on this host in the 2026-11-30 platform runs (TEST objects, read back on
+  // separate requests; the 2026-11-30 platform proof runs TSR/CRF, W4/W4X, P5/P2X/P4X, P6/PRV). The catalogue
+  // rows are source-mined and name the other host.
+  'list_tasks POST /locations/{}/tasks/search',
+  'get_location GET /locations/{}',
+  'get_location GET /locations/{}/timezones',
+  'update_location GET /locations/{}',
+  'manage_custom_value GET /locations/{}/customValues',
+  'manage_custom_value GET /locations/{}/customValues/search',
+  'manage_custom_value POST /locations/{}/customValues',
+  'manage_custom_value DELETE /locations/{}/customValues/{}',
+  // W9 P2 blog tools: every route ran on services in the 2026-11-30 blog W1/W2 runs (TEST objects, read back on
+  // separate requests; knowledge corpus/blogs). The catalogue rows are source-mined and say backend.
+  'delete_blog_post DELETE /blogs/posts/{}/{}',
+  'delete_blog_post GET /blogs/posts/{}',
+  'delete_blog_post GET /blogs/posts/all',
+  'delete_blog_taxonomy DELETE /blogs/authors/{}',
+  'delete_blog_taxonomy DELETE /blogs/categories/{}',
+  'delete_blog_taxonomy GET /blogs/authors',
+  'delete_blog_taxonomy GET /blogs/categories',
+  'get_blog_post GET /blogs/posts/{}',
+  'get_blog_post GET /blogs/posts/versions',
+  'list_blog_posts GET /blogs/posts/all',
+  'list_blog_taxonomy GET /blogs/authors',
+  'list_blog_taxonomy GET /blogs/categories',
+  'upsert_blog_taxonomy GET /blogs/authors',
+  'upsert_blog_taxonomy GET /blogs/categories',
+  'upsert_blog_taxonomy POST /blogs/authors',
+  'upsert_blog_taxonomy POST /blogs/authors/update-canonical',
+  'upsert_blog_taxonomy POST /blogs/categories',
+  'upsert_blog_taxonomy POST /blogs/categories/update-canonical',
+  'upsert_blog_taxonomy PUT /blogs/authors/{}',
+  'upsert_blog_taxonomy PUT /blogs/categories/{}',
+  'archive_blog_post GET /blogs/posts/{}',
+  'archive_blog_post POST /blogs/posts/archive',
+  'create_blog_post GET /blogs/posts/all',
+  'create_blog_post POST /blogs/posts',
+  'duplicate_blog_post GET /blogs/posts/{}',
+  'duplicate_blog_post GET /blogs/posts/all',
+  'duplicate_blog_post POST /blogs/posts/duplicate',
+  'publish_blog_post GET /blogs/posts/{}',
+  'publish_blog_post PUT /blogs/posts/{}',
+  'update_blog_post GET /blogs/posts/{}',
+  'update_blog_post PUT /blogs/posts/{}',
 ]);
 
 test('every tool capability the catalogue knows agrees with the catalogue on ORIGIN', () => {

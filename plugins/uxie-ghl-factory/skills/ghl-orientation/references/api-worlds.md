@@ -162,6 +162,7 @@ _generated from the rail ledger (mcp-internal/catalog/rail-ledger.json) — do n
 | blogs | create, edit | none yet | none |
 | email-templates | read, create | none yet | public |
 | countdown-timers | read, use | none yet | internal |
+| brand-kit | read, create, delete | none yet | none |
 <!-- /rail-ledger:summary -->
 
 

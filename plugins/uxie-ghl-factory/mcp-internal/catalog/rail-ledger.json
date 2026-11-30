@@ -185,6 +185,16 @@
       "surface": "funnels",
       "internalOnly": [],
       "publicOnly": []
+    },
+    "brand-kit": {
+      "surface": "brand-kit",
+      "internalOnly": [
+        "global custom colors (list, add, edit, delete, import from custom values)",
+        "custom fonts (upload, fallback, delete)",
+        "brand voice generate (paid AI)",
+        "board import from a website URL"
+      ],
+      "publicOnly": []
     }
   },
   "rows": [
@@ -2134,6 +2144,96 @@
         "why": "The page builder countdown elements (countdown, minute-timer, day-timer) and marketing-countdown (binds a saved timer by id) are in the closed element set. A marketing-countdown must name a saved timer that exists."
       },
       "decision": "undecided"
+    },
+    {
+      "product": "brand-kit",
+      "job": "read",
+      "internal": {
+        "can": "list boards, read a board",
+        "tools": [
+          "raw_request:GET /brand-boards/{locationId}"
+        ],
+        "proof": [
+          "sniff:[private capture]"
+        ]
+      },
+      "public": {
+        "can": "list design kits, read one",
+        "actions": [
+          "brand-boards-v3__getBrandBoardsByLocation",
+          "brand-boards__getBrandBoardsByLocation",
+          "brand-boards-v3__getBrandBoardById",
+          "brand-boards__getBrandBoardById"
+        ],
+        "proof": []
+      },
+      "sharedPaths": [
+        "GET /brand-boards/{locationId}",
+        "GET /brand-boards/{locationId}/{brandBoardId}"
+      ],
+      "routing": {
+        "current": "none",
+        "why": "ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token)."
+      },
+      "decision": "undecided"
+    },
+    {
+      "product": "brand-kit",
+      "job": "create",
+      "internal": {
+        "can": "create a board",
+        "tools": [
+          "raw_request:POST /brand-boards"
+        ],
+        "proof": [
+          "sniff:[private capture]"
+        ]
+      },
+      "public": {
+        "can": "create a design kit",
+        "actions": [
+          "brand-boards-v3__createBrandBoard",
+          "brand-boards__createBrandBoard"
+        ],
+        "proof": []
+      },
+      "sharedPaths": [
+        "POST /brand-boards"
+      ],
+      "routing": {
+        "current": "none",
+        "why": "ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token)."
+      },
+      "decision": "undecided"
+    },
+    {
+      "product": "brand-kit",
+      "job": "delete",
+      "internal": {
+        "can": "delete a board",
+        "tools": [
+          "raw_request:DELETE /brand-boards/{locationId}/{brandBoardId}"
+        ],
+        "proof": [
+          "sniff:[private capture]"
+        ]
+      },
+      "public": {
+        "can": "delete a design kit",
+        "actions": [
+          "brand-boards-v3__deleteBrandBoard",
+          "brand-boards__deleteBrandBoard"
+        ],
+        "proof": []
+      },
+      "sharedPaths": [
+        "DELETE /brand-boards/{locationId}/{brandBoardId}"
+      ],
+      "routing": {
+        "current": "none",
+        "why": "ghl-funnels-pages routes brand boards; W9 phase 2 intends the public rail for the units with a public twin (X1 met by the existing sandbox token)."
+      },
+      "decision": "undecided"
     }
   ],
   "unledgered": [
@@ -2146,16 +2246,24 @@
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (custom objects)"
     },
     {
-      "opKey": "DELETE /brand-boards/{}/{}",
-      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (brand kit)"
-    },
-    {
       "opKey": "DELETE /chat-widget/{}/{}",
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9"
     },
     {
       "opKey": "DELETE /contacts/{}",
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (contacts records)"
+    },
+    {
+      "opKey": "DELETE /locations/{}/customFields/{}",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
+    },
+    {
+      "opKey": "DELETE /locations/{}/customValues/{}",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
+    },
+    {
+      "opKey": "DELETE /locations/{}/tags/{}",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
     },
     {
       "opKey": "GET /ad-publishing/facebook/ad-accounts/{}",
@@ -2194,12 +2302,8 @@
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (custom objects)"
     },
     {
-      "opKey": "GET /brand-boards/{}",
-      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (brand kit)"
-    },
-    {
-      "opKey": "GET /brand-boards/{}/{}",
-      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (brand kit)"
+      "opKey": "GET /blogs/posts/all",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9"
     },
     {
       "opKey": "GET /calendars",
@@ -2267,6 +2371,10 @@
     },
     {
       "opKey": "GET /locations/{}",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
+    },
+    {
+      "opKey": "GET /locations/{}/tags/{}",
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
     },
     {
@@ -2338,10 +2446,6 @@
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (custom objects)"
     },
     {
-      "opKey": "POST /brand-boards",
-      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (brand kit)"
-    },
-    {
       "opKey": "POST /calendars",
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9"
     },
@@ -2376,6 +2480,10 @@
     {
       "opKey": "POST /conversations/messages",
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (conversations)"
+    },
+    {
+      "opKey": "POST /forms/upload-custom-files",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9"
     },
     {
       "opKey": "POST /invoices/estimate/template",
@@ -2451,6 +2559,10 @@
     },
     {
       "opKey": "PUT /locations/{}",
+      "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
+    },
+    {
+      "opKey": "PUT /locations/{}/tags/{}",
       "reason": "shared path outside the ledger's 18 products; its rail choice belongs to W9 (location settings)"
     },
     {

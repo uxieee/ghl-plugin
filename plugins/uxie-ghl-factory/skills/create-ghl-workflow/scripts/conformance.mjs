@@ -810,8 +810,8 @@ if (wid) {
   const probeAssets = (templates) => validateAssets((m, p, b) => gwDirect.call(m, p, b), LOCATION, { templates, triggers: [] });
   const control = await probeAssets([{ id: 's1', type: 'add_contact_tag', name: 'Control', attributes: { tags: ['test-conf'] } }]);
   const dangling = await probeAssets([{ id: 's1', type: 'create_opportunity', name: 'Dangling',
-    attributes: { pipeline_id: '00000000-0000-4000-8000-000000000001',
-      pipeline_stage_id: '00000000-0000-4000-8000-000000000001', status: 'open', name: 'x' } }]);
+    attributes: { pipeline_id: '00000000-0000-4000-8000-0000000000f1',
+      pipeline_stage_id: '00000000-0000-4000-8000-0000000000f1', status: 'open', name: 'x' } }]);
   check(control.checked === true && (control.errors ?? []).length === 0,
     'CONTROL: a step referencing nothing reports no broken references', control.skipped ?? JSON.stringify(control.errors));
   check(dangling.checked === true && (dangling.errors ?? []).length > 0,

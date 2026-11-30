@@ -1,0 +1,28 @@
+{
+  "tool": "set_custom_font_fallback",
+  "surfaces": [
+    "brand-kit"
+  ],
+  "runs": [
+    {
+      "at": "2026-11-30",
+      "result": "pass",
+      "how": "manual",
+      "evidence": [
+        "commit:556588af6ee99db8daef9a6f9477553de12021d1"
+      ],
+      "location": "…zn6B"
+    }
+  ],
+  "depends": {
+    "hashedAt": "2026-11-30",
+    "endpoints": {
+      "GET https://services.leadconnectorhq.com /brand-boards/custom-fonts/{}": "a9da0a35f6240f887ccbd414c261119e2187c1966fc6a991c5a00c15b9d4756d"
+    },
+    "builds": {},
+    "code": {
+      "plugins/uxie-ghl-factory/mcp-internal/core/brand-kit-tools.mjs#set_custom_font_fallback": "c3b6fb86944ddfb69b748559e9890de7ab04b5b4d5dad0f2cc60e0b5183a86d2",
+      "plugins/uxie-ghl-factory/mcp-internal/core/errors.mjs": "47044d66661150a4ba4f29bc27e4bd139ad809f8bd3aa73fa3d6bd4684414502"
+    }
+  }
+}
