@@ -12879,8 +12879,15 @@
       "kind": "read",
       "reach": "source-only",
       "coveredBy": [
+        "archive_blog_post",
+        "create_blog_post",
         "create_funnel",
-        "list_blogs"
+        "delete_blog_post",
+        "duplicate_blog_post",
+        "list_blog_posts",
+        "list_blogs",
+        "publish_blog_post",
+        "update_blog_post"
       ],
       "rawCallable": true,
       "transport": "json",
@@ -57997,8 +58004,15 @@
         "agency-admin-bearer"
       ],
       "coveredBy": [
+        "archive_blog_post",
+        "create_blog_post",
         "create_funnel",
-        "list_blogs"
+        "delete_blog_post",
+        "duplicate_blog_post",
+        "list_blog_posts",
+        "list_blogs",
+        "publish_blog_post",
+        "update_blog_post"
       ],
       "rawCallable": true,
       "transport": "json",

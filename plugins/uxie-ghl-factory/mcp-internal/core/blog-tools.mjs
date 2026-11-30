@@ -14,6 +14,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PAGE = 5; // limit=100 is 422 on these lists
 const MAX_PAGES = 200;
 const SITE_PAGE = 100;
+const SITE_LIST = { method: 'GET', path: '/funnels/funnel/blog/list/', origin: SERVICES };
 const KINDS = { category: { path: 'categories', key: 'categories', nameKey: 'label' }, author: { path: 'authors', key: 'authors', nameKey: 'name' } };
 const idOf = (r) => r?._id ?? r?.id;
 const postRow = (r) => ({ id: idOf(r), title: r.title, status: r.status, publishedAt: r.publishedAt, archived: r.archived, urlSlug: r.urlSlug, blogId: r.blogId, updatedAt: r.updatedAt });
@@ -61,6 +62,15 @@ async function listSites(gw, loc) {
   if (rows.length !== count) return { error: fail(CODES.ENGINE_ABORT, `read ${rows.length} sites but the list says ${count}.`, 'Nothing was concluded; retry.') };
   return { rows };
 }
+// The location binding checks a tool's ARGUMENTS; it never sees a stored record. So nothing here rests on GHL scoping
+// these routes by the locationId in the request (not proven either way, bl-1434): a post is used only when its own read
+// names the called location, and a blog id only when that location's site list holds it. Both fail closed.
+async function siteRefusal(gw, loc, blogId) {
+  const { rows, error } = await listSites(gw, loc);
+  if (error) return error;
+  if (!rows.some((s) => idOf(s) === blogId)) return fail(CODES.VALIDATION_FAILED, 'refused: that blog site is not on this sub-account', 'Nothing was sent. Take blogId from list_blogs on this sub-account.');
+  return null;
+}
 const listTax = (gw, loc, kind) => pageAll(gw, `/blogs/${KINDS[kind].path}?locationId=${loc}`, KINDS[kind].key);
 const listPosts = (gw, loc, blogId) => pageAll(gw, `/blogs/posts/all?locationId=${loc}&blogId=${blogId}`, 'blogs');
 async function readPost(gw, loc, id) {
@@ -69,12 +79,15 @@ async function readPost(gw, loc, id) {
   if (!r.ok) return { error: fromHttp(r.status, r.json) };
   const p = r.json?.data?.blogPost ?? r.json?.blogPost;
   if (!p) return { error: fail(CODES.ENGINE_ABORT, 'the post read carried no blogPost.', 'Nothing was concluded; retry.') };
+  if (p.locationId !== loc) return { error: fail(CODES.VALIDATION_FAILED, 'refused: that post does not belong to this sub-account (its read names another location, or none)', 'Take the id from list_blog_posts on this sub-account.') };
   return { post: p };
 }
-// exactly one row with that id AND the expected name, and that name on no other row
-function proveTarget(rows, id, expectedName, nameOf) {
+// exactly one row with that id, naming the called location (missing = refuse: the PUT/DELETE paths carry no location),
+// AND the expected name, and that name on no other row
+function proveTarget(rows, id, expectedName, nameOf, loc) {
   const byId = rows.filter((r) => idOf(r) === id);
   if (byId.length !== 1) return `${byId.length} rows carry that id`;
+  if (byId[0].locationId !== loc) return 'that row does not belong to this sub-account (it names another location, or none)';
   if (nameOf(byId[0]) !== expectedName) return 'the stored name does not match expectedName';
   if (rows.filter((r) => nameOf(r) === expectedName).length !== 1) return 'that name is on more than one row';
   return null;
@@ -86,18 +99,20 @@ export function editorBody(post, changes) {
 }
 
 const slugOf = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-// read by id, refuse unless the stored title is expectedName
+// read by id; refuse unless it is this location's post (readPost), titled expectedName, on one of this location's sites
 async function provePost(gw, args) {
   const r = await readPost(gw, args.locationId, args.postId);
   if (r.error) return { refusal: r.error };
   if (r.missing) return { refusal: fail(CODES.VALIDATION_FAILED, 'refused: no post with that id', 'Nothing was sent.') };
   if (r.post.title !== args.expectedName) return { refusal: fail(CODES.VALIDATION_FAILED, 'refused: the stored title does not match expectedName', 'Nothing was sent.') };
+  const offSite = await siteRefusal(gw, args.locationId, r.post.blogId);
+  if (offSite) return { refusal: offSite };
   return { post: r.post };
 }
 // the editor PUT, previewed unless confirm, read back by id on a separate request
 async function putPost(gw, args, changes) {
   const pre = await provePost(gw, args); if (pre.refusal) return pre.refusal;
-  const body = editorBody(pre.post, changes);
+  const body = { ...editorBody(pre.post, changes), locationId: args.locationId };
   if (!args.confirm) return ok({ preview: true, before: postRow(pre.post), changes, note: 'Preview only: one read, no write.' });
   const p = await gw.call('PUT', `/blogs/posts/${args.postId}`, body);
   if (!p.ok) return fromHttp(p.status, p.json);
@@ -118,7 +133,7 @@ export function makeBlogTools(deps) {
       description: describe('list_blogs', 'List the sub-account\'s blog sites (Sites → Blogs; GET /funnels/funnel/blog/list/) with the post totals (GET /blogs/posts/metrics) — risk: read. Reads only.'),
       inputSchema: schema({ locationId: z.string() }),
       capabilities: [
-        { method: 'GET', path: '/funnels/funnel/blog/list/', origin: SERVICES },
+        SITE_LIST,
         { method: 'GET', path: '/blogs/posts/metrics', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {
@@ -131,19 +146,21 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'list_blog_posts',
-      description: describe('list_blog_posts', 'List every post of one blog site (GET /blogs/posts/all, paged at 5 until the count) — risk: read. Archived posts can be missing from this list; read them with get_blog_post.'),
+      description: describe('list_blog_posts', 'List every post of one blog site (GET /blogs/posts/all, paged at 5 until the count) — risk: read. Refuses a blogId that is not one of the sub-account\'s sites. Archived posts can be missing from this list; read them with get_blog_post.'),
       inputSchema: schema({ locationId: z.string(), blogId: z.string() }),
-      capabilities: [{ method: 'GET', path: '/blogs/posts/all', origin: SERVICES }],
+      capabilities: [SITE_LIST, { method: 'GET', path: '/blogs/posts/all', origin: SERVICES }],
       handler: async (args, h) => guard(async () => {
         const bad = checkIds(args, 'blogId'); if (bad) return bad;
-        const { rows, error } = await listPosts(gwFor(args, h), args.locationId, args.blogId);
+        const gw = gwFor(args, h);
+        const offSite = await siteRefusal(gw, args.locationId, args.blogId); if (offSite) return offSite;
+        const { rows, error } = await listPosts(gw, args.locationId, args.blogId);
         if (error) return error;
         return ok({ count: rows.length, posts: rows.map(postRow) });
       }, args),
     },
     {
       name: 'get_blog_post',
-      description: describe('get_blog_post', 'Read one blog post by id (GET /blogs/posts/{id}), optionally with its saved versions (GET /blogs/posts/versions) — risk: read.'),
+      description: describe('get_blog_post', 'Read one blog post by id (GET /blogs/posts/{id}), optionally with its saved versions (GET /blogs/posts/versions) — risk: read. Refuses a post whose read names another sub-account.'),
       inputSchema: schema({ locationId: z.string(), postId: z.string(), versions: z.boolean().default(false) }),
       capabilities: [
         { method: 'GET', path: '/blogs/posts/{postId}', origin: SERVICES },
@@ -181,7 +198,7 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'upsert_blog_taxonomy',
-      description: describe('upsert_blog_taxonomy', 'Create or edit one blog category or author. Create: POST /blogs/categories {label, urlSlug, locationId} or POST /blogs/authors {name, locationId}. Edit (with id + expectedName): PUT /blogs/{kind}/{id} with the stored row plus the changes; canonicalLink goes through POST /blogs/{kind}/update-canonical with asset as a one-row array — risk: write. Preview unless confirm. Reads the list back on a separate request.'),
+      description: describe('upsert_blog_taxonomy', 'Create or edit one blog category or author. Create: POST /blogs/categories {label, urlSlug, locationId} or POST /blogs/authors {name, locationId}. Edit (with id + expectedName): PUT /blogs/{kind}/{id} with the stored row plus the changes; canonicalLink goes through POST /blogs/{kind}/update-canonical with asset as a one-row array — risk: write. Edit refuses a row that does not name this sub-account. Preview unless confirm. Reads the list back on a separate request.'),
       inputSchema: schema({ locationId: z.string(), kind: kindEnum, id: z.string().optional(), expectedName: z.string().optional(), name: z.string().min(1).max(200).optional(), urlSlug: z.string().regex(SLUG).optional(), description: z.string().max(2000).optional(), canonicalLink: z.string().url().optional(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/categories', origin: SERVICES },
@@ -212,7 +229,7 @@ export function makeBlogTools(deps) {
           return ok({ outcome: hits.length === 1 ? 'created' : 'unconfirmed', row: hits.length === 1 ? taxRow(args.kind, hits[0]) : null, httpStatus: c.status });
         }
         if (args.expectedName === undefined) return fail(CODES.VALIDATION_FAILED, 'expectedName is required to edit', 'Pass the stored name from list_blog_taxonomy.');
-        const why = proveTarget(pre.rows, args.id, args.expectedName, nameOf);
+        const why = proveTarget(pre.rows, args.id, args.expectedName, nameOf, args.locationId);
         if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, 'Nothing was sent. Check with list_blog_taxonomy.');
         const before = pre.rows.find((r) => idOf(r) === args.id);
         const changes = {};
@@ -234,7 +251,7 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'delete_blog_taxonomy',
-      description: describe('delete_blog_taxonomy', 'Delete one blog category or author (DELETE /blogs/{kind}/{id}) — risk: destructive. Refuses unless a fresh paged list shows exactly that id with expectedName, and that name once. Needs confirm. Re-lists after: the id must be gone.'),
+      description: describe('delete_blog_taxonomy', 'Delete one blog category or author (DELETE /blogs/{kind}/{id}) — risk: destructive. Refuses unless a fresh paged list shows exactly that id with expectedName, the row names this sub-account, and that name is listed once. Needs confirm. Re-lists after: the id must be gone.'),
       inputSchema: schema({ locationId: z.string(), kind: kindEnum, id: z.string(), expectedName: z.string(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/categories', origin: SERVICES },
@@ -247,7 +264,7 @@ export function makeBlogTools(deps) {
         const K = KINDS[args.kind]; const nameOf = (r) => r[K.nameKey];
         const gw = gwFor(args, h);
         const pre = await listTax(gw, args.locationId, args.kind); if (pre.error) return pre.error;
-        const why = proveTarget(pre.rows, args.id, args.expectedName, nameOf);
+        const why = proveTarget(pre.rows, args.id, args.expectedName, nameOf, args.locationId);
         if (why) return fail(CODES.VALIDATION_FAILED, `refused: ${why}`, 'Nothing was sent. Check with list_blog_taxonomy.');
         if (!args.confirm) return ok({ preview: true, target: taxRow(args.kind, pre.rows.find((r) => idOf(r) === args.id)), note: 'Preview only. Confirm to delete.' });
         const d = await gw.call('DELETE', `/blogs/${K.path}/${args.id}?locationId=${args.locationId}`);
@@ -259,20 +276,18 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'delete_blog_post',
-      description: describe('delete_blog_post', 'Delete one blog post (DELETE /blogs/posts/{locationId}/{id}; it goes to the trash) — risk: destructive. Refuses unless a fresh read by id carries expectedName and the site\'s paged list holds that title at most once. Needs confirm. Reads back: the id must be gone from the list and the read by id 404.'),
+      description: describe('delete_blog_post', 'Delete one blog post (DELETE /blogs/posts/{locationId}/{id}; it goes to the trash) — risk: destructive. Refuses unless a fresh read by id shows this sub-account\'s post on one of its blog sites, titled expectedName, and the site\'s paged list holds that title at most once. Needs confirm. Reads back: the id must be gone from the list and the read by id 404.'),
       inputSchema: schema({ locationId: z.string(), postId: z.string(), expectedName: z.string(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/posts/{postId}', origin: SERVICES },
         { method: 'GET', path: '/blogs/posts/all', origin: SERVICES },
+        SITE_LIST,
         { method: 'DELETE', path: '/blogs/posts/{locationId}/{postId}', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {
         const bad = checkIds(args, 'postId'); if (bad) return bad;
         const gw = gwFor(args, h);
-        const pre = await readPost(gw, args.locationId, args.postId);
-        if (pre.error) return pre.error;
-        if (pre.missing) return fail(CODES.VALIDATION_FAILED, 'refused: no post with that id', 'Nothing was sent.');
-        if (pre.post.title !== args.expectedName) return fail(CODES.VALIDATION_FAILED, 'refused: the stored title does not match expectedName', 'Nothing was sent.');
+        const pre = await provePost(gw, args); if (pre.refusal) return pre.refusal;
         const list = await listPosts(gw, args.locationId, pre.post.blogId); if (list.error) return list.error;
         const others = list.rows.filter((r) => r.title === args.expectedName && idOf(r) !== args.postId);
         if (others.length) return fail(CODES.VALIDATION_FAILED, 'refused: that title is on another post too', 'Nothing was sent.');
@@ -287,15 +302,17 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'create_blog_post',
-      description: describe('create_blog_post', 'Create one DRAFT blog post on a blog site (POST /blogs/posts {title, locationId, blogId, status: "DRAFT", rawHTML, urlSlug}) — risk: write. Preview unless confirm. Takes the id from an exact-title re-list on a separate request.'),
+      description: describe('create_blog_post', 'Create one DRAFT blog post on a blog site (POST /blogs/posts {title, locationId, blogId, status: "DRAFT", rawHTML, urlSlug}) — risk: write. Refuses a blogId that is not one of the sub-account\'s sites. Preview unless confirm. Takes the id from an exact-title re-list on a separate request.'),
       inputSchema: schema({ locationId: z.string(), blogId: z.string(), title: z.string().min(1).max(300), rawHTML: z.string().max(500000).default(''), urlSlug: z.string().regex(SLUG).optional(), confirm }),
       capabilities: [
+        SITE_LIST,
         { method: 'GET', path: '/blogs/posts/all', origin: SERVICES },
         { method: 'POST', path: '/blogs/posts', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {
         const bad = checkIds(args, 'blogId'); if (bad) return bad;
         const gw = gwFor(args, h);
+        const offSite = await siteRefusal(gw, args.locationId, args.blogId); if (offSite) return offSite;
         const pre = await listPosts(gw, args.locationId, args.blogId); if (pre.error) return pre.error;
         if (pre.rows.some((r) => r.title === args.title)) return fail(CODES.VALIDATION_FAILED, 'a post with that title already exists on this site', 'Pick a unique title, or edit that post.');
         const body = { title: args.title, locationId: args.locationId, blogId: args.blogId, status: 'DRAFT', rawHTML: args.rawHTML ?? '', urlSlug: args.urlSlug ?? slugOf(args.title) };
@@ -309,10 +326,11 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'update_blog_post',
-      description: describe('update_blog_post', 'Edit a blog post\'s title, body or slug (PUT /blogs/posts/{id} with the editor\'s whole body: the read minus server keys, isAutoSave false) — risk: write. Refuses unless the read by id carries expectedName. Preview unless confirm. Reads back by id: before, after and applied. SEO, custom code, cover image and category/author assignment are not offered (uncited keys answered 422).'),
+      description: describe('update_blog_post', 'Edit a blog post\'s title, body or slug (PUT /blogs/posts/{id} with the editor\'s whole body: the read minus server keys, isAutoSave false) — risk: write. Refuses unless the read by id shows this sub-account\'s post on one of its blog sites, titled expectedName. Preview unless confirm. Reads back by id: before, after and applied. SEO, custom code, cover image and category/author assignment are not offered (uncited keys answered 422).'),
       inputSchema: schema({ locationId: z.string(), postId: z.string(), expectedName: z.string(), title: z.string().min(1).max(300).optional(), rawHTML: z.string().max(500000).optional(), urlSlug: z.string().regex(SLUG).optional(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/posts/{postId}', origin: SERVICES },
+        SITE_LIST,
         { method: 'PUT', path: '/blogs/posts/{postId}', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {
@@ -325,10 +343,11 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'publish_blog_post',
-      description: describe('publish_blog_post', 'Publish, schedule or unpublish one blog post (the editor PUT /blogs/posts/{id} with status PUBLISHED, SCHEDULED + publishedAt, or DRAFT) — risk: write; publishing makes the post public, and any published workflow with a blog-post trigger on the sub-account can fire. Refuses unless the read by id carries expectedName. Preview unless confirm. Reads back by id. The public page itself is not checked.'),
+      description: describe('publish_blog_post', 'Publish, schedule or unpublish one blog post (the editor PUT /blogs/posts/{id} with status PUBLISHED, SCHEDULED + publishedAt, or DRAFT) — risk: write; publishing makes the post public, and any published workflow with a blog-post trigger on the sub-account can fire. Refuses unless the read by id shows this sub-account\'s post on one of its blog sites, titled expectedName. Preview unless confirm. Reads back by id. The public page itself is not checked.'),
       inputSchema: schema({ locationId: z.string(), postId: z.string(), expectedName: z.string(), action: z.enum(['publish', 'schedule', 'unpublish']), publishedAt: z.string().datetime().optional(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/posts/{postId}', origin: SERVICES },
+        SITE_LIST,
         { method: 'PUT', path: '/blogs/posts/{postId}', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {
@@ -342,11 +361,12 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'duplicate_blog_post',
-      description: describe('duplicate_blog_post', 'Duplicate one blog post (POST /blogs/posts/duplicate {postId, locationId}; the copy is titled "<title> - Copy") — risk: write. Refuses unless the read by id carries expectedName. Preview unless confirm. Re-lists the site after and returns the new copy.'),
+      description: describe('duplicate_blog_post', 'Duplicate one blog post (POST /blogs/posts/duplicate {postId, locationId}; the copy is titled "<title> - Copy") — risk: write. Refuses unless the read by id shows this sub-account\'s post on one of its blog sites, titled expectedName. Preview unless confirm. Re-lists the site after and returns the new copy.'),
       inputSchema: schema({ locationId: z.string(), postId: z.string(), expectedName: z.string(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/posts/{postId}', origin: SERVICES },
         { method: 'GET', path: '/blogs/posts/all', origin: SERVICES },
+        SITE_LIST,
         { method: 'POST', path: '/blogs/posts/duplicate', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {
@@ -365,10 +385,11 @@ export function makeBlogTools(deps) {
     },
     {
       name: 'archive_blog_post',
-      description: describe('archive_blog_post', 'Archive one blog post (POST /blogs/posts/archive {postId, locationId, status}; sets archived, keeps status; an archived post can drop out of the list) — risk: write. Refuses unless the read by id carries expectedName. Preview unless confirm. Reads back by id: archived must be true.'),
+      description: describe('archive_blog_post', 'Archive one blog post (POST /blogs/posts/archive {postId, locationId, status}; sets archived, keeps status; an archived post can drop out of the list) — risk: write. Refuses unless the read by id shows this sub-account\'s post on one of its blog sites, titled expectedName. Preview unless confirm. Reads back by id: archived must be true.'),
       inputSchema: schema({ locationId: z.string(), postId: z.string(), expectedName: z.string(), confirm }),
       capabilities: [
         { method: 'GET', path: '/blogs/posts/{postId}', origin: SERVICES },
+        SITE_LIST,
         { method: 'POST', path: '/blogs/posts/archive', origin: SERVICES },
       ],
       handler: async (args, h) => guard(async () => {

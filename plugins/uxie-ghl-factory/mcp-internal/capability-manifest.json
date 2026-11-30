@@ -3007,6 +3007,11 @@
   {
     "tool": "list_blog_posts",
     "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
+  },
+  {
+    "tool": "list_blog_posts",
+    "method": "GET",
     "path": "/blogs/posts/all"
   },
   {
@@ -3101,8 +3106,18 @@
   },
   {
     "tool": "delete_blog_post",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
+  },
+  {
+    "tool": "delete_blog_post",
     "method": "DELETE",
     "path": "/blogs/posts/{locationId}/{postId}"
+  },
+  {
+    "tool": "create_blog_post",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
   },
   {
     "tool": "create_blog_post",
@@ -3121,6 +3136,11 @@
   },
   {
     "tool": "update_blog_post",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
+  },
+  {
+    "tool": "update_blog_post",
     "method": "PUT",
     "path": "/blogs/posts/{postId}"
   },
@@ -3128,6 +3148,11 @@
     "tool": "publish_blog_post",
     "method": "GET",
     "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "publish_blog_post",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
   },
   {
     "tool": "publish_blog_post",
@@ -3146,6 +3171,11 @@
   },
   {
     "tool": "duplicate_blog_post",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
+  },
+  {
+    "tool": "duplicate_blog_post",
     "method": "POST",
     "path": "/blogs/posts/duplicate"
   },
@@ -3153,6 +3183,11 @@
     "tool": "archive_blog_post",
     "method": "GET",
     "path": "/blogs/posts/{postId}"
+  },
+  {
+    "tool": "archive_blog_post",
+    "method": "GET",
+    "path": "/funnels/funnel/blog/list/"
   },
   {
     "tool": "archive_blog_post",

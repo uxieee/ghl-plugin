@@ -13,6 +13,31 @@ commit bodies carry the detail.
 
 ## [Unreleased]
 
+## [1.45.1] — 2026-12-01
+
+**The blog tools now check that a post or blog belongs to the sub-account you name.**
+
+### Fixed
+- In 1.45.0 the blog tools did not make this check themselves. `update_blog_post`, `publish_blog_post`,
+  `duplicate_blog_post`, `archive_blog_post` and `delete_blog_post` compared only the post's title, and
+  `create_blog_post` and `list_blog_posts` took any blog id. The setting that limits which sub-accounts the server may
+  act on reads a tool's arguments, not a stored post. Whether GoHighLevel itself refuses another sub-account's id on
+  these routes has not been tested.
+- A tool that changes an existing post now sends nothing unless the post's own read names the sub-account you called
+  and the post's blog is in that sub-account's blog list. `create_blog_post` and `list_blog_posts` check the blog id
+  against the same list. `get_blog_post` does not return a post that names another sub-account. If the blog list
+  cannot be read, nothing is written.
+- `update_blog_post` and `publish_blog_post` now set the sub-account id in the request themselves.
+- Editing or deleting a blog category or author checked only its id and name in the list 1.45.0 asked for under your
+  sub-account id, and whether GoHighLevel always limits that list to the sub-account has not been tested. The update
+  and delete paths hold no sub-account id. `upsert_blog_taxonomy` (edit and canonical link) and `delete_blog_taxonomy`
+  now send nothing unless the category or author itself names the sub-account you called.
+- The new checks are covered by offline tests. They have not had a live run.
+
+### Known issues
+- The endpoint catalogue still shows a different host from the one a tool calls for the 17 routes listed under 1.45.0
+  (bl-1433).
+
 ## [1.45.0] — 2026-12-01
 
 **Twenty-six more typed tools for the brand kit, blogs and platform records, with skill routing for each.**

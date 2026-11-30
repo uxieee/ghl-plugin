@@ -9,8 +9,8 @@ const SITE = 'FAKESITE1';
 const T = (n) => TOOLS.find((t) => t.name === n);
 const PAID = /generat|\/ai(\/|$|-)|ai-|credit|wallet|charge|billing|import|rss|comment|permanent|restore/i;
 
-const fakeGw = ({ cats = [], posts = [], ignoreWrites = false, badCount = false } = {}) => {
-  const tax = { categories: new Map(cats.map((x) => [x._id, { ...x }])), authors: new Map() };
+const fakeGw = ({ cats = [], authors = [], posts = [], ignoreWrites = false, badCount = false, siteListFails = false } = {}) => {
+  const tax = { categories: new Map(cats.map((x) => [x._id, { ...x }])), authors: new Map(authors.map((x) => [x._id, { ...x }])) };
   const p = new Map(posts.map((x) => [x._id, { ...x }]));
   let n = 0; const mint = () => `FAKENEW${++n}`;
   const calls = [];
@@ -20,6 +20,7 @@ const fakeGw = ({ cats = [], posts = [], ignoreWrites = false, badCount = false 
     call: async (method, path, body) => {
       calls.push({ method, path, body });
       const [pp, qs] = path.split('?'); const q = new URLSearchParams(qs ?? '');
+      if (pp === '/funnels/funnel/blog/list/' && siteListFails) return { ok: false, status: 500, json: {} };
       if (pp === '/funnels/funnel/blog/list/') return { ok: true, status: 200, json: { data: [{ _id: SITE, name: 'Fake blog', url: '/fake' }], count: 1 } };
       if (pp === '/blogs/posts/metrics') return { ok: true, status: 200, json: { data: { total: p.size } } };
       if (pp === '/blogs/posts/all') { const all = [...p.values()].filter((x) => x.blogId === q.get('blogId') && !x.archived); return { ok: true, status: 200, json: { blogs: page(all, q), count: all.length + (badCount ? 1 : 0) } }; }
@@ -47,8 +48,8 @@ const fakeGw = ({ cats = [], posts = [], ignoreWrites = false, badCount = false 
 };
 const run = (name, args, fx) => T(name).handler({ locationId: LOC, ...args }, { state: {}, makeGw: (o) => { assert.equal(o.rail, 'ai'); return fx.gw; } });
 const writes = (fx) => fx.gw.calls.filter((x) => x.method !== 'GET');
-const CATS = Array.from({ length: 7 }, (_, i) => ({ _id: `FAKECAT${i}`, label: `Cat ${i}`, urlSlug: `cat-${i}`, canonicalLink: '' }));
-const POSTS = [{ _id: 'FAKEPOST1', title: 'TEST post', blogId: SITE, status: 'DRAFT', rawHTML: '<p>x</p>', createdAt: 'a', updatedAt: 'b', currentVersion: 'v' }];
+const CATS = Array.from({ length: 7 }, (_, i) => ({ _id: `FAKECAT${i}`, label: `Cat ${i}`, locationId: LOC, urlSlug: `cat-${i}`, canonicalLink: '' }));
+const POSTS = [{ _id: 'FAKEPOST1', title: 'TEST post', locationId: LOC, blogId: SITE, status: 'DRAFT', rawHTML: '<p>x</p>', createdAt: 'a', updatedAt: 'b', currentVersion: 'v' }];
 
 test('the blog tools are registered on services, none names a paid, import or unproven route', () => {
   for (const n of ['list_blogs', 'list_blog_posts', 'get_blog_post', 'list_blog_taxonomy', 'upsert_blog_taxonomy', 'delete_blog_taxonomy', 'delete_blog_post', 'create_blog_post', 'update_blog_post', 'publish_blog_post', 'duplicate_blog_post', 'archive_blog_post']) {
@@ -176,4 +177,110 @@ test('list_blogs reads {data, count}, pages by skip to the count, and refuses a 
   assert.equal((await run('list_blogs', {}, mk('bare'))).ok, false);
   const nr = await run('list_blogs', {}, mk('noskip')); assert.equal(nr.ok, false); assert.match(nr.detail, /repeated/);
   assert.match(T('publish_blog_post').description, /trigger/);
+});
+
+// bl-1434: nothing here may rest on GHL scoping these routes by location. The fake answers a foreign record the way an
+// unscoped server would, so only the tool's own checks can stop the write.
+const OTHER_LOC = 'FAKEOTHERLOC';
+const OTHER_SITE = 'FAKEOTHERSITE';
+const when = () => new Date(Date.now() + 86400000).toISOString();
+const POST_WRITES = [
+  ['update_blog_post', { title: 'changed' }],
+  ['publish_blog_post', { action: 'publish' }],
+  ['publish_blog_post', { action: 'schedule', publishedAt: when() }],
+  ['publish_blog_post', { action: 'unpublish' }],
+  ['duplicate_blog_post', {}],
+  ['archive_blog_post', {}],
+  ['delete_blog_post', {}],
+];
+const refusedOnEveryPostWrite = async (post, why) => {
+  for (const [name, extra] of POST_WRITES) for (const confirm of [false, true]) {
+    const fx = fakeGw({ posts: [post] });
+    const r = await run(name, { postId: post._id, expectedName: post.title, ...extra, confirm }, fx);
+    assert.equal(r.ok, false, `${name} confirm:${confirm}`);
+    assert.match(r.detail, why, `${name} confirm:${confirm}`);
+    assert.equal(writes(fx).length, 0, `${name} confirm:${confirm} sent a write`);
+    assert.equal(JSON.stringify(r).includes('SECRETBODY'), false, `${name} returned the refused post`);
+  }
+};
+
+test('a post that belongs to another location is refused by every post write before any write', async () => {
+  await refusedOnEveryPostWrite({ ...POSTS[0], locationId: OTHER_LOC, rawHTML: '<p>SECRETBODY</p>' }, /does not belong to this sub-account/);
+});
+
+test('a post read with no locationId is refused too', async () => {
+  const { locationId, ...bare } = POSTS[0];
+  await refusedOnEveryPostWrite({ ...bare, rawHTML: '<p>SECRETBODY</p>' }, /does not belong to this sub-account/);
+});
+
+test('a post on a blog site the location does not list is refused by every post write', async () => {
+  await refusedOnEveryPostWrite({ ...POSTS[0], blogId: OTHER_SITE, rawHTML: '<p>SECRETBODY</p>' }, /blog site is not on this sub-account/);
+});
+
+test('get_blog_post does not return a post of another location', async () => {
+  const fx = fakeGw({ posts: [{ ...POSTS[0], locationId: OTHER_LOC, rawHTML: '<p>SECRETBODY</p>' }] });
+  const r = await run('get_blog_post', { postId: 'FAKEPOST1', versions: true }, fx);
+  assert.equal(r.ok, false);
+  assert.equal(JSON.stringify(r).includes('SECRETBODY'), false);
+  assert.equal(fx.gw.calls.some((x) => x.path.startsWith('/blogs/posts/versions')), false);
+});
+
+test('create_blog_post and list_blog_posts refuse a blog site the location does not list', async () => {
+  for (const confirm of [false, true]) {
+    const fx = fakeGw({ posts: POSTS });
+    const r = await run('create_blog_post', { blogId: OTHER_SITE, title: 'TEST new', confirm }, fx);
+    assert.equal(r.ok, false, `confirm:${confirm}`); assert.match(r.detail, /blog site is not on this sub-account/);
+    assert.equal(writes(fx).length, 0);
+  }
+  const fx = fakeGw({ posts: [{ ...POSTS[0], blogId: OTHER_SITE }] });
+  const r = await run('list_blog_posts', { blogId: OTHER_SITE }, fx);
+  assert.equal(r.ok, false);
+  assert.equal(fx.gw.calls.some((x) => x.path.startsWith('/blogs/posts/all')), false);
+});
+
+test('when the blog site list cannot be read, nothing is written', async () => {
+  for (const [name, extra] of [...POST_WRITES, ['create_blog_post', { blogId: SITE, title: 'TEST new' }]]) {
+    const fx = fakeGw({ posts: POSTS, siteListFails: true });
+    const r = await run(name, { postId: 'FAKEPOST1', expectedName: 'TEST post', ...extra, confirm: true }, fx);
+    assert.equal(r.ok, false, name); assert.equal(writes(fx).length, 0, name);
+  }
+});
+
+test('the editor PUT names the called location, and the tools that check the site declare the site list', async () => {
+  const fx = fakeGw({ posts: POSTS });
+  await run('update_blog_post', { postId: 'FAKEPOST1', expectedName: 'TEST post', title: 'y', confirm: true }, fx);
+  assert.equal(writes(fx)[0].body.locationId, LOC);
+  for (const n of ['list_blog_posts', 'create_blog_post', 'update_blog_post', 'publish_blog_post', 'duplicate_blog_post', 'archive_blog_post', 'delete_blog_post']) {
+    assert.ok(T(n).capabilities.some((c) => c.method === 'GET' && c.path === '/funnels/funnel/blog/list/'), n);
+  }
+});
+
+test('a category or author row that is not this location\'s is refused by edit, canonical and delete before any write', async () => {
+  const link = 'https://x.test/c';
+  const cases = [
+    ['upsert_blog_taxonomy', { description: 'SECRETROW changed' }],
+    ['upsert_blog_taxonomy', { canonicalLink: link }],
+    ['upsert_blog_taxonomy', { name: 'renamed', canonicalLink: link }],
+    ['delete_blog_taxonomy', {}],
+  ];
+  for (const kind of ['category', 'author']) for (const owner of [OTHER_LOC, undefined]) for (const [name, extra] of cases) for (const confirm of [false, true]) {
+    const row = { _id: 'FAKEROW1', [kind === 'category' ? 'label' : 'name']: 'Row one', urlSlug: 'row-one', description: 'SECRETROW', canonicalLink: '', ...(owner ? { locationId: owner } : {}) };
+    const fx = fakeGw(kind === 'category' ? { cats: [row] } : { authors: [row] });
+    const r = await run(name, { kind, id: 'FAKEROW1', expectedName: 'Row one', ...extra, confirm }, fx);
+    const label = `${name} ${kind} owner:${owner ?? 'none'} ${Object.keys(extra)} confirm:${confirm}`;
+    assert.equal(r.ok, false, label);
+    assert.match(r.detail, /does not belong to this sub-account/, label);
+    assert.equal(writes(fx).length, 0, `${label} sent a write`);
+    assert.equal(JSON.stringify(r).includes('SECRETROW'), false, `${label} returned the refused row`);
+  }
+});
+
+test('this location\'s author row can still be edited and deleted', async () => {
+  const fx = fakeGw({ authors: [{ _id: 'FAKEAUTH1', name: 'TEST author', locationId: LOC, description: '' }] });
+  const e = await run('upsert_blog_taxonomy', { kind: 'author', id: 'FAKEAUTH1', expectedName: 'TEST author', description: 'd', canonicalLink: 'https://x.test/a', confirm: true }, fx);
+  assert.equal(e.data.applied, true);
+  const canon = writes(fx).find((w) => w.path.endsWith('update-canonical'));
+  assert.equal(canon.body.asset[0].locationId, LOC);
+  const d = await run('delete_blog_taxonomy', { kind: 'author', id: 'FAKEAUTH1', expectedName: 'TEST author', confirm: true }, fx);
+  assert.equal(d.data.gone, true);
 });
